@@ -1,0 +1,1083 @@
+{
+  "modulo": "Programación",
+  "titulo": "Java para FP",
+  "descripcion": "Una primer paso para conocer Java desde 2026",
+  "autor": "Miguel Angel Dominguez Llorente",
+  "glosario": [
+    {
+      "tipo": "Descripcion",
+      "texto": "MVC: Control – Vista - Modular\n\nSENTENCIA\n\nBLOQUE DE CONTROL\n\nIDE: Entorno de desarrollo"
+    }
+  ],
+  "temarios": [
+    {
+      "id": 1,
+      "titulo": "1. Introducción",
+      "paginas": [
+        {
+          "id": 1,
+          "contenido": [
+            {
+              "tipo": "Titulo",
+              "texto": "1. Introducción"
+            },
+            {
+              "tipo": "imagen",
+              "src": "img/Introduccion.jpg"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "En estos apuntes vas a encontrar como aprender a usar Java, si es tu primer lenguaje de programación, java es idóneo para empezar, ya que tiene unas normas estrictas de sintaxis para que todo funcione bien\n\nEl objetivo de estos apuntes son que podamos repasar y aprender juntos uno de los lenguajes de programación más usado en el lado del servidor en el ámbito de las páginas web y aplicaciones móviles\n\nLo ejercicios se harán aparte de estos apuntes, habrá ejemplos"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "¿Qué es java?"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Java es un lenguaje orientado a objetos que se ejecuta en el lado servidor (Backend)"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "¿Para qué se utiliza?"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Java es un lenguaje robusto que va bien para bancos y lógica de negocio"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Características"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Sintaxis Fuertemente restringida\n\nOrientado a objetos y clases\nCompatibilidad Universal / versátil con cualquier sistema o dispositivo por las máquinas virtuales de java"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Usos de java a día de hoy"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "60 % web / backend, 30 % movil 10% local"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "Orientación a web y backend"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Web"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Lenguaje de programación : Java web / Jakarta"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Backend"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "tipos de conexión con la base de datos:"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "JDBC"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Hibernate"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Framework"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Sprint boot"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "Orientación local"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Herramientas de escritorio"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "JavaFX"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Swing / AWT"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Desarrollo móvil"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "1.1 Mapa de aprendizaje por bloques"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Bloque 1 – Nivel Básico\n4. Fundamentos\n5. Estructura de datos\n6. Bucles\n7 . Arrays\n\nBloque 2 – Nivel Intermedio\n8. Array Bidimensionales\n9. Métodos\n10 Clases\n11 Colecciones\n12 Clases avanzadas\n13 . Java Swing / FX\nBloque 3 Nivel Avanzado ( Fuera del A CARBALLEIRA )\n\n14. Java web\n15.Sprint Boot\n\n2. Historia"
+            },
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-16.jpg"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Ilustración 2 Java - El documental"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "titulo": "2. Historia",
+      "paginas": [
+        {
+          "id": 1,
+          "contenido": [
+            {
+              "tipo": "Titulo",
+              "texto": "2. Historia"
+            },
+            {
+              "tipo": "video",
+              "src": "https://www.youtube.com/embed/ZqGSg4b_cZA?start=21"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Java fue fundado por el estudio Sun Microsystems por James Gosling en 1991 con el nombre inicial de “oak” pero más tarde hasta su salida el 1995 cuando finalizó su desarrollo, dando lugar a la 1.0.\n\nSu objetivo original era crear un lenguaje de programación orientado a objetos que pudiera implementar una máquina virtual y que fuera más simple y universal que C/C++, pero al mismo tiempo tendría una sintaxis similar a C/C++ para que sea fácil de aprender y usar por parte de los programadores actuales que están bien familiarizados con la notación C. El nuevo lenguaje de programación se diseñó originalmente principalmente para la industria de la televisión digital por cable, para programar la nueva generación de televisores con funciones inteligentes y varios dispositivos decodificadores."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "titulo": "3. Primeros Pasos",
+      "paginas": [
+        {
+          "id": 1,
+          "contenido": [
+            {
+              "tipo": "Titulo",
+              "texto": "3. Primeros Pasos"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Instalación de java y IDE"
+            },
+
+            {
+              "tipo": "Descripcion",
+              "subtitulo":"",
+              "texto": " \n\n Antes de ponernos a programar necesitamos que java esté instalado en nuestro ordenador. En el caso de apache NetBeans, que es un entorno de desarrollo donde podremos ejecutar código de java y otros lenguajes, nos lo hará por nosotros. Sin embargo tenemos que ser capaces de conocer como instalar varias versiones ya que no todas las aplicaciones son capaces de estar al día , ya sea porque están abandonadas o dejaron de darle soporte o finalizaron su desarrollo en dicha versión que se ejecute"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "3.1 Instala java en tu ordenador"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Para instalar java , debemos ir a la página web de Oracle , buscando en el navegador ‘jdk’ y descargar el lenguaje en la versión que queráis de sistema operativo , os aconsejo para una instalación limpia y fácil , sigáis los pasos"
+            },
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-07.png"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Elegimos la versión ‘’MSI Installer ‘\n\nel archivo se descargará en ‘Descargas’ , hacemos click y nos saldrá el instalador de java , vale para cualquier versión que elijáis"
+            },
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-04.png"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Seguimos en la siguiente página , podéis si queréis cambiar la dirección de la instalación, os recomiendo para este caso lo dejéis tal y como veis y pasar a la siguiente página y se procederá a la instalación"
+            },
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-01.png"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "contenido": [
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-14.png"
+            },
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-08.png"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Listo , ya tenemos java instalado en nuestro ordenador"
+            },
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-03.png"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Con la consola de Windows o CMD podemos verificar que la versión que hemos instalado en nuestro ordenador funciona , para ello debéis escribir java -version en la terminal y si os fijáis en el segundo párrafo, tenemos la versión de java 26 , que es la más reciente que tenemos disponible hasta Agosto de 2026"
+            },
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-17.png"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Podremos tener todas las versiones de java que queramos y ver los archivos de nuestra versión de java en la siguiente dirección\n\nC:\\Program Files\\Java\n\nAhora que ya tenemos Java instalado al ordenador, vamos a indicaros donde lo podemos trabajar para poder empezar a programar desde los Entornos de Desarrollo, los IDE"
+            },
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-11.png"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "3.2 Instala un IDE ( Entorno de desarrollo )"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Ahora nos toca elegir un entorno de desarrollo para poder compilar nuestras líneas y aprender los fundamentos de la programación que veréis en el Tema 4. Los enlaces de descarga los encontraréis en los enlaces o podéis buscarlos en el\n\nCada IDE configura los proyectos de manera diferente así que siempre que estéis trabajando , y querrais enviar un proyecto a un compañero y profesor , enviar el contenido de la carpeta src que crea el IDE donde se guardará cada archivo con el lenguaje que estéis trabajando. Aprenderemos a usarlo según vayamos programando por eso vamos directamente con los los fundamentos de la programación para adaptarnos con java y el IDE"
+            },
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-10.jpg"
+            },
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-05.jpg"
+            },
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-02.jpg"
+            },
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-10.jpg"
+            },
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-05.jpg"
+            },
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-02.jpg"
+            },
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-10.jpg"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "contenido": [
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-05.jpg"
+            },
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-02.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "titulo": "4. Fundamentos",
+      "paginas": [
+        {
+          "id": 1,
+          "contenido": [
+            {
+              "tipo": "Titulo",
+              "texto": "4. Fundamentos"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "– Nivel básico"
+            },
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-06.png"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Para poder programar bien, es esencial aprender los fundamentos de programación para cualquier rama que elegías a futuro. Es el primer paso por donde hay que asentar y aprender de memoria, lo demás viene a base de prueba y error y entender y conocer las cosas.\n\nAprender todas las líneas de código no sirve si no conoces como funciona las cosas. Por ello debemos adaptarnos, de un modelo de estudios tradicional, a un modelo de estudio , más dinámico , llamado Modelo Conectivista (Aprender haciendo).\n\nEl Modelo Conectivista es el modelo más actual y idóneo para los estudios de programación y bases de datos que vamos a hacer durante los próximos 2 años y medio de curso ( incluyendo las prácticas ) , requiere que estéis al día lo más posible , repasar , ver como se hace las cosas y probar ideas y algoritmos a los que los ejercicios ó las tareas os pidan realizar o (estéis construyendo), en este caso será una página web con sus respectivos lenguajes y frameworks.\n\nEs importante que también sepáis leer código por vuestra cuenta y entender por qué funciona, si, la IA está para que te lo explique y te lo resuelva por ti y para aligerar los procesos repetitivos pero es importante saber el por qué lo está haciendo y cómo lo estás haciendo , cualquier error puede tirar un color ,una imagen , un carrusel de pago de una página que está en desplegada en internet y debemos saber interpretar los errores y la idea de cada parte del programa.\n\nHay que saber probar y testear bien las cosas antes de enviarlas a despliegue. A continuación vamos a aprender los fundamentos de Java.\n\ndocumentación oficial : JDK 26 Documentation - Home"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "4.1 Sintaxis"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "La sintaxis es el conjunto de símbolos y reglas y palabras clave que se definen en el lenguaje para que el código fuente(Humano) compile y el ordenador entienda las instrucciones que nosotros le mandamos o pedimos para evitar errores de sintaxis\n\nCuando empezamos a escribir, debemos escribir siguiendo las siguientes normas en java :"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "4.1.1 Convenciones de nomenclatura"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "La convenciones de nomenclatura es similar a la sintaxis pero son recomendaciones para el correcto uso del lenguaje de programación elegida por las personas en común. Si se rompe la sintaxis se rompe el programa pero si rompes la convenciones de nomenclatura el programa sigue, simplemente el orden o la lectura cambia.\n\nPara Métodos, Variables y Atributos\n\nCamel case:\n\nEs el método de escritura que consiste en escribir la primera palabra en minúscula y la segunda sin dar espacio , en mayúscula\n\nEs el método de escritura que utiliza java para poder distinguir las palabras reservadas que tiene el lenguaje guardadas para su uso en sus clases ya creadas con la instalación que habeís hecho , esta instalación contiene librerías de clases como String:\n\nSi escribís String , java va a entender que estáis creando un tipo de dato , si ponemos string , ya java no lo va a pillar como una palabra reservada\n\nlos métodos empiezan a escribir en minúsculas -> dirigir, pagar ,\nPara las Clases\n\nLas clases de java se escribe en Pascal Case , que consiste en escribir cada Palabra con su primera palabra en Mayúscula\n\nLas clases se escriben en Mayúsculas -> Coche , Guardar, Contar , Pintar\n\nCierre de sentencia o valor en las variables\n\nPunto coma “ ; “: se utiliza para el cierre de sentencia\n\n------"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Enteros, Reales, decimales, Letras, palabras, frases, hora, fecha, hay muchas maneras de formar y guardar datos por eso vamos a conocer los siguientes tipos de datos que están declarados como palabra reservada de Java que podremos usar para nuestros programas"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Orígenes"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Los algoritmos nacieron hace mucho tiempo en la Grecia antigua ayudando a las decisiones y a las matemáticas , Cuando se descubrió en las matemáticas la lógica y en la física el dominio de la electricidad , nació la electrónica y consecutivamente los ordenadores y los primeros lenguajes de programación\n\nLos algoritmos se empezaron a usar en la electrónica con las puertas lógicas con la ayuda del teorema de boolean\n\nPero en la programación , ¿que es un algoritmo?"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "Definición"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Un algoritmo son una secuencia de patrones basados en decisiones lógica que darán un resultado deseado , sea negativo o positivo , un texto o un número"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Como van y su uso, tipos\n\nAlgoritmos como acciones de la aplicación como si fuera la vida real , convertir las cosas en abstractas"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Conclusión"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Ahora que ya sabemos que son los algoritmos , ya podemos empezar a formarlos gracias a las estructuras de control."
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Si, hay muchas formas de hacer las cosas, pero ¿Por qué no hacemos las cosas o las construimos de una manera concreta y ordenada? Tenemos muchas formas de escribir un nombre, pero seguimos una sintaxis en el castellano y unas normas. Por ello quiero mostraros que en la programación hay muchas formas de hacerlo, pero también hay formas concretas para sumar números , escribir frases, validar DNI. Por eso os traigo una lista de tipos de acciones que podéis hacer con java para que podáis estructurar vuestros ejercicios y tareas y más adelante vuestros proyectos.\n\nA continuación vamos a ver la lista de acciones que la lógica de la programación os permite hacer.\n\nAcciones por estructura de control\n\nUna vez : Condicionales If-ese o swicht\n\nRepetidamente de forma indefinida: While\n\nRepetidamente de forma controlada: For"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "Aritmética"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Sumar"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Restar"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Multiplicar"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Dividir"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Potencias y ecuaciones"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "Manipulación de datos"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Borrar"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Reiniciar"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Remplazar"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Actualizar ( sea hacia positivo o a cero , o a valor concreto )"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Mostrar"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "Entrada y salida de datos"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Escribir /Ingresar"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Salida / Exportar"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Validación de datos"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Validación manual a partir de las estructuras de control"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "datos booleanos / método booleano\n\nerrores / excepciones"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "4.5 Expresiones y operadores"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Ahora que conocemos como podemos construir los algoritmos, vamos a conocer como podemos ejecutarlo, aprendiendo\n\nA continuación vamos a ver las los operadores"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Operadores Aritméticos"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Operadores de Asignación"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Operadores lógicos"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "útil para hacer un conjunto de condiciones o una condición en las estructuras de datos"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "Operadores relacionales"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "comparar valores"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "4.6 Clases predefinidas de java"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Vamos a\nJava tiene ya clases creadas que están guardadas en sus librerías , de ahí a que\n\ntengamos que instalar JDK y sus versiones porque es donde están toda las librerías del lenguaje que podemos acceder siempre que las importemos a nuestro proyecto , ejercicio o tarea\n\nEn este apartamos explicaremos cuales son las principales clases de java que usaréis para poder hacer algoritmos que validen , y manipulen datos y además empezaremos a hacer matemáticas más avanzadas"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Para matemáticas"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "Para palabras"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Para Fechas y el tiempo"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Ahora vamos a profundizar más en ellas\n\nMath\n\nRandom\n\n--\n\nString\n\nCharacter\n\n-\n\nDate"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "4.3 Entrada y salidas de datos"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Este apartado dará inicio a vuestro primer nivel como estudiantes de desarrollo web con java, la entrada y salida de datos de un programa. Veremos qué tipos de datos pueden entrar y salir y ser guardados en la memoria y en el archivo.java que veréis en todos los proyectos que haréis."
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "4.3.1 Entrada"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Los datos no salen de la nada, somos nosotros los que los introducidos y conoceremos como podemos introducir nuevos datos a nuestros programas para inicializarlos o actualizarlos o indicarles que se borren entre algunas acciones más. Vamos a conocer algunas de las clases reservadas de java que nos permite introducir datos"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "4.3.1.2 Entrada de datos por consola mediante teclado ( Clase Scanner )"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Para empezar a introducir datos vamos a importar la clase Scanner de java de la librería , una de las principales clases desde sus orígenes como lenguaje en sus primeras versiones . Antes de nada, vamos a importarla para poder llamar a la clase Scanner y poder usarla. Empezaremos a poner a prueba nuestro lado programador\n\nImportar"
+            },
+            {
+              "tipo": "codigo",
+              "codigo": "import java.util.Scanner;"
+            },
+            {
+              "tipo": "codigo",
+              "codigo": "import java.util.Scanner;\n/**\n*\n* @author Ulises III\n*/\npublic class Apuntes01 {\nvoid main (){\n\nScanner teclado = new Scanner (System.in);\n\nteclado.next();\nteclado.close();\nSystem.out.println(\"Teclado cerrado\");\n\n}\n}"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "Declaración"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Como podéis ver , importamos la clase Scanner que está guardada en el paquete “util” , creamos el método main el cual es quien se encarga de poder ejecutar el nuestro pequeño programa y dentro declaramos nuestro objeto Scanner que lo llamaremos teclado en minúsculas y le daremos como nuevo valor el constructor new y le diremos de que tipo es ese nuevo objeto, Scanner , y le damos las propiedades, las funciones que puede hacer ( System.in) que es introducir valores\n\nIntroducir cualquier valor\nluego podéis cerrar con el método close( ) la función del teclado y enviáis un mensaje para verificar que todo funciona correctamente"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Resultado del código:"
+            },
+            {
+              "tipo": "imagen",
+              "src": "imagenes/imagen-18.png"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "¡Perfecto! ¡Ya tenéis vuestras primeras líneas de java hechas y funcionando¡ , pero como veis , vuestro valor no se ha guardado , por este motivo sirven las variables , para guardar cualquier tipo de dato en la memoria de vuestro ordenador dentro del archivo.java\n\nPodéis elegir qué valor queréis guardar , si numérico o alfabético\n\nVoy a crear una variable de tipo entero ( int ) que se llame número dentro del método main para que las siguientes variables y métodos de Scanner los puedan leer"
+            },
+            {
+              "tipo": "codigo",
+              "codigo": "Es recomendable que sigáis las nomenclaturas de escritura , evitar los espacios y sustituirlos por barras bajas y evitar las tildes para evitar problemas de sintaxis cuando creáis los nombres de vuestras variables y métodos"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Declaración de nuestra variable de tipo int sin valor"
+            },
+            {
+              "tipo": "codigo",
+              "codigo": "int numero;"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Asignamos el valor de nuestra variable numero mediante teclado en la consola de nuestro IDE"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "contenido": [
+            {
+              "tipo": "codigo",
+              "codigo": "numero = teclado.nextInt();"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Antes de ejecutar preparamos la salida para ver que nuestro valor se ha guardado en nuestra variable"
+            },
+            {
+              "tipo": "codigo",
+              "codigo": "System.out.println(\"Teclado cerrado\" + \", resultado :\" + numero);"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Ejecutamos y realizamos los pasos de nuestro pequeño programa y introducimos el valor\n\nResultado :"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Ilustración 4 Salida de la consola con nuestro valor guardado en nuestra variable"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "4.3.1.3 Entrada de datos por interfaz ( Proximamente )"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Este apartado lo veremos mucho más adelante pero para que os hagáis una idea , podemos introducir datos a partir de campos de textos como los que veis cuando iniciáis sesión o cuando rellenáis un formulario o mismamente las aplicaciones de mensajería de las redes sociales. En java podemos hacerlo tanto por Local como en Online , es decir por página web y pueden ser guardados en bases de datos"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "4.3.2 Salida"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "La salida será el resultado de nuestra entrada de datos , un texto, un número , veremos a continuación unos ejemplos"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Tipo | Entrada | Salida\nString | “Juan es buen estudiante “ | “¡Correcto! , ¡eso es cierto!”\nInt | 9 2 | 10 | 9 + 2"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "la salida lo haremos con “system.out.println( );” para mostrarlo por nuestra consola de nuestro IDE. La forma más moderna para mostrar por consola se hace con IO.print(“ ”); // Desde Java 25"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "titulo": "5. Estructuras de control",
+      "paginas": [
+        {
+          "id": 1,
+          "contenido": [
+            {
+              "tipo": "Titulo",
+              "texto": "5. Estructuras de control"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Las estructuras de control son fundamentales en nuestros programas y serán nuestras primeras Condiciones para que un dato o valor cambie o se afirme o se niegue"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "“Juan quieres queso? “ si la respuesta es si “ Claro , quiero queso!” y si la respuesta es no “ Juan ahora no quiere queso”. En lenguaje humano sería asi, pero en programación como podemos convertir esta conversación en programa con la primera estructura de control que vamos a aprender"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "5.1 condicionales - If y Swicht"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "[ poner código ]"
+            },
+            {
+              "tipo": "codigo",
+              "codigo": "// Variables\n\nint expresion1 = 0;\n\nint expresion2 = 4;\n\n// 1. Condicionales - if\n\nif(expresion1 < expresion2){\nSystem.out.println(\"entro en el primer if\");\n}\n\n//\n\nif (expresion1 < expresion2){\n\nSystem.out.println(\"entro en el segundo if\");\n\n}else{\nSystem.out.println(\"no entro en el segundo if\");\n}"
+            },
+            {
+              "tipo": "codigo",
+              "codigo": "switch (expresion1) {\ncase 0:\nSystem.out.println(\"Sol\");\nbreak;\n\ncase 1:\nSystem.out.println(\"Nubes\");\nbreak;\ndefault:\n\nthrow new AssertionError();\n}"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "if-else Switch"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "5. 2 Bucles"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "for"
+            },
+            {
+              "tipo": "codigo",
+              "codigo": "for ( int i = 0; i< 10 ;i++){\n\n// escribimos la sentencia\n}"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "for-each"
+            },
+            {
+              "tipo": "codigo",
+              "codigo": "for ( int nombre : array){\n\nSystem.out.println(\"valor del for-each \" + nombre + \" - \");\n}"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "while"
+            },
+            {
+              "tipo": "codigo",
+              "codigo": "while(expresion1<expresion2){\n// escribimos la sentencia\n\n}"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "do-while"
+            },
+            {
+              "tipo": "codigo",
+              "codigo": "do{\n\n// escribimos la sentencia\n\n}while (expresion1<expresion2);"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Try-catch"
+            },
+            {
+              "tipo": "codigo",
+              "codigo": "try{\n\n// sentencia\n\n}catch( Exception e){\n\n// sentencia de excepcion\n\n}"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "Sentencias reservadas"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "// continue: acaba una vuelta o parte de la sentencia del la estructura - 10 %"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "// break : rompe la sentencia aunque no haya acabado la estructura -50%"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "// return : acaba la estructura y el método - 100%"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "// tambien nos puede retornar un valor al final de return | Ejemplo: return suma;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "titulo": "6. Arrays",
+      "paginas": [
+        {
+          "id": 1,
+          "contenido": [
+            {
+              "tipo": "Titulo",
+              "texto": "6. Arrays"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Los arrays o vectores son un tipo de estructura de datos capaz de guardar múltiples valores del mismo tipo en una sola variable , dichos valores están ordenados por índices que empiezan del 0 hasta el valor declarado del array. Cada posición es un índice\n\nLa declaración puede ser inicializada de forma vacía o con datos prestablecidos por nosotros mismo como vamos a ver en el siguiente ejemplo"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Arrays Unidimensionales"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Solo contiene una fila de datos"
+            },
+            {
+              "tipo": "codigo",
+              "codigo": "//Por índice pero vacío\nInt frutas [ ] = new int [5];\n// por valores\nInt frutas [ ] = {“manzana”,”pera”,”fresa”,”uva”,”piña”};"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "Arrays Bidimensionales"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Contiene fila y columna de datos como en un tablero de ajedrez"
+            },
+            {
+              "tipo": "codigo",
+              "codigo": "Int frutas [ ][ ] = new int [5][5];\n\nInt campo [ ][ ] = {“manzana”,”pera”,”fresa”,”uva”,”piña”}{ “manzano”,”pera”,”fresa”,”planta”,”piña”} ;"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Arrays Multidimensionales"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Pueden ser de 3 dimensiones que pueden contener filas y columnas y profundidad como si fuera un cubo para almacenar múltiples datos sin embargo pueden contener más dimensiones"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "titulo": "7. Metodos",
+      "paginas": [
+        {
+          "id": 1,
+          "contenido": [
+            {
+              "tipo": "Titulo",
+              "texto": "7. Metodos"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Ahora que ya conocemos las bases de java vamos a darle forma y montaremos nuestros algoritmos de forma más ordenada y encapsulada para darle protección y control de quien o que puede acceder a los datos, el orden es importante para cualquier línea de código o aplicación que estéis actualizando , manteniendo o construyendo desde cero\n\ngetters y setters\n\nLos métodos están constituidos por getter ( obtener ) que nos devuelve el resultado de un valor preestablecido y por el setter ( establecer ) que establece nuevos valores o los actualiza , normalmente se declaran en públicos"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Método Main"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "El método main es el método ejecutable que nos permite compilar nuestro código para que podamos usar sus métodos y valores y algoritmo que hayamos programado. A continuación vamos a ver como funciona y como se declara"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Los métodos no pueden ser declarados fuera de una clase o (el método main) si la versión de java es inferior a java 25\n\ncon java 25 el método main puede ir sin clase y sin public static\nEl siguiente ejemplo necesita una clase con un nombre que elijáis"
+            },
+            {
+              "tipo": "codigo",
+              "codigo": "public static void main(String[] args) {\n// Formato por defecto ISO : YYYY/MM/DD\n// 1. introducir fecha sin formato\nScanner teclado = new Scanner(System.in);\nString fecha = teclado.nextLine();\nLocalDate fechaF = LocalDate.parse(fecha);\n\n// ahora con el getter de parse , obtenemos la fecha\n\nSystem.out.println(\"Fecha ingresada \" + fechaF);\nSystem.out.println(\"año \" + fechaF.getYear());\nSystem.out.println(\"mes \" + fechaF.getMonthValue());\nSystem.out.println(\"dia \" + fechaF.getDayOfMonth());\n}"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Ilustración 8 Referencia de código - Java 24"
+            },
+            {
+              "tipo": "codigo",
+              "codigo": "void main( ) {\n// Formato por defecto ISO : YYYY/MM/DD\n// 1. introducir fecha sin formato\nScanner teclado = new Scanner(System.in);\nString fecha = teclado.nextLine();\nLocalDate fechaF = LocalDate.parse(fecha);\n\n// ahora con el getter de parse , obtenemos la fecha\n\nSystem.out.println(\"Fecha ingresada \" + fechaF);\nSystem.out.println(\"año \" + fechaF.getYear());\nSystem.out.println(\"mes \" + fechaF.getMonthValue());\nSystem.out.println(\"dia \" + fechaF.getDayOfMonth());\n}"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "contenido": [
+            {
+              "tipo": "subtitulo",
+              "texto": "Sintaxis"
+            },
+            {
+              "tipo": "codigo",
+              "codigo": "nombreClase.nombreMétodo( );\n\nproductos.comprar( );"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Llamar a los métodos de otra clase"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Si está en la misma carpeta podrás llamarlos sin necesidad de importarlos con import carpeta.Tienda;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "titulo": "8. Clases",
+      "paginas": [
+        {
+          "id": 1,
+          "contenido": [
+            {
+              "tipo": "Titulo",
+              "texto": "8. Clases"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Las clases forman las piezas de nuestras aplicaciones , con ella podemos establecer un orden para nuestra lógica de nuestro programa para que el desarrollo y el mantenimiento sea lo más accesible posible a futuro. Cada clase que programemos tiene una función que cumplir según el diseño y su lógica.\n\npalabra clave o referencia\nthis ( )\n\nthis (0,0,” ” )pero con valores por defecto\n\nDeclaración de una clase"
+            },
+            {
+              "tipo": "codigo",
+              "codigo": "import java.util.Scanner;\n/**\n*\n* @author Ulises III\n*/\npublic class Apuntes01 {\nvoid main (){\n\nint numero;\n\nScanner teclado = new Scanner (System.in);\n\nnumero = teclado.nextInt();\nteclado.close();\nSystem.out.println(\"Teclado cerrado\" + \", resultado :\" + numero);\n\n}\n}"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Definición de un constructor y para que sirve"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Declaración de una clase con constructor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "titulo": "9. Colecciones",
+      "paginas": [
+        {
+          "id": 1,
+          "contenido": [
+            {
+              "tipo": "Titulo",
+              "texto": "9. Colecciones"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "– Nivel Intermedio"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "Definición"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "Las colecciones son un conjunto de arrays\n\nArrayList\n\nList"
+            },
+            {
+              "tipo": "subtitulo",
+              "texto": "8.1 Colecciones entre clases"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "titulo": "10. Clases Avanzadas",
+      "paginas": [
+        {
+          "id": 1,
+          "contenido": [
+            {
+              "tipo": "Titulo",
+              "texto": "10. Clases Avanzadas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "titulo": "11. Entorno Gráfico / Interfaz",
+      "paginas": [
+        {
+          "id": 1,
+          "contenido": [
+            {
+              "tipo": "Titulo",
+              "texto": "11. Entorno Gráfico / Interfaz"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "/ Interfaz\n\nJava FX y SWIGN – Nivel Intermedio – Alto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "titulo": "12. Java + Base de datos",
+      "paginas": [
+        {
+          "id": 1,
+          "contenido": [
+            {
+              "tipo": "Titulo",
+              "texto": "12. Java + Base de datos"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "JDBC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "titulo": "13. Entorno Web / Java EE",
+      "paginas": [
+        {
+          "id": 1,
+          "contenido": [
+            {
+              "tipo": "Titulo",
+              "texto": "13. Entorno Web / Java EE"
+            },
+            {
+              "tipo": "Descripcion",
+              "texto": "/ Java EE\n\nEntrada por interfaz\n\nServlet"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

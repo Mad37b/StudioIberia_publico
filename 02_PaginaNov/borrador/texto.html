@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body >
+    <div class="contenedor">
+
+        <div class="mensaje">
+
+            <p id="texto"></p>
+        </div>
+    </div>
+    <script>
+
+        const texto = document.getElementById("texto");
+        let mensaje = " hola soy un mensaje"
+        let velocidad = 600;
+
+        let i = 0;
+        const palabras = mensaje.trim().split(" ");
+         function escribir() {
+    if (i < palabras.length) {
+      // 2. Creamos un <span> por cada palabra con la clase .palabra
+      const span = document.createElement("span");
+      span.textContent = palabras[i];
+      span.className = "palabra";
+
+      texto.appendChild(span);
+
+      // Activamos la transición en el siguiente fotograma
+      requestAnimationFrame(() => {
+        span.classList.add("visible");
+      });
+
+      i++;
+      setTimeout(escribir, velocidad);
+        }
+    }
+        escribir();
+    </script>
+    <style>
+        .palabra {
+            display: inline-block; /* Permite animar la posición de cada palabra */
+            opacity: 0;
+            transform: translateY(8px); /* Empieza ligeramente más abajo */
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            margin-right: 0.3em; /* Sustituye al espacio en blanco */
+}
+
+.palabra.visible {
+  opacity: 1;
+  transform: translateY(0); /* Sube a su sitio suavemente */
+}
+
+
+
+    </style>
+</body>
+</html>

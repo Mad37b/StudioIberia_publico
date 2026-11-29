@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Texto fluido izquierda a derecha</title>
+  <style>
+    .palabra {
+      display: inline-block;
+      opacity: 0;
+      /* Empieza desplazada a la izquierda y ligeramente desenfocada */
+      transform: translateX(-14px);
+      filter: blur(4px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out, filter 0.5s ease-out;
+      margin-right: 0.3em;
+    }
+
+    .palabra.visible {
+      opacity: 1;
+      /* Se desliza suavemente hacia la derecha hasta su sitio */
+      transform: translateX(0);
+      filter: blur(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <div class="mensaje">
+      <p id="texto"></p>
+    </div>
+  </div>
+
+  <script>
+    const texto = document.getElementById("texto");
+    let mensaje = "hola soy un mensaje que fluye de izquierda a derecha";
+    let velocidad = 300; // Al ser más rápido que la transición (500ms), las palabras se encadenan con fluidez
+
+    let i = 0;
+    const palabras = mensaje.trim().split(" ");
+
+    function escribir() {
+      if (i < palabras.length) {
+        const span = document.createElement("span");
+        span.textContent = palabras[i];
+        span.className = "palabra";
+
+        texto.appendChild(span);
+
+        // Doble requestAnimationFrame asegura que la primera palabra también haga la animación
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            span.classList.add("visible");
+          });
+        });
+
+        i++;
+        setTimeout(escribir, velocidad);
+      }
+    }
+
+    escribir();
+  </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/css-general.css">
+    <link rel="stylesheet" href="/css/perfil.css">
+    <title>perfil</title>
+</head>
+
+<body>
+    <script src="https://kit.fontawesome.com/5515023d9c.js" crossorigin="anonymous"></script>
+    <header>
+
+        <nav name="navegador-principal" class="navegador-principal">
+            <a href="/principal.html"><img src="/img/StudioIberia2.png" alt="StudioIberia"></a>
+            <!--Nav PC-->
+
+            <ul>
+                <li><a href="">Proyectos</a></li>
+                <li><a href="/Formación/formacion.html">Educación</a></li>
+                <li><a href="">Cultura</a></li>
+                <li><a href="">Chipi IA</a></li>
+
+            </ul>
+
+            <!--Modal nav-->
+            <button class="menu-modal" id="abrirMenu" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="modal-nav" id="modalNav">
+
+                <div class="modal-contenido">
+                    <!-- Botón de Cierre (X) -->
+                    <button class="cerrar-modal" id="cerrarMenu" aria-label="Cerrar menú">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <!-- Logo dentro de la modal -->
+                    <a href="/principal.html">
+                        <img src="/img/StudioIberia2.png" alt="StudioIberia" class="logo-modal">
+                    </a>
+                    <!-- Enlaces de navegación adaptados -->
+                    <ul class="menu-lista-modal">
+                        <li><a href="">Linx Engine</a></li>
+                        <li class="grupo-submenu">
+                            <span class="titulo-submenu">Formación Profesional</span>
+                            <ul class="submenu-modal">
+                                <li><a href="">DAW</a></li>
+                                <li><a href="">DAM</a></li>
+                                <li><a href="">Electricidad</a></li>
+                                <li><a href="">Inteligencia Artificial</a></li>
+                            </ul>
+                        </li>
+                        <li class="grupo-submenu">
+                            <span class="titulo-submenu">Manga</span>
+                            <ul class="submenu-modal">
+                                <li><a href="">Aprende a ser Mangaka</a></li>
+                                <li><a href="">Mar de Fuego</a></li>
+                                <li><a href="">Materiales</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <!-- Zona de Sesión -->
+                    <div class="sesion-modal">
+                        <i class="fa-regular fa-circle-user fa-2x icono-blanco"></i>
+                        <a href="/03 Login/index.html">Iniciar Sesión</a>
+                        <a href="">Registrarse</a>
+                    </div>
+                </div>
+            </div>
+            <!--FIN MODAL NAV-->
+        </nav>
+
+    </header>
+    <main>
+        <div class="principal">
+            <p>ÁREA BACKEND | GESTIÓN DE USUARIO</p>
+            <div class="principal-hijo">
+
+                <nav class="panel-nav nav-segundario-perfil">
+                    <a href="#progreso"><p class="noSeleccionado" >Progreso </p></a>
+                    <a href="#cursos"><p class="noSeleccionado" >Cursos</p></a>
+                    <a href="#perfil"><p class="noSeleccionado" >Perfil</p></a>
+                    <a href="#suscripciones"><p class="noSeleccionado" >Suscripciones</p></a>
+                </nav>
+
+                <!-- Panel Progreso-->
+                <div href="#progreso" class="panel-perfil ">
+                    <div>
+                        <div class="btn-izquierdo-perfil"></div>
+                        <div class="header-perfil">
+                            <div>
+
+
+                                <img class="foto-perfil" src="/img/perfil-default.avif" alt="foto-perfil-default">
+                                <h1>ESTUDIANTE STUDIO IBERIA</h1>
+                                <p>Progreso de estudios de formación</p>
+
+                            </div>
+                        </div>
+                        <div class="body-perfil">
+                            <h1>Medallas de desbloqueo</h1>
+                            <div class="nodos">nodo 1</div>
+                        </div>
+                        <div class="footer-perfil">
+                            <div class="nodosSuperados">
+                                <h3>nodos superados</h3>
+                                <p>1/13 <span id="nodoSuperados">(0%)</span></p>
+                            </div>
+                            <div class="consultasChipi">
+                                <h3>Consultas Chipi IA</h3>
+                                <p><span id="consultas">0</span> Sesiones</span></p>
+                            </div>
+                            <div class="apuntesDescargados">
+                                <h3>Apuntes Descargados</h3>
+                                <p><span id="apuntes">0</span> PDF'S</p>
+                            </div>
+                        </div>
+                        <div class="btn-derecho-perfil"></div>
+
+                        <!--<p>nombre</p>
+                    <p>Apellido</p>
+                    <p>edad</p>
+                    <p>Grado</p>-->
+                    </div>
+                    <div class="fondo-perfil">
+                        <div class="foto-perfil">
+
+                        </div>
+                    </div>
+
+                    <div></div>
+                </div>
+
+                <div href="#cursos" id="cursos" class="panel panel-cursos"><!-- este ocultar--></div>
+                <div href="#perfil" id="cursos" class="panel panel-perfil"><!-- este ocultar--></div>
+                <div href="#suscripciones" id="cursos" class="panel panel-suscripcion"><!-- este ocultar--></div>
+            </div>
+
+        </div>
+
+        </div>
+    </main>
+
+    <footer>
+
+        <p>todos los derechos reservados</p>
+
+    </footer>
+</body>
+
+</html>

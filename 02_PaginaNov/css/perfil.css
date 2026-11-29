@@ -1,0 +1,72 @@
+html,
+body {
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+    
+}
+
+/** General**/
+
+body {
+    
+    background: linear-gradient(135deg, #0a131c, #192f46);
+    /**background-attachment: fixed;**/
+    /* Mantiene el degradado fijo al hacer scroll */
+    min-height: 100vh;
+    /* Asegura que cubra toda la altura de la pantalla */
+    
+
+}
+
+.seleccioado{ background-color:orange; border-radius: 20px;}
+.noSeleccionado:hover{border: orange 1px solic; border-radius: 20px;}
+
+.caja-deshabilitada {
+    pointer-events: none;
+    /* Desactiva clics y cualquier interacción del ratón */
+    opacity: 0.6;
+    /* Oscurece / atenúa la caja */
+    filter: brightness(0.7);
+    /* Opcional: oscurece aún más el contenido interno */
+    user-select: none;
+    /* Impide que se pueda seleccionar el texto */
+    cursor: not-allowed;
+    /* Cambia el cursor si por alguna razón llegara a mostrarse */
+}
+
+/** prueba **/
+
+.tu-contenedor-principal {
+    background-color: #0d131f;
+    /* Un azul muy oscuro de base */
+    background-image:
+        radial-gradient(circle at 30% 40%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+        /* Luz difusa */
+        radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.05) 0%, transparent 40%);
+    /* Brillo cálido */
+    /* Si tienes una imagen de textura de partículas o estrellas de fondo, la puedes añadir aquí */
+}
+.principal{}
+.principal-hijo{display: flex; flex-direction: row; justify-content: center; align-items: center;}
+/** nav segundario para perfil**/
+.panel-nav{background-color: #192f46; width: calc(140px + 6vw);padding: 5px;margin: 5px;}
+.nav-segundario-perfil{}
+
+.nav-segundario-perfil > p{color:whitesmoke ; font-family: Arial, Helvetica, sans-serif;}
+/** paneles **/
+.panel-progreso{}
+.panel-cursos{}
+.panel-suscripcion{}
+.panel-perfil{display: flex; background-color: #192f46; width: 40%;padding: 5px;margin: 5px;}
+/** Características de Perfil**/
+.header-perfil{}
+
+.foto-perfil{width: 20%;width:60px}
+
+
+@media (min-width:300px){}
+
+@media (min-width:300px){}
+
+@media (min-width:300px){}
