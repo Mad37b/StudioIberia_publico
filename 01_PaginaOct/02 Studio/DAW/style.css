@@ -1,0 +1,233 @@
+/** **/
+html,body{overflow-x: hidden; margin: 0px;box-sizing: border-box;min-height: 100%;}
+/** movil **/
+h1,h2{text-align: center;}
+
+.contenedor-desactivado{
+
+    /** Para indicar que está en progreso **/
+    color:gray;
+    cursor:progress;
+    
+}
+
+@media (min-width: 225px){
+.navegador-principal{ background-color:#1A2530; display: flex; justify-content: space-between;; margin: 0px; box-sizing: border-box;}
+.icono-blanco{width: 20%;}
+nav div{font-size: 10px;} /** letra de INICIAR SESIÓN Y REGISTRAR **/
+nav ul{font-size: 10px;}
+header nav a img{width: 0%; display: none; } /** Logo**/
+header nav a {display: inline-block; /* O 'block' según necesites */
+    margin: 0px;
+    padding: 0px ;
+    line-height: 1; } /** Logo**/
+header nav ul{width:20%;font-size: 12px;}
+header nav ul li{position: relative; width:100%; font-size: 12px; list-style: none;display: inline-block; }
+header nav ul li a {width:100%; font-size: 12px;list-style: none; }
+
+
+
+/* El submenú base */
+.activar-nav {
+    position: absolute;
+    background-color: rgb(63, 103, 136);
+    /* El truco: eliminamos MARGIN y usamos TOP 100% para pegarlo al padre */
+    margin: 0; 
+    top: 100%; 
+    left: 0;
+    padding: 5px;
+    text-align: center;
+    min-width: 150px;
+    z-index: 0;
+}
+
+/* El submenú cuando el ratón está encima de él */
+.activar-nav:hover {
+    cursor: pointer;
+    background-color: #1A2530; /* Cambia al color oscuro */
+    /* No es necesario repetir position, top, margin ni padding aquí, el CSS los hereda */
+}/**MAIN**/
+
+.padrePresentacion{display: flex; justify-content: center;}
+
+.hijoPresentacion{}
+
+/** contendor **/
+.contenedorPadre1 {display: flex; justify-content: center; flex-direction: column; }
+
+
+/**contenido del hijo 1 2 3 4**/
+
+/** Contenedor principal **/
+.contenedorPadre1 {
+    display: flex; 
+    justify-content: center; 
+    flex-direction: column; 
+}
+
+/** Estilos base para los hijos **/
+.contenedorHijo1, .contenedorHijo2, .contenedorHijo3, .contenedorHijo4 { 
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    flex-wrap: wrap;
+    background-color: whitesmoke; 
+}
+
+/** Borde redondeado a los hijos directos **/
+.contenedorHijo1 > *, .contenedorHijo2 > *, .contenedorHijo3 > *, .contenedorHijo4 > * {
+    border-radius: 20px;
+}
+
+/** Elementos impares (1º, 3º, 5º...) **/
+.contenedorHijo1 > *:nth-child(odd), 
+.contenedorHijo2 > *:nth-child(odd), 
+.contenedorHijo3 > *:nth-child(odd), 
+.contenedorHijo4 > *:nth-child(odd) {
+    background-color: #1A2530;
+    font-size: 28px; 
+    color: white; 
+    text-align: center; 
+    padding: 50px; 
+    margin: 5px; 
+}
+
+/** Elementos pares (2º, 4º, 6º...) **/
+.contenedorHijo1 > *:nth-child(even), 
+.contenedorHijo2 > *:nth-child(even), 
+.contenedorHijo3 > *:nth-child(even), 
+.contenedorHijo4 > *:nth-child(even) {
+    background-color: #df720c;
+    font-size: 28px; 
+    color: white; 
+    text-align: center; 
+    padding: 50px; 
+    margin: 5px; 
+}
+
+/** Efecto Hover al pasar el ratón **/
+.contenedorHijo1 > *:hover, 
+.contenedorHijo2 > *:hover, 
+.contenedorHijo3 > *:hover, 
+.contenedorHijo4 > *:hover {
+    background-color: aqua;
+    color: black; /* Opcional: para que se lea bien con fondo aqua */
+}
+
+
+.SQL{display: flex;justify-content: center;}
+
+
+.caja1{font-size: 18px; text-align: center; margin:5px;}
+.caja2{display: flex;flex-direction: column;}
+
+.caja2 p{ font-size: 18px; color:white; }
+.caja2 h1{ font-size: 28px; color:white; text-align: center; }
+
+/** footer **/
+
+footer{ background-color: cadetblue;}
+.piePagina{display:flex;justify-content: center; align-content: center;}
+
+.piePaginaHijo{}
+
+.piePaginaHijo p{ font-size: 16px; text-shadow: #333 1px 1px 2px;}
+}
+
+@media (min-width: 1024px){
+.navegador-principal {background-color: #1A2530;display: flex;justify-content: space-between;align-items: center;margin: 0px;box-sizing: border-box;position: relative;}
+
+.icono-blanco {width: 70%;margin: 5px;
+}
+
+/* Estilo general para textos de iniciar sesión y registrar */
+nav div {font-size: 20px;margin: 10px;color: white;}
+
+header nav a {color: white;text-decoration: none;}
+
+header nav a img {display: block;width: 100%;margin: 20px;
+}
+
+/* Contenedor principal de la lista del menú */
+header nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Elementos principales del menú (los 'li' padres del desplegable) */
+header nav ul li {
+    
+    position: relative; /* Clave para que el submenú absoluto se ancle aquí */
+    list-style: none;
+    display: inline-block;
+    margin: 0 15px;
+    font-size: 30px;
+    color: white;
+}
+
+/* Enlaces del menú principal */
+header nav ul > li > a {
+    
+    font-size: 28px;
+    color: white;
+    text-decoration: none;
+    display: block;
+}
+
+/* El submenú desplegable */
+.activar-nav {
+    
+    position: absolute;
+    background-color: rgb(63, 103, 136);
+    top: 100%; /* Justo debajo del elemento li padre */
+    left: 0;
+    margin: 0;
+    padding: 5px 0;
+    list-style: none;
+    min-width: 160px;
+    display: none;
+    flex-direction: column; /* Organiza los subelementos en columna vertical */
+    z-index: 100; /* Lo coloca por encima de las capas inferiores */
+    box-shadow: 0px 4px 6px rgba(0,0,0,0.3);
+}
+
+/* Elementos dentro del submenú */
+.activar-nav li {
+    width: 100%;
+    margin: 0;
+}
+
+.activar-nav li a {
+    font-size: 14px;
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    display: block;
+    text-align: left;
+}
+
+/* Efecto hover para el submenú */
+.activar-nav li a:hover {
+    display:block;
+    background-color: #1A2530;
+    color: #df720c;
+}
+/* 2. EL TRUCO DEL HOVER: Al poner el ratón sobre el 'li' padre, mostramos su submenú */
+header nav ul li:hover .activar-nav {
+    display: flex; /* Lo hace visible y mantiene el formato en columna */
+}
+
+
+.contenedorPadre1 {  }
+
+.contenedorHijo1, .contenedorHijo2, .contenedorHijo3, .contenedorHijo4 { 
+    display: flex; flex-direction: row;
+    align-items: center; 
+    flex-wrap: wrap;
+    justify-content: center;
+    background-color: whitesmoke; 
+}
+
+}

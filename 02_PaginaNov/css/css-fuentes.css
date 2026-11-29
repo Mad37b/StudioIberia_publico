@@ -1,0 +1,9 @@
+
+header{}
+
+main h1,h2,h3,p,span,b{font-family: 'Inter', 'Roboto', sans-serif;}
+
+button{font-family: 'Inter', 'Roboto', sans-serif;}
+
+h1{color:whitesmoke;font-family: 'Inter', 'Roboto', sans-serif;}
+p,span,a,li,button{font-family: 'Inter', 'Roboto', sans-serif!important; color: white;}

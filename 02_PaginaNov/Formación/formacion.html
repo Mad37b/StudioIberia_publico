@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/formacion.css">
+  <link rel="stylesheet" href="/css/formacion copy.css">
+  <link rel="stylesheet" href="/css/css-modal-nav.css">
+  <link rel="stylesheet" href="/css/css-fuentes.css">
+  <title>Document</title>
+</head>
+
+<body>
+  <nav name="navegador-principal" class="navegador-principal">
+    <a href="/principal.html"><img src="/img/StudioIberia2.png" alt="StudioIberia"></a>
+    <!--Nav PC-->
+
+    <ul>
+      <li><a href="">Linx Engine</a></li>
+      <li>Formación Profesional <ul class="activar-nav">
+          <li><a href="">DAW</a></li>
+          <li><a href="">DAM</a></li>
+          <li><a href="">Electricidad</a></li>
+          <li><a href="">Inteligencia Artificial</a></li>
+        </ul>
+      </li>
+      <li>Manga <ul class="activar-nav">
+          <li><a href="">Aprende a ser Mangaka</a></li>
+          <li><a href="">Mar de Fuego</a></li>
+          <li><a href="">Materiales</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <!--Modal nav-->
+    <button class="menu-modal" id="abrirMenu" aria-label="Abrir menú">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="modal-nav" id="modalNav">
+
+      <div class="modal-contenido">
+        <!-- Botón de Cierre (X) -->
+        <button class="cerrar-modal" id="cerrarMenu" aria-label="Cerrar menú">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <!-- Logo dentro de la modal -->
+        <a href="/02 Studio/index.html">
+          <img src="/02 Studio/Imagenes/StudioIberia2.png" alt="StudioIberia" class="logo-modal">
+        </a>
+        <!-- Enlaces de navegación adaptados -->
+        <ul class="menu-lista-modal">
+          <li><a href="">Linx Engine</a></li>
+          <li class="grupo-submenu">
+            <span class="titulo-submenu">Formación Profesional</span>
+            <ul class="submenu-modal">
+              <li><a href="">DAW</a></li>
+              <li><a href="">DAM</a></li>
+              <li><a href="">Electricidad</a></li>
+              <li><a href="">Inteligencia Artificial</a></li>
+            </ul>
+          </li>
+          <li class="grupo-submenu">
+            <span class="titulo-submenu">Manga</span>
+            <ul class="submenu-modal">
+              <li><a href="">Aprende a ser Mangaka</a></li>
+              <li><a href="">Mar de Fuego</a></li>
+              <li><a href="">Materiales</a></li>
+            </ul>
+          </li>
+        </ul>
+        <!-- Zona de Sesión -->
+        <div class="sesion-modal">
+          <i class="fa-regular fa-circle-user fa-2x icono-blanco"></i>
+          <a href="/03 Login/index.html">Iniciar Sesión</a>
+          <a href="">Registrarse</a>
+        </div>
+      </div>
+    </div>
+    <!--FIN MODAL NAV-->
+  </nav>
+  <main class="formacion">
+
+    <header class="formacion-header">
+
+      <span class="formacion-etiqueta">FORMACIÓN PROFESIONAL</span>
+
+      <h1>Informática y Comunicaciones</h1>
+
+      <p>
+        Formación profesional orientada al desarrollo,
+        sistemas y tecnologías digitales.
+      </p>
+
+    </header>
+
+
+    <!-- ======================================================
+             TARJETAS PRINCIPALES
+             ====================================================== -->
+
+    <section class="ramas-formacion">
+
+      <div class="rama-card bloqueado" data-rama="medio">
+
+        <div class="rama-icono">🖥️</div>
+
+        <span class="rama-nivel">GRADO MEDIO</span>
+
+        <h2>Sistemas Microinformáticos y Redes</h2>
+
+        <p>
+          Formación orientada al montaje, mantenimiento,
+          sistemas operativos, redes y soporte informático.
+        </p>
+
+        <span class="rama-flecha">→</span>
+
+      </div>
+
+
+      <div class="rama-card" data-rama="superior">
+
+        <div class="rama-icono">
+          💻
+        </div>
+
+        <span class="rama-nivel">GRADO SUPERIOR</span>
+
+        <h2>Desarrollo y Sistemas</h2>
+
+        <p>
+          Ciclos superiores especializados en desarrollo
+          de aplicaciones, sistemas y administración de redes.
+        </p>
+
+        <span class="rama-flecha">→</span>
+
+      </div>
+
+
+      <div class="rama-card bloqueado" data-rama="especializacion">
+
+        <div class="rama-icono">🤖</div>
+
+        <span class="rama-nivel">ESPECIALIZACIÓN</span>
+
+        <h2>Cursos de Especialización / Máster FP</h2>
+
+        <p>
+          Formación avanzada en inteligencia artificial,
+          ciberseguridad, videojuegos y otras tecnologías.
+        </p>
+
+        <span class="rama-flecha">
+          →
+        </span>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+             CONTENIDO DE LA RAMA SELECCIONADA
+             ====================================================== -->
+
+    <section id="contenido-rama" class="contenido-rama">
+
+      <div class="contenido-rama-header">
+
+        <div>
+
+          <span id="rama-etiqueta">GRADO MEDIO</span>
+
+          <h2 id="rama-titulo">Sistemas Microinformáticos y Redes</h2>
+
+        </div>
+
+        <button id="cerrar-rama" type="button">×</button>
+      </div>
+      <div id="ciclos-grid" class="ciclos-grid"></div>
+    </section>
+  </main>
+</body>
+
+
+<footer>
+  <div class="piePagina">
+    <div class="piePaginaHijo">
+      <h1>STUDIO IBERIA</h1>
+      <span class="separador">|</span>
+      <p>Educación, Ocio y Divulgación Cultural • Proyecto TFC</p>
+
+
+    </div>
+    <div class="piePaginaDatos">
+      <p>@Todos los derechos reservados</p>
+      <a href="/otrapágina">
+        <p>Contacta</p>
+      </a>
+      <p>2026</p>
+    </div>
+
+    <div class="piePaginaIndice">
+      <p><a href="#">Inicio</a></p>
+      <p><a href="/Formación/DAW/DAW.html">Formación</a></p>
+      <p><a href="/Cultura/??">Cultura</a></p>
+      <p><a href="/Proyectos/??">Proyectos</a></p>
+      <p><a href="/Chipi/chipi.html">Chipi IA</a></p>
+    </div>
+
+  </div>
+
+</footer>
+<script src="/js/modal-nav.js"></script>
+<script src="/js/formacion.js"></script>
+</html>

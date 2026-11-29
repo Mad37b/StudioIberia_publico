@@ -1,0 +1,270 @@
+html,body{overflow-x: hidden; margin: 0px;box-sizing: border-box;height: 100%;}
+/**
+/** font awesome iconos **/
+.icono-blanco{color:white;}
+
+/** General **/
+
+h1{color:blue}
+/** arreglado para QHD**/
+.chipi{top:50%;right:30px; width: 80px; max-width: 100%; z-index: 10; position:fixed; margin:10px; border-radius: 60px; transform: translateY(-50%) scale(1); 
+    transition: transform 0.3s ease-in-out; box-shadow: 1px 6px 10px rgb(43, 43, 43);  }
+
+.chipi:hover{transform: translateY(-50%) scale(1.15); box-shadow: 0 10px 20px rgba(0,0,0,0.2);}
+/**Header y Navegador **/
+
+
+@media (min-width: 375px){
+.navegador-principal{ background-color:#1A2530; display: flex; justify-content: space-between;; margin: 0px; box-sizing: border-box;}
+.icono-blanco{width: 20%;}
+nav div{font-size: 10px;} /** letra de INICIAR SESIÓN Y REGISTRAR **/
+nav ul{font-size: 10px;}
+header nav a img{width: 0%; display: none; } /** Logo**/
+header nav a {display: inline-block; /* O 'block' según necesites */
+    margin: 0px;
+    padding: 0px ;
+    line-height: 1; } /** Logo**/
+header nav ul{width:20%;font-size: 12px;}
+header nav ul li{width:100%; font-size: 12px; }
+header nav ul li a {width:100%; font-size: 12px;}
+
+
+
+/* El submenú base */
+.activar-nav {
+    position: absolute;
+    background-color: rgb(63, 103, 136);
+    /* El truco: eliminamos MARGIN y usamos TOP 100% para pegarlo al padre */
+    margin: 0; 
+    top: 100%; 
+    left: 0;
+    padding: 5px;
+    text-align: center;
+    min-width: 150px;
+    z-index: 10;
+}
+
+/* El submenú cuando el ratón está encima de él */
+.activar-nav:hover {
+    cursor: pointer;
+    background-color: #1A2530; /* Cambia al color oscuro */
+    /* No es necesario repetir position, top, margin ni padding aquí, el CSS los hereda */
+}
+/** contendor **/
+.contenedorPadre1 {display: flex; justify-content: center; align-content: center;}
+.contenedorHijo1 {display: flex; justify-content: center; align-content: center;}
+
+/****/
+
+
+.caja1{font-size: 18px; text-align: center; margin:5px;}
+.caja2{display: flex;flex-direction: column;}
+
+.caja2 p{ font-size: 18px; color:white; }
+.caja2 h1{ font-size: 28px; color:white; text-align: center; }
+}
+
+
+
+
+@media (min-width: 768px){
+
+nav div{font-size: 16px;} /** letra de INICIAR SESIÓN Y REGISTRAR **/
+header nav ul{width: 50%;font-size: 26px;}
+
+ul{padding:0px 0px 0px 0px;margin:0 auto}/** revisar listas **/
+header nav ul li{width:50%; font-size: 16px;margin: 20px 15px 0px 0px;}
+header nav ul li a {width:50%; font-size: 16px;}
+header nav a img{width: 80%; display: block;padding: 10px 0px; margin: 10px 0px;} /** Logo**/
+
+/* El submenú base */
+.activar-nav {
+    position: absolute;
+    background-color: rgb(63, 103, 136);
+    /* El truco: eliminamos MARGIN y usamos TOP 100% para pegarlo al padre */
+    margin: 0; 
+    top: 100%; 
+    left: 0;
+    padding: 5px;
+    text-align: center;
+    min-width: 150px;
+    z-index: 10;
+}
+
+
+.caja2 p{color:white; text-align: left; font-size: 22px; font-family: Arial, Helvetica, sans-serif;}
+.icono-blanco{margin: 14 10px;}
+.sesionPadre{display: block; justify-content: flex-start;}
+.sesionHijo{}
+}
+
+@media (min-width: 1024px){
+.navegador-principal{justify-content: space-between; margin: 0px; box-sizing: border-box;}
+
+header nav a img{width: 100%; display: block;} /** Logo**/
+.contenedor1{display: flex; justify-content: center; margin:10px;padding:10px;flex-direction: row;}/** tamaño del contenedor 1**/
+/** **/
+
+/** NAV - pasamos modo tablet/movil a PC**/
+.navegador-principal{justify-content: space-around;}
+ul{padding:0px 0px 10px;}/** revisar listas **/
+.icono-blanco{width: 100%;}
+nav div{font-size: 16px;} /** letra de INICIAR SESIÓN Y REGISTRAR **/
+header nav ul{width: 50%;font-size: 26px;}
+
+/* El submenú base */
+.activar-nav {
+    top: 100%; 
+    left: 0;
+    padding: 5px;
+
+    min-width: 320px;
+    z-index: 10;
+}
+
+header nav ul li{width:100%; font-size: 26px;margin: 40px 0px;}
+header nav ul li a {width:100%; font-size: 26px;}
+
+}
+
+@media (min-width: 1920px){
+
+
+}
+
+@media (min-width:1440px){header nav a img{width: 100%; display: block;} /** Logo**/}
+
+nav ul {
+    list-style-type: none; 
+}
+
+nav ul { 
+    display: flex; 
+    justify-content: center; 
+    font-family: Verdana, Geneva, Tahoma, sans-serif; 
+    font-size: 24px; 
+    text-align: center;
+}
+
+nav ul li { 
+    display: block; 
+    position: relative; /* Indispensable para que el submenú no vuele fuera de la pantalla */
+    margin: 5px; 
+    color: white; 
+}
+
+nav ul li a {
+    color: white; 
+    text-decoration: none; 
+}
+
+/** sub listas del nav **/
+nav ul li ul { 
+    display: none; 
+    flex-direction: column;
+    align-items: center; 
+    list-style: none;
+    padding: 0;
+}
+
+/** desplegar nav **/
+nav ul li:hover > ul { 
+    display: flex; 
+    position: absolute; 
+    background-color: rgb(89, 128, 161); 
+    left: 50%;                 /* Lo centra de forma segura respecto al elemento padre */
+    transform: translateX(-50%); /* Evita desbordamientos a un lado u otro */
+    white-space: nowrap;       /* Evita que los textos largos se rompan mal en pantallas pequeñas */
+}
+
+/** opcion clase **/
+.activar-nav:hover { 
+    position: absolute; 
+    background-color: rgb(63, 103, 136);
+}
+
+/** LOGIN **/
+
+nav div {padding: 10px; /**float: ;**/ position: relative; font-family: Arial, Helvetica, sans-serif; }
+span a{color:white}
+span{}
+/** Main **/
+img[src="../zorro.jpg"]{width: 50%;}
+img[src="../ballena.jpg"]{width: 50%;}
+img[src="Imagenes/aguila.jpg"]{width: 10%;}
+
+.contenedorImagenes img {display: none;width: 100%; }
+
+.contenedorImagenes img.active {display: block;}
+
+/** Carrusel Main ** /
+
+
+/**Modal **/
+
+.modal-desactivada{ display: none; }
+
+.modal-activada{display: block; width: 400px; height: 300px; background-color: yellowgreen; box-shadow: 10px 60px 100px rgb(43, 43, 43);}
+
+#quitar-modal {
+  cursor: pointer;
+  user-select: none; /* Evita que el texto de la X se seleccione sin querer al hacer doble clic */
+}
+
+#quitar-modal:hover {
+  color: red; /* La X se pondrá roja al pasar el cursor */
+}
+
+
+
+.modal-padre{display:flex; justify-content: center; }
+
+.modal-hijo{ padding:10px}
+
+.avatar-chipi {width: 100%;}
+
+/** portada **/
+
+.principal-padre{ background-color: green; margin: 0px; padding:10px}
+
+.principal-hijo{ background-color: orange; display:flex; flex-direction: row; justify-content: space-between;}
+
+
+/** Main **/
+
+.btn-padre{display: flex;  ;}
+.btn-personalizado{ background-color: transparent; border:none;cursor: pointer;
+  opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease, visibility 1s ease;
+
+}
+.btn-padre:hover .btn-personalizado {
+    opacity: 1;
+    visibility: visible;
+   background:linear-gradient(90deg, #1A2530 0%, #173a58 100%)
+}
+.Seccion2{}
+.btn-flecha{background-color: aliceblue; border-radius: 60px;  padding:10px 20px 10px 10px;color:#989595;}
+
+
+.caja2{display: flex; justify-content: flex-start; padding: 30px; flex-direction: column; margin: 5px; border-radius: 20px;    height: 381px;}
+.caja2 h1 {color: whitesmoke;  text-shadow: -1px -1px 0 #333,  1px -1px 0 #333,-1px  1px 0 #333,1px  1px 0 #333;}
+
+.caja2:nth-child(even){background-color: orange;}
+.caja2:nth-child(odd){background-color:#1A2530;}
+
+/** **/
+
+/** footer **/
+
+footer{ background-color: cadetblue;}
+.piePagina{display:flex;justify-content: center; align-content: center;}
+
+.piePaginaHijo{}
+
+.piePaginaHijo p{ font-size: 16px; text-shadow: #333 1px 1px 2px;}
+
+
+
+

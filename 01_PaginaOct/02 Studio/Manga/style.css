@@ -1,0 +1,4 @@
+.padre{display:flex;justify-content: center; padding: 10px; margin: 10px;}
+.hijo{display: flex; justify-content: space-around; padding: 10px; margin: 10px;}
+.producto img{padding: 10px;}
+.texto{}

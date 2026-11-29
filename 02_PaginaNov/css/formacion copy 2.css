@@ -1,0 +1,939 @@
+/** General **/
+
+
+/** **/
+html,body{overflow-x: hidden; margin: 0px;box-sizing: border-box;min-height: 100%;background: linear-gradient(135deg, #0a131c, #192f46);}
+/** movil **/
+h1,h2{text-align: center; color: white;}
+
+.contenedor-desactivado{/** Para indicar que está en progreso **/color:gray;cursor:progress;}
+
+/* ================================================================
+   FORMACION - ESTILOS GENERALES
+   ================================================================ */
+
+.formacion {
+  min-height: 100vh;
+  padding: 50px 7%;
+  color: #10202d;
+
+  background:
+    radial-gradient(
+      circle at 75% 20%,
+      rgba(0, 220, 255, 0.15),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #061522 0%,
+      #0b2235 50%,
+      #071722 100%
+    );
+
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* ================================================================
+   DECORACIÓN DE CIRCUITOS
+   ================================================================ */
+
+.formacion::before {
+  content: "";
+  position: absolute;
+
+  width: 600px;
+  height: 600px;
+
+  right: -200px;
+  top: 20px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(0, 230, 255, 0.15) 1px,
+      transparent 2px
+    );
+
+  background-size: 22px 22px;
+
+  opacity: 0.35;
+
+  pointer-events: none;
+}
+
+
+/* ================================================================
+   CABECERA
+   ================================================================ */
+
+.formacion-header {
+  max-width: 1200px;
+  margin: 0 auto 35px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  position: relative;
+  z-index: 1;
+}
+
+.formacion-header h1 {
+  margin: 8px 0;
+
+  font-size: clamp(1.8rem, 4vw, 3rem);
+
+  color: #dffaff;
+
+  font-weight: 700;
+}
+
+.formacion-header p {
+  margin: 0;
+
+  color: #8db6c8;
+
+  font-size: 1rem;
+}
+
+.formacion-etiqueta {
+  color: #31d9f5;
+
+  font-size: 0.75rem;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+
+/* ================================================================
+   DECORACIÓN
+   ================================================================ */
+
+.formacion-decoracion {
+  display: flex;
+  gap: 8px;
+}
+
+.formacion-decoracion span {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #25d9ef;
+
+  box-shadow:
+    0 0 15px rgba(37, 217, 239, 0.8);
+}
+
+
+/* ================================================================
+   CURRICULUM
+   ================================================================ */
+
+.curriculum {
+  max-width: 1200px;
+  margin: auto;
+
+  position: relative;
+  z-index: 2;
+}
+
+
+/* ================================================================
+   TABS
+   ================================================================ */
+
+.curso-tabs {
+  display: flex;
+  align-items: flex-end;
+
+  padding-left: 20px;
+}
+
+.curso-tab {
+  border: none;
+
+  padding: 16px 35px;
+
+  background: #d8e6eb;
+
+  color: #172a35;
+
+  font-size: 1rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  border-radius: 12px 12px 0 0;
+
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.curso-tab:hover {
+  transform: translateY(-2px);
+}
+
+.curso-tab.activo {
+  background: #f5fcff;
+
+  color: #0c2938;
+}
+
+
+/* ================================================================
+   CONTENEDOR PRINCIPAL
+   ================================================================ */
+
+.curriculum-contenido {
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 3fr)
+    minmax(280px, 1fr);
+
+  gap: 20px;
+
+  padding: 25px;
+
+  background:
+    rgba(239, 249, 252, 0.97);
+
+  border-radius: 0 12px 12px 12px;
+
+  box-shadow:
+    0 15px 50px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ================================================================
+   GRID DE MÓDULOS
+   ================================================================ */
+
+.modulos-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(150px, 1fr));
+
+  gap: 20px;
+}
+
+
+/* ================================================================
+   TARJETA
+   ================================================================ */
+
+.modulo-card {
+
+  min-height: 165px;
+
+  padding: 20px;
+
+  border-radius: 14px;
+
+  border: 1px solid rgba(0, 170, 190, 0.25);
+
+  background:
+    linear-gradient(
+      145deg,
+      #f4fdff,
+      #dceff3
+    );
+
+  box-shadow:
+    0 8px 25px rgba(0, 90, 110, 0.12);
+
+  cursor: pointer;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+
+/* brillo */
+
+.modulo-card::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 130px;
+  height: 130px;
+
+  top: -50px;
+  right: -50px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(0, 220, 255, 0.3),
+      transparent 70%
+    );
+
+  pointer-events: none;
+}
+
+
+.modulo-card:hover {
+
+  transform:
+    translateY(-6px);
+
+  box-shadow:
+    0 15px 35px rgba(0, 160, 190, 0.25);
+
+  border-color:
+    rgba(0, 200, 230, 0.7);
+}
+
+
+/* tarjeta seleccionada */
+
+.modulo-card.seleccionado {
+
+  border-color: #0bc9e6;
+
+  box-shadow:
+    0 0 0 2px rgba(11, 201, 230, 0.2),
+    0 15px 35px rgba(0, 180, 210, 0.25);
+}
+
+
+/* ================================================================
+   TÍTULO TARJETA
+   ================================================================ */
+
+.modulo-card h3 {
+
+  margin: 0;
+
+  font-size: 1.05rem;
+
+  line-height: 1.25;
+
+  color: #10242e;
+}
+
+
+/* ================================================================
+   ICONO
+   ================================================================ */
+
+.modulo-icono {
+
+  width: 65px;
+  height: 65px;
+
+  margin: auto;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 2.5rem;
+
+  color: #00a9c2;
+
+  text-shadow:
+    0 0 15px rgba(0, 210, 240, 0.5);
+}
+
+
+/* ================================================================
+   INFORMACIÓN LATERAL
+   ================================================================ */
+
+.info-modulo {
+
+  min-height: 100%;
+
+  padding: 25px;
+
+  background:
+    linear-gradient(
+      160deg,
+      #e1f2f6,
+      #cde5ea
+    );
+
+  border-radius: 14px;
+
+  border-left:
+    3px solid #102d3b;
+
+  box-shadow:
+    inset 0 0 25px rgba(0, 130, 160, 0.05);
+}
+
+
+.info-etiqueta {
+
+  color: #009bb5;
+
+  font-size: 0.7rem;
+
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+}
+
+
+.info-modulo h2 {
+
+  margin:
+    7px 0 20px;
+
+  font-size: 1.45rem;
+
+  color: #102632;
+}
+
+
+.info-modulo p {
+
+  font-size: 0.9rem;
+
+  line-height: 1.5;
+
+  color: #334c57;
+}
+
+
+/* ================================================================
+   SUBTEMAS
+   ================================================================ */
+
+.info-subtitulo {
+
+  margin-top: 25px;
+  margin-bottom: 10px;
+
+  font-size: 0.9rem;
+
+  font-weight: 800;
+
+  color: #132b36;
+}
+
+
+.info-modulo ul {
+
+  padding-left: 20px;
+
+  margin-bottom: 25px;
+}
+
+
+.info-modulo li {
+
+  margin-bottom: 6px;
+
+  font-size: 0.85rem;
+
+  color: #405862;
+}
+
+
+/* ================================================================
+   BOTÓN
+   ================================================================ */
+
+.boton-temario {
+
+  border: none;
+
+  padding: 11px 18px;
+
+  border-radius: 8px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #143b4d,
+      #0b2938
+    );
+
+  color: white;
+
+  cursor: pointer;
+
+  font-size: 0.8rem;
+
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+
+.boton-temario:hover {
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 20px rgba(0, 40, 60, 0.3);
+}
+
+
+/* ================================================================
+   PAGINACIÓN
+   ================================================================ */
+
+.paginacion {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 6px;
+
+  margin-top: 20px;
+}
+
+
+.paginacion button {
+
+  width: 32px;
+  height: 32px;
+
+  border: none;
+
+  border-radius: 6px;
+
+  background: #d8e8ec;
+
+  color: #193541;
+
+  cursor: pointer;
+
+  font-weight: 600;
+}
+
+
+.paginacion button:hover {
+
+  background: #bde5ec;
+}
+
+
+.paginacion button.activo {
+
+  background: #143c4c;
+
+  color: white;
+}
+
+
+/* ================================================================
+   RECURSOS
+   ================================================================ */
+
+.recursos {
+
+  max-width: 1200px;
+
+  margin: 20px auto 0;
+
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap: 20px;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+
+.recursos-bloque {
+
+  padding: 22px;
+
+  border-radius: 12px;
+
+  background:
+    rgba(5, 24, 37, 0.92);
+}
+
+
+.recursos-bloque h2 {
+
+  margin-top: 0;
+
+  font-size: 0.95rem;
+
+  color: #ffd85a;
+}
+
+
+.recursos-bloque a {
+
+  display: block;
+
+  margin: 10px 0;
+
+  color: #d6faff;
+
+  text-decoration: underline;
+
+  font-size: 0.85rem;
+}
+
+
+.recursos-bloque a:hover {
+
+  color: #28d9ef;
+}
+
+
+.recursos-bloque a span {
+
+  margin-right: 8px;
+}
+
+
+.adicionales h2 {
+
+  color: #31d9f5;
+}
+
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+
+@media (max-width: 900px) {
+
+  .curriculum-contenido {
+
+    grid-template-columns: 1fr;
+  }
+
+  .info-modulo {
+
+    border-left: none;
+
+    border-top: 3px solid #102d3b;
+  }
+
+}
+
+
+@media (max-width: 700px) {
+
+  .formacion {
+
+    padding: 30px 15px;
+  }
+
+
+  .formacion-header {
+
+    display: block;
+  }
+
+
+  .formacion-header h1 {
+
+    font-size: 1.8rem;
+  }
+
+
+  .modulos-grid {
+
+    grid-template-columns:
+      repeat(2, minmax(130px, 1fr));
+  }
+
+
+  .curriculum-contenido {
+
+    padding: 15px;
+  }
+
+
+  .curso-tabs {
+
+    padding-left: 5px;
+  }
+
+
+  .curso-tab {
+
+    padding: 13px 20px;
+  }
+
+
+  .recursos {
+
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+@media (max-width: 480px) {
+
+  .modulos-grid {
+
+    grid-template-columns: 1fr;
+  }
+
+
+  .modulo-card {
+
+    min-height: 140px;
+  }
+
+}
+
+
+
+@media (min-width: 325px){
+        .cabecera-principal{background-color:#1A2530;}
+        .navegador-principal{display: block;background-color: #1A2530;justify-content: space-between;align-items: center;padding: 20px 20px;box-sizing: border-box;font-family: Arial, Helvetica, sans-serif;color: white;margin-bottom: 15px;}
+        .icono-blanco{width: 20%;color: white;}
+        nav div{font-size: 10px;} /** letra de INICIAR SESIÓN Y REGISTRAR **/
+        nav ul{font-size: 10px;}
+        header nav a img{width: 0%; display: none; } /** Logo**/
+        header nav a {display: inline-block; /* O 'block' según necesites */margin: 0px;padding: 0px ;line-height: 1; text-decoration: none; color: white; } /** Logo**/
+        header nav ul{width:20%;font-size: 12px;}
+        header nav ul li{position: relative; width:100%; font-size: 12px; list-style: none;display: inline-block; }
+        header nav ul li a {width:100%; font-size: 12px;list-style: none; }
+
+        /* El submenú base */
+        .activar-nav {
+            position: absolute;
+            background-color: rgb(63, 103, 136);
+            /* El truco: eliminamos MARGIN y usamos TOP 100% para pegarlo al padre */
+            margin: 0; 
+            top: 100%; 
+            left: 0;
+            padding: 5px;
+            text-align: center;
+            min-width: 150px;
+            z-index: 0;
+        }
+
+        /* El submenú cuando el ratón está encima de él */
+        .activar-nav:hover {cursor: pointer;background-color: #1A2530; /* Cambia al color oscuro */
+            /* No es necesario repetir position, top, margin ni padding aquí, el CSS los hereda */}/**MAIN**/
+
+        .padrePresentacion{display: flex; justify-content: center;}
+
+        .hijoPresentacion{}
+
+        /** contendor **/
+        .contenedorPadre1 {display: flex; justify-content: center; flex-direction: column; }
+
+
+        /**contenido del hijo 1 2 3 4**/
+
+        /** Contenedor principal **/
+        .contenedorPadre1 {
+            /**
+            display: flex; 
+            justify-content: center; 
+            flex-direction: column; **/
+        }
+
+        /** Estilos base para los hijos **/
+        .contenedorHijo1, .contenedorHijo2, .contenedorHijo3, .contenedorHijo4 { 
+        /** display: flex;
+            flex-direction: column;
+            align-items: center; 
+            flex-wrap: wrap;**/
+            /**background-color: whitesmoke;**/ 
+        }
+
+        /** Borde redondeado a los hijos directos **/
+        .contenedorHijo1 > *, .contenedorHijo2 > *, .contenedorHijo3 > *, .contenedorHijo4 > * {
+            border-radius: 20px;
+        }
+
+        /** Elementos impares (1º, 3º, 5º...) **/
+        .contenedorHijo1 > *:nth-child(odd), 
+        .contenedorHijo2 > *:nth-child(odd), 
+        .contenedorHijo3 > *:nth-child(odd), 
+        .contenedorHijo4 > *:nth-child(odd) {background-color: #1A2530;font-size: 28px; color: white; text-align: center; padding: 50px; margin: 5px; }
+
+        /** Elementos pares (2º, 4º, 6º...) **/
+        .contenedorHijo1 > *:nth-child(even), 
+        .contenedorHijo2 > *:nth-child(even), 
+        .contenedorHijo3 > *:nth-child(even), 
+        .contenedorHijo4 > *:nth-child(even) {background-color: #df720c;font-size: 28px; color: white; text-align: center; padding: 50px; margin: 5px; }
+
+        /** Efecto Hover al pasar el ratón **/
+        .contenedorHijo1 > *:hover, 
+        .contenedorHijo2 > *:hover, 
+        .contenedorHijo3 > *:hover, 
+        .contenedorHijo4 > *:hover {background-color: aqua;color: black; /* Opcional: para que se lea bien con fondo aqua */}
+
+
+        .SQL{display: flex;justify-content: center;}
+
+
+        .caja1{font-size: 18px; text-align: center; margin:5px;}
+        .caja2{display: flex;flex-direction: column;}
+
+        .caja2 p{ font-size: 18px; color:white; }
+        .caja2 h1{ font-size: 28px; color:white; text-align: center; }
+
+        /** footer **/
+
+        footer{  background-color: #173a58 !important; max-height: 700px;}
+        .piePagina{display:flex;justify-content: center; align-content: center;}
+        .piePaginaHijo h1 {font-size: 14px;}
+        .piePaginaHijo a{color: white; text-decoration: none; transition: color 0.3s ease-in-out;}
+        .piePaginaHijo{gap: 0px!important;flex-direction: row !important;}
+        /**text-shadow: #333 1px 1px 2px;**/
+        .piePaginaHijo p{ font-size: 12px; }
+        }
+
+@media (min-width: 1024px){
+        .navegador-principal {background-color: #1A2530;display: flex;justify-content: space-between;align-items: center;margin: 0px;box-sizing: border-box;position: relative;}
+
+        .icono-blanco {width: 70%;margin: 5px;}
+
+        /* Estilo general para textos de iniciar sesión y registrar */
+        nav div {font-size: 20px;margin: 10px;color: white;}
+
+        header nav a {color: white;text-decoration: none;}
+
+        header nav a img {display: block;width: 100%;margin: 20px;
+        }
+
+        /* Contenedor principal de la lista del menú */
+        header nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Elementos principales del menú (los 'li' padres del desplegable) */
+        header nav ul li {
+            
+            position: relative; /* Clave para que el submenú absoluto se ancle aquí */
+            list-style: none;
+            display: inline-block;
+            margin: 0 15px;
+            font-size: 30px;
+            color: white;
+        }
+
+        /* Enlaces del menú principal */
+        header nav ul > li > a {
+            
+            font-size: 28px;
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+
+        /* El submenú desplegable */
+        .activar-nav {
+            
+            position: absolute;
+            background-color: rgb(63, 103, 136);
+            top: 100%; /* Justo debajo del elemento li padre */
+            left: 0;
+            margin: 0;
+            padding: 5px 0;
+            list-style: none;
+            min-width: 160px;
+            display: none;
+            flex-direction: column; /* Organiza los subelementos en columna vertical */
+            z-index: 100; /* Lo coloca por encima de las capas inferiores */
+            box-shadow: 0px 4px 6px rgba(0,0,0,0.3);
+        }
+
+        /* Elementos dentro del submenú */
+        .activar-nav li {
+            width: 100%;
+            margin: 0;
+        }
+
+        .activar-nav li a {
+            font-size: 14px;
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            display: block;
+            text-align: left;
+        }
+
+        /* Efecto hover para el submenú */
+        .activar-nav li a:hover {
+            display:block;
+            background-color: #1A2530;
+            color: #df720c;
+        }
+        /* 2. EL TRUCO DEL HOVER: Al poner el ratón sobre el 'li' padre, mostramos su submenú */
+        header nav ul li:hover .activar-nav {
+            display: flex; /* Lo hace visible y mantiene el formato en columna */
+        }
+
+
+        .contenedorPadre1 {  }
+
+        .contenedorHijo1, .contenedorHijo2, .contenedorHijo3, .contenedorHijo4 { 
+            /**display: flex; flex-direction: row;
+            align-items: center; 
+            flex-wrap: wrap;
+            justify-content: center;**/
+            /**background-color: whitesmoke;*/ 
+        }
+
+        
+
+        .piePagina{flex-direction: row ;height: auto!important; margin: 10px;}
+        .piePagina h1{font-size: 24px;}
+        .piePagina a{color: white; text-decoration: none; transition: color 0.3s ease-in-out;}
+        .piePagina a:hover{color: orange; text-decoration: underline;}
+        .piePaginaHijo{flex-direction: column; justify-content: center; align-items: center;}
+
+}
+
+/** Pagina formación **/ 
+
+
+
+
+footer{ background-color: cadetblue;}
+.piePagina{display: flex; padding: 10px;align-items: center;    justify-content: space-between; }
+
+.piePaginaHijo{display:flex;justify-content: space-around; flex-wrap: nowrap; gap: 40px;    align-items: center;
+    margin: 10px; }
+.piePaginaHijo p:first-child{ color:white;padding:5px 0px 0px 15px;}
+
+.piePaginaHijo p{ color:white;font-size: 16px; ;padding:5px 0px 0px 15px;}
+
+.piePaginaDatos{display:flex; align-items:center;color: white; flex-direction: column;}
+.piePaginaDatos p{margin: 3px 0px;}
+
+.piePaginaIndice{display: flex; justify-content: flex-end; color: white;padding:12px 0px 0px 15px;gap:90px}
+
+.piePaginaIndice p {padding: 0px 15px; }
