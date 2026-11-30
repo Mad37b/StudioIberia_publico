@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/css/css-general.css">
     <link rel="stylesheet" href="/css/perfil.css">
+    <link rel="stylesheet" href="/css/css-fuentes.css">
     <title>perfil</title>
 </head>
 
@@ -80,75 +81,94 @@
             <div class="principal-hijo">
 
                 <nav class="panel-nav nav-segundario-perfil">
-                    <a href="#progreso"><p class="noSeleccionado" >Progreso </p></a>
-                    <a href="#cursos"><p class="noSeleccionado" >Cursos</p></a>
-                    <a href="#perfil"><p class="noSeleccionado" >Perfil</p></a>
-                    <a href="#suscripciones"><p class="noSeleccionado" >Suscripciones</p></a>
+                    <button type="button" class="btn-comenzar tab-btn activo"
+                        data-panel="panel-progreso">Progreso</button>
+                    <button type="button" class="btn-comenzar tab-btn" data-panel="panel-cursos">Cursos</button>
+                    <button type="button" class="btn-comenzar tab-btn" data-panel="panel-perfil">Perfil</button>
+                    <button type="button" class="btn-comenzar tab-btn"
+                        data-panel="panel-suscripciones">Suscripciones</button>
                 </nav>
 
                 <!-- Panel Progreso-->
-                <div href="#progreso" class="panel-perfil ">
-                    <div>
-                        <div class="btn-izquierdo-perfil"></div>
-                        <div class="header-perfil">
-                            <div>
+                <div id="panel-progreso" href="#progreso" class="panel-progreso panel-seccion activo">
 
+                    <div class="btn-izquierdo-perfil"></div>
+                    <div class="header-perfil">
 
-                                <img class="foto-perfil" src="/img/perfil-default.avif" alt="foto-perfil-default">
-                                <h1>ESTUDIANTE STUDIO IBERIA</h1>
-                                <p>Progreso de estudios de formación</p>
+                        <img class="foto-perfil" src="/img/icon-user.png" alt="foto-perfil-default">
 
-                            </div>
+                        <div class="header-titulo">
+
+                            <h1>ESTUDIANTE STUDIO IBERIA</h1>
+                            <p>Progreso de estudios de formación</p>
+
                         </div>
-                        <div class="body-perfil">
-                            <h1>Medallas de desbloqueo</h1>
-                            <div class="nodos">nodo 1</div>
-                        </div>
-                        <div class="footer-perfil">
-                            <div class="nodosSuperados">
-                                <h3>nodos superados</h3>
-                                <p>1/13 <span id="nodoSuperados">(0%)</span></p>
-                            </div>
-                            <div class="consultasChipi">
-                                <h3>Consultas Chipi IA</h3>
-                                <p><span id="consultas">0</span> Sesiones</span></p>
-                            </div>
-                            <div class="apuntesDescargados">
-                                <h3>Apuntes Descargados</h3>
-                                <p><span id="apuntes">0</span> PDF'S</p>
-                            </div>
-                        </div>
-                        <div class="btn-derecho-perfil"></div>
 
-                        <!--<p>nombre</p>
-                    <p>Apellido</p>
-                    <p>edad</p>
-                    <p>Grado</p>-->
+                      
                     </div>
-                    <div class="fondo-perfil">
-                        <div class="foto-perfil">
-
+                     
+                    <div class="body-perfil">
+                        <h1>Medallas de desbloqueo</h1>
+                        <div class="nodos">nodo 1</div>
+                    </div>
+                    <div class="footer-perfil">
+                        <div class="nodosSuperados">
+                            <h3>nodos superados</h3>
+                            <p>1/13 <span id="nodoSuperados">(0%)</span></p>
+                        </div>
+                        <div class="consultasChipi">
+                            <h3>Consultas Chipi IA</h3>
+                            <p><span id="consultas">0</span> Sesiones</span></p>
+                        </div>
+                        <div class="apuntesDescargados">
+                            <h3>Apuntes Descargados</h3>
+                            <p><span id="apuntes">0</span> PDF'S</p>
                         </div>
                     </div>
+                    <div class="btn-derecho-perfil"></div>
 
-                    <div></div>
+
+
                 </div>
-
-                <div href="#cursos" id="cursos" class="panel panel-cursos"><!-- este ocultar--></div>
-                <div href="#perfil" id="cursos" class="panel panel-perfil"><!-- este ocultar--></div>
-                <div href="#suscripciones" id="cursos" class="panel panel-suscripcion"><!-- este ocultar--></div>
+                <div id="panel-cursos" class="panel panel-cursos panel-seccion oculto"><!-- este ocultar--></div>
+                <div id="panel-perfil" class="panel panel-perfil panel-seccion oculto"><!-- este ocultar--></div>
+                <div id="panel-suscripciones" class="panel panel-suscripcion panel-seccion oculto"><!-- este ocultar-->
+                </div>
             </div>
 
         </div>
 
         </div>
     </main>
-
     <footer>
+        <div class="piePagina">
+            <div class="piePaginaHijo">
+                <h1>STUDIO IBERIA</h1>
+                <span class="separador">|</span>
+                <p>Educación, Ocio y Divulgación Cultural • Proyecto TFC</p>
 
-        <p>todos los derechos reservados</p>
+
+            </div>
+            <div class="piePaginaDatos">
+                <p>@Todos los derechos reservados</p>
+                <a href="/otrapágina">
+                    <p>Contacta</p>
+                </a>
+                <p>2026</p>
+            </div>
+
+            <div class="piePaginaIndice">
+                <p><a href="#">Inicio</a></p>
+                <p><a href="/Formación/DAW/DAW.html">Formación</a></p>
+                <p><a href="/Cultura/??">Cultura</a></p>
+                <p><a href="/Proyectos/??">Proyectos</a></p>
+                <p><a href="/Chipi/chipi.html">Chipi IA</a></p>
+            </div>
+
+        </div>
 
     </footer>
+    <script src="/js/perfil.js"></script>
 </body>
 
 </html>

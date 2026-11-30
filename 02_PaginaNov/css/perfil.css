@@ -3,6 +3,8 @@ body {
     padding: 0px;
     margin: 0px;
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
     
 }
 
@@ -48,23 +50,59 @@ body {
     /* Si tienes una imagen de textura de partículas o estrellas de fondo, la puedes añadir aquí */
 }
 .principal{}
-.principal-hijo{display: flex; flex-direction: row; justify-content: center; align-items: center;}
+.principal-hijo{display: flex; flex-direction:column-reverse; justify-content: center; align-items: center; margin: 220px 0px 0px 0px;}
 /** nav segundario para perfil**/
-.panel-nav{background-color: #192f46; width: calc(140px + 6vw);padding: 5px;margin: 5px;}
-.nav-segundario-perfil{}
+.panel-nav{background-color: #192f46; width: calc(970px + 6vw);padding: 5px;margin: 5px;}
+.nav-segundario-perfil{display: flex;flex-direction: row; margin-left: auto;margin-right: auto;}
 
 .nav-segundario-perfil > p{color:whitesmoke ; font-family: Arial, Helvetica, sans-serif;}
 /** paneles **/
-.panel-progreso{}
+
+.btn-izquierdo-perfil,.btn-derecho-perfil{display: none;}/** temporal*/
+.panel-seccion.oculto {
+    display: none;
+}
+
+.tab-btn.activo {
+    /* Estilo opcional para marcar la pestaña seleccionada */
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/** **/
+
+/** Boton chipi**/
+.btn-comenzar, .btn-aprender-chipi { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 8px 20px; margin: 10px; background-color: #0a131c; color: white; font-size: 1rem; font-weight: 600;    flex: 1;
+   text-decoration: none; border: 1px solid white; border-radius: 20px; cursor: pointer; transition: border-color 0.3s ease-in, background 0.3s ease-in, transform 0.3s ease-in; }
+.btn-comenzar:hover { border-color: orange; background: linear-gradient(135deg, #10202d, #19354d);  }
+.btn-aprender-chipi:hover { border-color: #31d9f5; background: linear-gradient(135deg, #10202d, #19354d);  }
+.btn-aprender-chipi img, .btn-aprender-chipi svg, .icono-chipi-btn { width: 26px; height: 26px; object-fit: contain; flex-shrink: 0; }
+.btn-comenzar span, .btn-aprender-chipi span { margin: 0; line-height: 1; }
+
+/** **/
+.panel-progreso{display: flex; background-color: #192f46; width: 40%;padding: 5px;margin: 5px;flex-direction: column;}
 .panel-cursos{}
 .panel-suscripcion{}
 .panel-perfil{display: flex; background-color: #192f46; width: 40%;padding: 5px;margin: 5px;}
 /** Características de Perfil**/
-.header-perfil{}
+.header-perfil{display: flex;margin: auto;padding: 0px;align-items: center;justify-content: center;}
+.header-perfil > h1 {margin:2px; padding: 10px;}
+.header-titulo{display: flex; flex-direction: column; align-content: center; padding: 10px;}
 
-.foto-perfil{width: 20%;width:60px}
+.foto-perfil{width: 10%; padding: 10px;}
 
-
+footer { background-color: #173a58; margin-top: auto; }
+.piePagina { display: flex; flex-direction: row; padding: 10px 20px; align-items: center; justify-content: space-between; gap: 20px; overflow-x: auto; }
+.piePaginaHijo { display: flex; flex-direction: row; justify-content: space-around; flex-wrap: nowrap; gap: 24px; align-items: center; margin: 10px; }
+.piePagina h1 { font-size: 20px; }
+.piePaginaHijo p:first-child { color: white; padding: 5px 0 0 15px; }
+.piePaginaHijo p { color: white; font-size: 15px; padding: 5px 0 0 15px; white-space: nowrap; }
+.piePaginaDatos { display: flex; flex-direction: row; align-items: center; gap: 16px; color: white; }
+.piePaginaDatos p { margin: 3px 0; }
+.piePaginaIndice { display: flex; flex-direction: row; justify-content: flex-end; align-items: center; color: white; padding: 12px 0 0 15px; gap: 30px; }
+.piePaginaIndice p { padding: 0 15px; white-space: nowrap; }
+.piePagina a { color: white; text-decoration: none; transition: color 0.3s ease-in-out; }
+.piePagina a:hover { color: orange; text-decoration: underline; }
 @media (min-width:300px){}
 
 @media (min-width:300px){}
