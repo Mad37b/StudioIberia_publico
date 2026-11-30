@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mockup Interactivo TFC - STUDIO IBERIA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Oswald/Anton (para logo STUDIO IBERIA), JetBrains Mono y Architects Daughter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Architects+Daughter&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        brand: ['Anton', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        sketch: ['Architects Daughter', 'cursive']
+                    },
+                    colors: {
+                        iberia: {
+                            dark: '#0f1b29',
+                            card: '#162436',
+                            header: '#18222f',
+                            amber: '#f59e0b',
+                            gold: '#ffaa00'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #091018;
+            overflow-x: hidden;
+        }
+
+        #viewport-frame {
+            transition: width 0.35s cubic-bezier(0.25, 1, 0.5, 1), height 0.35s ease;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75);
+        }
+
+        /* =====================================================================
+           MODO ESQUEMA LIMPIO / WIREFRAME (Fiel a los 7 bocetos en papel)
+           ===================================================================== */
+        .wireframe-mode {
+            font-family: 'Architects Daughter', cursive !important;
+            background-color: #faf9f5 !important;
+            color: #1e293b !important;
+        }
+
+        .wireframe-mode * {
+            border-radius: 6px !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+        }
+
+        .wireframe-mode .wf-box,
+        .wireframe-mode header,
+        .wireframe-mode footer,
+        .wireframe-mode section,
+        .wireframe-mode article,
+        .wireframe-mode aside {
+            background: #ffffff !important;
+            border: 2px solid #334155 !important;
+            color: #1e293b !important;
+        }
+
+        .wireframe-mode .wf-pill {
+            border-radius: 9999px !important;
+            border: 2px solid #334155 !important;
+            background: #ffffff !important;
+            color: #1e293b !important;
+        }
+
+        .wireframe-mode .wf-subtle {
+            background: #f1f5f9 !important;
+            border: 1.5px dashed #475569 !important;
+            color: #1e293b !important;
+        }
+
+        .wireframe-mode .wf-btn {
+            background: #e2e8f0 !important;
+            border: 2px solid #0f172a !important;
+            color: #0f172a !important;
+        }
+
+        .wireframe-mode .wf-text-dark {
+            color: #1e293b !important;
+        }
+
+        .wireframe-mode .wf-muted {
+            color: #475569 !important;
+        }
+
+        .wireframe-mode .wf-accent-bg {
+            background: #f8fafc !important;
+            border: 2px dashed #334155 !important;
+            color: #0f172a !important;
+        }
+
+        /* Resplandor de nodos del mapa RPG de Java */
+        .java-node-glow {
+            box-shadow: 0 0 18px rgba(255, 170, 0, 0.85), inset 0 0 8px rgba(255, 170, 0, 0.4);
+        }
+        .java-node-dim {
+            box-shadow: 0 0 10px rgba(255, 170, 0, 0.35);
+        }
+
+        /* Scrollbar limpio */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-100 antialiased">
+
+    <!-- ===================================================================== -->
+    <!-- BARRA SUPERIOR DE ESTUDIO ("Mockup Studio - Studio Iberia")           -->
+    <!-- ===================================================================== -->
+    <aside class="bg-[#0d1520] border-b border-slate-800 text-slate-200 px-4 py-2.5 sticky top-0 z-50 select-none">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            
+            <!-- Marca del Studio -->
+            <div class="flex items-center gap-2.5">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500 text-slate-950 font-brand text-sm tracking-wider shadow-sm">
+                    SI
+                </span>
+                <div>
+                    <h1 class="text-xs font-bold tracking-wide uppercase text-white">Mockup Studio - Studio Iberia</h1>
+                    <p class="text-[11px] text-amber-400/90 leading-none">Sketches en limpio + Identidad Visual TFC</p>
+                </div>
+            </div>
+
+            <!-- Navegación por las 6 vistas del "Definición Mapa" (Sketch 1) -->
+            <div class="flex items-center gap-1 bg-slate-950/80 p-1 rounded-xl border border-slate-800 overflow-x-auto max-w-full">
+                <button onclick="navigateTo('portada')" data-nav="portada" class="studio-tab px-2.5 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap flex items-center gap-1.5">
+                    <span class="opacity-60">1.</span> Portada
+                </button>
+                <button onclick="navigateTo('formacion')" data-nav="formacion" class="studio-tab px-2.5 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap flex items-center gap-1.5">
+                    <span class="opacity-60">2.</span> Formación
+                </button>
+                <button onclick="navigateTo('modulo-java')" data-nav="modulo-java" class="studio-tab px-2.5 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap flex items-center gap-1.5">
+                    <span class="opacity-60">3.</span> Módulo Java
+                </button>
+                <button onclick="navigateTo('contenido')" data-nav="contenido" class="studio-tab px-2.5 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap flex items-center gap-1.5">
+                    <span class="opacity-60">4.</span> Contenido
+                </button>
+                <button onclick="navigateTo('perfil')" data-nav="perfil" class="studio-tab px-2.5 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap flex items-center gap-1.5">
+                    <span class="opacity-60">5.</span> Perfil (Backend)
+                </button>
+                <button onclick="navigateTo('chipi')" data-nav="chipi" class="studio-tab px-2.5 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap flex items-center gap-1.5">
+                    <span class="opacity-60">6.</span> Chipi (IA)
+                </button>
+            </div>
+
+            <!-- Controles Responsivos (PC / Tablet / Móvil) y Toggle Diseño / Esquema -->
+            <div class="flex items-center gap-2">
+                <div class="flex items-center bg-slate-950/80 p-1 rounded-xl border border-slate-800" title="Cambiar vista responsiva">
+                    <button onclick="setDevice('pc')" id="btn-device-pc" class="device-btn p-1.5 rounded-lg text-slate-400 hover:text-white transition" title="PC Escritorio (100%)">
+                        <i data-lucide="monitor" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="setDevice('tablet')" id="btn-device-tablet" class="device-btn p-1.5 rounded-lg text-slate-400 hover:text-white transition" title="Tablet (768px)">
+                        <i data-lucide="tablet" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="setDevice('movil')" id="btn-device-movil" class="device-btn p-1.5 rounded-lg text-slate-400 hover:text-white transition" title="Móvil (375px)">
+                        <i data-lucide="smartphone" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <button onclick="toggleWireframeMode()" id="btn-wireframe-toggle" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 transition">
+                    <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                    <span id="wireframe-label">Diseño Studio Iberia</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- ÁREA DE PREVISUALIZACIÓN DEL DISPOSITIVO                              -->
+    <!-- ===================================================================== -->
+    <div class="flex-1 flex flex-col items-center justify-start py-4 px-2 sm:px-6 bg-[#070c12]">
+        
+        <!-- Indicador contextual del Sketch activo -->
+        <div class="mb-2 flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-400">
+            <span id="current-page-badge" class="font-semibold text-amber-400">Vista: 1. Portada / Principal</span>
+            <span>•</span>
+            <span id="current-device-badge">Dispositivo: PC (100%)</span>
+            <span>•</span>
+            <span id="current-sketch-ref" class="text-slate-500">Ref: Sketch #2 + Diseño Portada</span>
+        </div>
+
+        <!-- Marco Simulado de Pantalla -->
+        <div id="viewport-frame" class="w-full max-w-6xl bg-[#0f1b29] text-white rounded-2xl border border-slate-800 overflow-hidden flex flex-col min-h-[80vh] relative">
+            
+            <!-- ============================================================= -->
+            <!-- HEADER GLOBAL DE STUDIO IBERIA                                -->
+            <!-- ============================================================= -->
+            <header class="bg-[#18222f] border-b border-slate-800/90 px-4 sm:px-8 py-3.5 sticky top-0 z-30">
+                <div class="flex items-center justify-between gap-4">
+                    
+                    <!-- Izquierda: Logo STUDIO IBERIA (Tipografía condensada blanca) -->
+                    <button onclick="navigateTo('portada')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                        <span class="wf-text-dark font-brand text-2xl sm:text-[28px] tracking-wider text-white uppercase leading-none group-hover:text-amber-400 transition">
+                            STUDIO IBERIA
+                        </span>
+                    </button>
+
+                    <!-- Centro: Navegación Principal (Linx Engine, Formación Profesional, Manga, Chipi IA) -->
+                    <nav id="desktop-nav" class="flex items-center gap-2 lg:gap-6">
+                        <button onclick="navigateTo('portada')" data-appnav="portada" class="app-nav-link px-2.5 py-1.5 rounded-lg text-sm font-medium transition">
+                            Linx Engine
+                        </button>
+                        <button onclick="navigateTo('formacion')" data-appnav="formacion" class="app-nav-link px-2.5 py-1.5 rounded-lg text-sm font-medium transition">
+                            Formación Profesional
+                        </button>
+                        <button onclick="navigateTo('modulo-java')" data-appnav="modulo-java" class="app-nav-link px-2.5 py-1.5 rounded-lg text-sm font-medium transition">
+                            Lenguaje Java
+                        </button>
+                        <button onclick="navigateTo('chipi')" data-appnav="chipi" class="app-nav-link px-2.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            Chipi IA
+                        </button>
+                    </nav>
+
+                    <!-- Derecha: Icono Usuario + Iniciar Sesión / Registrarse (o Perfil) -->
+                    <div class="flex items-center gap-3">
+                        <button onclick="navigateTo('perfil')" data-appnav="perfil" class="wf-btn group flex flex-col items-center justify-center text-slate-200 hover:text-amber-400 transition px-2 py-1 rounded-xl">
+                            <div class="w-8 h-8 rounded-full border-2 border-current flex items-center justify-center mb-0.5">
+                                <i data-lucide="user" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-[10px] font-medium tracking-tight leading-none whitespace-nowrap">
+                                Iniciar Sesión / Perfil
+                            </span>
+                        </button>
+
+                        <!-- Botón Hamburguesa (Visible en Móvil según sketches) -->
+                        <button onclick="toggleMobileMenu()" id="mobile-menu-btn" class="hidden wf-btn p-2 rounded-xl border border-slate-700 text-slate-200 hover:bg-slate-800" aria-label="Menú">
+                            <i data-lucide="menu" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menú Desplegable Móvil -->
+                <div id="mobile-nav-drawer" class="hidden mt-3 pt-3 border-t border-slate-700/80 flex-col gap-1.5">
+                    <button onclick="navigateTo('portada'); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-800">1. Portada (Linx Engine)</button>
+                    <button onclick="navigateTo('formacion'); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-800">2. Formación Profesional</button>
+                    <button onclick="navigateTo('modulo-java'); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-800">3. Módulo Lenguaje Java</button>
+                    <button onclick="navigateTo('contenido'); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-800">4. Página de Contenido</button>
+                    <button onclick="navigateTo('perfil'); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-800">5. Perfil (Backend)</button>
+                    <button onclick="navigateTo('chipi'); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10">6. Asistente IA - Chipi</button>
+                </div>
+            </header>
+
+            <!-- ============================================================= -->
+            <!-- CONTENEDOR PRINCIPAL DE LAS 6 PANTALLAS (<main>)              -->
+            <!-- ============================================================= -->
+            <main id="app-main" class="flex-1 flex flex-col justify-between">
+                <!-- Se renderiza dinámicamente -->
+            </main>
+
+            <!-- ============================================================= -->
+            <!-- BOTÓN FLOTANTE DE CHIPI (Esquina derecha como en captura 8)   -->
+            <!-- ============================================================= -->
+            <button onclick="navigateTo('chipi')" id="floating-chipi-btn" title="Hablar con Chipi IA" class="wf-btn fixed sm:absolute bottom-16 right-4 z-30 w-13 h-13 p-2 rounded-full bg-white text-slate-900 shadow-xl border-2 border-amber-500 hover:scale-110 transition-transform flex items-center justify-center group">
+                <!-- SVG fiel al personaje robot/monitor sonriente de Studio Iberia -->
+                <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="12" width="44" height="34" rx="6" fill="#ffffff" stroke="#0f1b29" stroke-width="4"/>
+                    <rect x="16" y="18" width="32" height="20" rx="3" fill="#f8fafc" stroke="#0f1b29" stroke-width="2.5"/>
+                    <!-- Ojos expresivos -->
+                    <path d="M22 27L26 24L26 30" stroke="#0f1b29" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M42 27L38 24L38 30" stroke="#0f1b29" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Sonrisa -->
+                    <path d="M27 32C29 35 35 35 37 32" stroke="#0f1b29" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Base y patitas -->
+                    <path d="M24 46V52H40V46" stroke="#0f1b29" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M18 52H46" stroke="#0f1b29" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <span class="hidden group-hover:block absolute right-14 bg-slate-900 text-amber-400 border border-amber-500/40 text-xs font-bold px-2.5 py-1 rounded-lg whitespace-nowrap shadow-lg">
+                    ¡Pregúntale a Chipi!
+                </span>
+            </button>
+
+            <!-- ============================================================= -->
+            <!-- FOOTER GLOBAL STUDIO IBERIA                                   -->
+            <!-- ============================================================= -->
+            <footer class="bg-[#18222f] border-t border-slate-800 px-6 py-4 mt-auto">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+                    <div class="flex items-center gap-2.5">
+                        <span class="font-brand text-base tracking-wider text-white">STUDIO IBERIA</span>
+                        <span class="text-slate-600">|</span>
+                        <span>Educación, Ocio y Divulgación Cultural • Proyecto TFC</span>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-4">
+                        <button onclick="navigateTo('portada')" class="hover:text-amber-400 transition">Inicio</button>
+                        <button onclick="navigateTo('formacion')" class="hover:text-amber-400 transition">Formación</button>
+                        <button onclick="navigateTo('modulo-java')" class="hover:text-amber-400 transition">Java</button>
+                        <button onclick="navigateTo('perfil')" class="hover:text-amber-400 transition">Backend</button>
+                        <button onclick="navigateTo('chipi')" class="hover:text-amber-400 transition">Chipi IA</button>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Toast de notificación -->
+    <div id="toast-box" class="fixed bottom-5 left-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-[#162436] text-white px-4 py-3 rounded-xl shadow-2xl border border-amber-500/50 flex items-center gap-2.5 text-xs sm:text-sm">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+            <span id="toast-message">Acción completada</span>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // ESTADO GLOBAL DE STUDIO IBERIA
+        // =========================================================================
+        const state = {
+            currentPage: 'portada', // 'portada' | 'formacion' | 'modulo-java' | 'contenido' | 'perfil' | 'chipi'
+            device: 'pc',           // 'pc' | 'tablet' | 'movil'
+            wireframeMode: false,
+            carouselIndex: 0,
+            selectedNodeIndex: 0,   // Nodo 1 a 5 del mapa de Java
+            profileTab: 'progreso',
+            chipiMessages: [
+                {
+                    sender: 'chipi',
+                    text: '¡Hola! Soy Chipi, el asistente inteligente de Studio Iberia. Puedo ayudarte con el temario de Lenguaje Java, explicarte cómo funciona Linx Engine o revisar tu progreso del TFC. ¿Por dónde empezamos?'
+                }
+            ]
+        };
+
+        // Slides del Carrusel Hero (Portada - Sketch 2 + Captura 8)
+        const heroSlides = [
+            {
+                title: 'Link Engine',
+                subtitle: 'Aquí conocerás como es un motor gráfico desde sus orígenes por generaciones, un proyecto ambicioso ¿no crees?',
+                cta: 'Explorar Motor Gráfico',
+                target: 'formacion',
+                imageType: 'elephant'
+            },
+            {
+                title: 'Lenguaje Java',
+                subtitle: 'Domina la programación orientada a objetos y la Máquina Virtual de Java paso a paso en nuestro mapa interactivo de 5 niveles.',
+                cta: 'Entrar al Mapa Java',
+                target: 'modulo-java',
+                imageType: 'java'
+            },
+            {
+                title: 'Asistente IA Chipi',
+                subtitle: 'Tu compañero de estudio integrado para resolver dudas de código, arquitectura Backend y apuntes en español.',
+                cta: 'Hablar con Chipi',
+                target: 'chipi',
+                imageType: 'chipi'
+            }
+        ];
+
+        // Módulos de Formación Profesional (Sketch 3)
+        const formationModules = [
+            {
+                id: 'java',
+                tag: 'MÓDULO DESTACADO',
+                title: 'Lenguaje Java & POO',
+                desc: 'Sintaxis, clases, herencia, máquina virtual JVM y desarrollo orientado a objetos.',
+                nodes: '5 Nodos de Aventura',
+                progress: 60,
+                featured: true,
+                target: 'modulo-java'
+            },
+            {
+                id: 'linx',
+                tag: 'MOTOR GRÁFICO',
+                title: 'Arquitectura Linx Engine',
+                desc: 'Fundamentos del renderizado por generaciones, shaders y motores gráficos desde cero.',
+                nodes: '4 Nodos de Aventura',
+                progress: 35,
+                featured: false,
+                target: 'modulo-java'
+            },
+            {
+                id: 'backend',
+                tag: 'DESARROLLO WEB',
+                title: 'Backend & APIs REST',
+                desc: 'Arquitectura cliente-servidor, bases de datos relacionales y autenticación segura.',
+                nodes: '6 Nodos de Aventura',
+                progress: 45,
+                featured: false,
+                target: 'perfil'
+            },
+            {
+                id: 'manga',
+                tag: 'CULTURA & ARTE',
+                title: 'Narrativa Visual & Manga',
+                desc: 'Divulgación cultural, diseño de personajes y creación artística aplicada a proyectos digitales.',
+                nodes: '3 Nodos de Aventura',
+                progress: 20,
+                featured: false,
+                target: 'contenido'
+            }
+        ];
+
+        // Los 5 Nodos del Mapa de Lenguaje Java (Sketch 4 + Captura 9)
+        const javaNodes = [
+            {
+                num: 1,
+                title: 'Introducción a Java y la JVM',
+                status: 'completado',
+                duration: '25 min',
+                summary: 'Java es un lenguaje de programación orientado a objetos diseñado para implementarse sobre una máquina virtual (JVM), siendo más simple y universal que C/C++ manteniendo una sintaxis familiar.',
+                keyPoints: [
+                    'Filosofía "Write Once, Run Anywhere" gracias al Bytecode y la JVM.',
+                    'Sintaxis limpia heredada de la notación C sin gestión manual de punteros.',
+                    'Tipado estático fuerte y recolección automática de basura (Garbage Collector).'
+                ],
+                code: `public class StudioIberiaJava {\n    public static void main(String[] args) {\n        String marca = "Studio Iberia";\n        int nivel = 1;\n        System.out.println("Bienvenido a " + marca + " - Nodo " + nivel);\n    }\n}`
+            },
+            {
+                num: 2,
+                title: 'Variables, Tipos y Control de Flujo',
+                status: 'completado',
+                duration: '35 min',
+                summary: 'Aprende a declarar tipos primitivos (int, double, boolean, char), cadenas String y estructuras condicionales y repetitivas.',
+                keyPoints: [
+                    'Diferencia entre tipos primitivos en Stack y objetos en Heap.',
+                    'Uso moderno de switch expressions y bucles for-each.',
+                    'Conversión de tipos (casting) segura.'
+                ],
+                code: `public class ControlFlujo {\n    public static void main(String[] args) {\n        int puntosExperiencia = 120;\n        String rango = (puntosExperiencia >= 100) ? "Explorador Java" : "Aprendiz";\n        System.out.println("Rango actual: " + rango);\n    }\n}`
+            },
+            {
+                num: 3,
+                title: 'Clases, Objetos y Encapsulamiento',
+                status: 'actual',
+                duration: '45 min',
+                summary: 'El núcleo de la Programación Orientada a Objetos: modela entidades reales mediante atributos privados, constructores y métodos públicos.',
+                keyPoints: [
+                    'Modificadores de acceso: private, protected, public.',
+                    'Constructores sobrecargados y uso de la palabra clave this.',
+                    'Buenas prácticas de encapsulamiento en Java.'
+                ],
+                code: `public class EstudianteIberia {\n    private String nombre;\n    private int nodoActual;\n\n    public EstudianteIberia(String nombre) {\n        this.nombre = nombre;\n        this.nodoActual = 3;\n    }\n\n    public void completarNodo() {\n        this.nodoActual++;\n    }\n}`
+            },
+            {
+                num: 4,
+                title: 'Herencia, Polimorfismo e Interfaces',
+                status: 'bloqueado',
+                duration: '50 min',
+                summary: 'Construye jerarquías extensibles y contratos mediante interfaces para desacoplar la lógica de tus aplicaciones.',
+                keyPoints: [
+                    'Extensión de clases con extends y sobrescritura con @Override.',
+                    'Contratos flexibles mediante interface e implements.',
+                    'Polimorfismo en tiempo de ejecución.'
+                ],
+                code: `public interface ProyectoDigital {\n    void ejecutar();\n}\n\npublic class LinxEngine implements ProyectoDigital {\n    @Override\n    public void ejecutar() {\n        System.out.println("Renderizando escena en Linx Engine...");\n    }\n}`
+            },
+            {
+                num: 5,
+                title: 'Colecciones, Excepciones y Proyecto Final',
+                status: 'bloqueado',
+                duration: '60 min',
+                summary: 'Domina ArrayList, HashMap y el manejo robusto de errores con try-catch para completar el mapa de Lenguaje Java.',
+                keyPoints: [
+                    'Estructuras dinámicas: List, Set y Map.',
+                    'Gestión controlada de excepciones (try-catch-finally).',
+                    'Reto final integrador conectado con Chipi IA.'
+                ],
+                code: `import java.util.List;\n\npublic class RetoFinal {\n    public static void main(String[] args) {\n        List<String> pilares = List.of("Educación", "Cultura", "Proyectos");\n        pilares.forEach(p -> System.out.println("Pilar Studio Iberia: " + p));\n    }\n}`
+            }
+        ];
+
+        // =========================================================================
+        // CONTROLADORES DE NAVEGACIÓN Y VISTAS
+        // =========================================================================
+        function navigateTo(pageId) {
+            state.currentPage = pageId;
+            renderApp();
+            updateStudioUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setDevice(deviceType) {
+            state.device = deviceType;
+            const frame = document.getElementById('viewport-frame');
+            const desktopNav = document.getElementById('desktop-nav');
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileDrawer = document.getElementById('mobile-nav-drawer');
+            const deviceBadge = document.getElementById('current-device-badge');
+
+            frame.classList.remove('max-w-6xl', 'w-[768px]', 'w-[375px]', 'max-w-full');
+
+            if (deviceType === 'pc') {
+                frame.classList.add('w-full', 'max-w-6xl');
+                desktopNav.classList.remove('hidden');
+                mobileBtn.classList.add('hidden');
+                mobileDrawer.classList.add('hidden');
+                deviceBadge.textContent = 'Dispositivo: PC (100%)';
+            } else if (deviceType === 'tablet') {
+                frame.classList.add('w-[768px]', 'max-w-full');
+                desktopNav.classList.remove('hidden');
+                mobileBtn.classList.add('hidden');
+                mobileDrawer.classList.add('hidden');
+                deviceBadge.textContent = 'Dispositivo: Tablet (768px)';
+            } else if (deviceType === 'movil') {
+                frame.classList.add('w-[375px]', 'max-w-full');
+                desktopNav.classList.add('hidden');
+                mobileBtn.classList.remove('hidden');
+                deviceBadge.textContent = 'Dispositivo: Móvil (375px)';
+            }
+
+            updateStudioUI();
+            renderApp();
+        }
+
+        function toggleWireframeMode() {
+            state.wireframeMode = !state.wireframeMode;
+            const frame = document.getElementById('viewport-frame');
+            const label = document.getElementById('wireframe-label');
+            const btn = document.getElementById('btn-wireframe-toggle');
+
+            if (state.wireframeMode) {
+                frame.classList.add('wireframe-mode');
+                label.textContent = 'Esquema Limpio (Wireframe)';
+                btn.classList.remove('border-amber-500/40', 'bg-amber-500/10', 'text-amber-300');
+                btn.classList.add('border-slate-500', 'bg-slate-800', 'text-white');
+                showToast('Modo Esquema Limpio activado (estructura fiel a los 7 sketches)');
+            } else {
+                frame.classList.remove('wireframe-mode');
+                label.textContent = 'Diseño Studio Iberia';
+                btn.classList.add('border-amber-500/40', 'bg-amber-500/10', 'text-amber-300');
+                btn.classList.remove('border-slate-500', 'bg-slate-800', 'text-white');
+                showToast('Identidad visual Studio Iberia activada');
+            }
+        }
+
+        function toggleMobileMenu(forceState) {
+            const drawer = document.getElementById('mobile-nav-drawer');
+            if (typeof forceState === 'boolean') {
+                drawer.classList.toggle('hidden', !forceState);
+                drawer.classList.toggle('flex', forceState);
+            } else {
+                const isHidden = drawer.classList.contains('hidden');
+                drawer.classList.toggle('hidden', !isHidden);
+                drawer.classList.toggle('flex', isHidden);
+            }
+        }
+
+        function updateStudioUI() {
+            document.querySelectorAll('.studio-tab').forEach(btn => {
+                const isActive = btn.dataset.nav === state.currentPage;
+                btn.className = isActive
+                    ? 'studio-tab px-2.5 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap flex items-center gap-1.5 bg-amber-500 text-slate-950 shadow-sm'
+                    : 'studio-tab px-2.5 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap flex items-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800';
+            });
+
+            document.querySelectorAll('.app-nav-link').forEach(link => {
+                const isActive = link.dataset.appnav === state.currentPage;
+                link.className = isActive
+                    ? 'app-nav-link px-2.5 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10 transition flex items-center gap-1.5'
+                    : 'app-nav-link px-2.5 py-1.5 rounded-lg text-sm font-medium text-slate-200 hover:text-amber-400 transition flex items-center gap-1.5';
+            });
+
+            ['pc', 'tablet', 'movil'].forEach(d => {
+                const btn = document.getElementById(`btn-device-${d}`);
+                if (d === state.device) {
+                    btn.classList.add('bg-slate-800', 'text-amber-400');
+                    btn.classList.remove('text-slate-400');
+                } else {
+                    btn.classList.remove('bg-slate-800', 'text-amber-400');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+
+            const meta = {
+                'portada': ['1. Portada / Principal', 'Ref: Sketch #2 + Portada Studio Iberia'],
+                'formacion': ['2. Formación / Módulo', 'Ref: Sketch #3 (Módulos)'],
+                'modulo-java': ['3. Módulo Específico (Lenguaje Java)', 'Ref: Sketch #4 + Mapa Java'],
+                'contenido': ['4. Página de Contenido', 'Ref: Sketch #5 (Lección)'],
+                'perfil': ['5. Perfil (Backend)', 'Ref: Sketch #6 (PC/Tablet lateral, Móvil superior)'],
+                'chipi': ['6. Chipi (Asistente IA)', 'Ref: Sketch #7 (Texto + Chipi)']
+            };
+            document.getElementById('current-page-badge').textContent = `Vista: ${meta[state.currentPage][0]}`;
+            document.getElementById('current-sketch-ref').textContent = meta[state.currentPage][1];
+
+            // Ocultar botón flotante de Chipi cuando ya estamos dentro de la vista de Chipi
+            const floatingChipi = document.getElementById('floating-chipi-btn');
+            if (floatingChipi) {
+                floatingChipi.classList.toggle('hidden', state.currentPage === 'chipi');
+            }
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            box.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                box.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // =========================================================================
+        // RENDERIZADO DE LAS 6 PANTALLAS DE STUDIO IBERIA
+        // =========================================================================
+        function renderApp() {
+            const main = document.getElementById('app-main');
+            switch (state.currentPage) {
+                case 'portada':
+                    main.innerHTML = renderPortada();
+                    break;
+                case 'formacion':
+                    main.innerHTML = renderFormacion();
+                    break;
+                case 'modulo-java':
+                    main.innerHTML = renderModuloJava();
+                    break;
+                case 'contenido':
+                    main.innerHTML = renderContenido();
+                    break;
+                case 'perfil':
+                    main.innerHTML = renderPerfil();
+                    break;
+                case 'chipi':
+                    main.innerHTML = renderChipi();
+                    break;
+            }
+            lucide.createIcons();
+        }
+
+        // -------------------------------------------------------------------------
+        // 1. PORTADA / PRINCIPAL (Sketch 2 + Captura 8 de Studio Iberia)
+        // -------------------------------------------------------------------------
+        function renderPortada() {
+            const slide = heroSlides[state.carouselIndex];
+            const isMobile = state.device === 'movil';
+            const isTablet = state.device === 'tablet';
+
+            // Visual izquierdo del carrusel según el slide activo
+            let slideVisual = '';
+            if (slide.imageType === 'elephant') {
+                slideVisual = `
+                    <div class="wf-subtle relative w-full h-44 sm:h-52 rounded-xl overflow-hidden shadow-lg border-2 border-amber-300/40 bg-amber-100 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.src='https://placehold.co/600x400/d97706/ffffff?text=Linx+Engine+3D'"
+                             alt="Linx Engine 3D"
+                             class="w-full h-full object-cover" />
+                        <span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-md bg-slate-950/75 text-amber-300 text-[10px] font-bold backdrop-blur-sm">
+                            Render Engine • Generación 1
+                        </span>
+                    </div>
+                `;
+            } else if (slide.imageType === 'java') {
+                slideVisual = `
+                    <div class="wf-subtle w-full h-44 sm:h-52 rounded-xl bg-[#0f1b29] border-2 border-white/20 flex flex-col items-center justify-center p-4 shadow-lg">
+                        ${getJavaCupSvg('w-20 h-20')}
+                        <span class="mt-2 text-xs font-bold tracking-wider text-amber-400 uppercase">JVM & Orientación a Objetos</span>
+                    </div>
+                `;
+            } else {
+                slideVisual = `
+                    <div class="wf-subtle w-full h-44 sm:h-52 rounded-xl bg-[#0f1b29] border-2 border-white/20 flex flex-col items-center justify-center p-4 shadow-lg">
+                        ${getChipiAvatarSvg('w-20 h-20')}
+                        <span class="mt-2 text-xs font-bold tracking-wider text-amber-400 uppercase">Tutor IA 24/7</span>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="flex-1 flex flex-col justify-between">
+                    
+                    <!-- FRANJA HERO CARRUSEL NARANJA/ÁMBAR VIBRANTE (#f59e0b) -->
+                    <section class="wf-accent-bg bg-gradient-to-r from-[#f59e0b] via-[#ffaa00] to-[#f59e0b] text-slate-950 relative">
+                        <div class="max-w-6xl mx-auto px-2 sm:px-6 py-6 sm:py-8 flex items-center justify-between gap-2 sm:gap-4">
+                            
+                            <!-- Flecha < (Sketch 2) -->
+                            <button onclick="moveCarousel(-1)" class="wf-btn w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-slate-950/15 hover:bg-slate-950/25 flex items-center justify-center text-slate-950 transition shrink-0" aria-label="Anterior">
+                                <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                            </button>
+
+                            <!-- Contenido: Imagen Izquierda + Texto Derecha (Captura 8) -->
+                            <div class="flex-1 grid grid-cols-1 ${isMobile ? '' : 'md:grid-cols-12'} gap-5 sm:gap-8 items-center">
+                                <div class="${isMobile ? '' : 'md:col-span-5'}">
+                                    ${slideVisual}
+                                </div>
+                                <div class="${isMobile ? 'text-center' : 'md:col-span-7 text-center md:text-left'} space-y-3">
+                                    <h2 class="wf-text-dark text-2xl sm:text-4xl font-extrabold text-white drop-shadow-sm tracking-tight">
+                                        ${slide.title}
+                                    </h2>
+                                    <p class="wf-text-dark text-xs sm:text-sm font-medium text-slate-950/90 max-w-xl leading-relaxed mx-auto md:mx-0">
+                                        ${slide.subtitle}
+                                    </p>
+                                    <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                                        <button onclick="navigateTo('${slide.target}')" class="wf-btn px-5 py-2.5 rounded-xl bg-[#0f1b29] hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition shadow-md">
+                                            ${slide.cta}
+                                        </button>
+                                        <div class="flex items-center gap-1.5">
+                                            ${heroSlides.map((_, i) => `
+                                                <button onclick="state.carouselIndex=${i}; renderApp()" class="h-2 rounded-full transition-all ${i === state.carouselIndex ? 'w-6 bg-[#0f1b29]' : 'w-2 bg-[#0f1b29]/35'}"></button>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Flecha > (Sketch 2) -->
+                            <button onclick="moveCarousel(1)" class="wf-btn w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-slate-950/15 hover:bg-slate-950/25 flex items-center justify-center text-slate-950 transition shrink-0" aria-label="Siguiente">
+                                <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- SECCIÓN CENTRAL: ¿QUÉ ES STUDIO IBERIA? (Contraste corregido) -->
+                    <section class="px-4 sm:px-8 pt-8 pb-6 text-center max-w-4xl mx-auto space-y-3">
+                        <h3 class="wf-text-dark text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+                            ¿Qué es Studio Iberia?
+                        </h3>
+                        <p class="wf-muted text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl mx-auto">
+                            Studio Iberia es una marca dirigida a la educación, al ocio y a la divulgación cultural con el objetivo de hacer de estas tres áreas algo más accesible, fácil y motivador para los futuros estudiantes y profesionales, aportando documentación, formación e información de calidad.
+                        </p>
+                    </section>
+
+                    <!-- 3 TARJETAS INFERIORES: Educación (Azul), Cultura (Naranja), Proyectos (Azul)
+                         En PC: 3 columnas; En Tablet/Móvil: Apiladas verticalmente como en el Sketch 2 -->
+                    <section class="px-4 sm:px-8 pb-10 max-w-6xl mx-auto w-full">
+                        <div class="grid grid-cols-1 ${(isMobile || isTablet) ? '' : 'md:grid-cols-3'} gap-5 items-stretch">
+                            
+                            <!-- Tarjeta 1: Educación -->
+                            <div onclick="navigateTo('formacion')" class="wf-box cursor-pointer group bg-[#162436] hover:bg-[#1c2e45] border border-slate-700/70 hover:border-amber-500/60 rounded-2xl p-6 text-center shadow-lg transition flex flex-col justify-between space-y-4">
+                                <div class="space-y-3">
+                                    <h4 class="wf-text-dark text-lg font-extrabold text-white group-hover:text-amber-400 transition">
+                                        Educación
+                                    </h4>
+                                    <p class="wf-muted text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                        Queremos aportar nuestro granito de arena con apuntes gratis y documentación en español, clases y orientación para los futuros profesionales y estudiantes para que el tránsito tecnológico sea más fácil.
+                                    </p>
+                                </div>
+                                <span class="inline-flex items-center justify-center gap-1 text-xs font-bold text-amber-400 pt-2">
+                                    Ver Formación Profesional <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition"></i>
+                                </span>
+                            </div>
+
+                            <!-- Tarjeta 2: Cultura (Destacada en Naranja/Ámbar como en Captura 8) -->
+                            <div onclick="navigateTo('contenido')" class="wf-accent-bg cursor-pointer group bg-gradient-to-b from-[#ffaa00] to-[#f59e0b] hover:brightness-105 text-slate-950 rounded-2xl p-6 text-center shadow-xl transition flex flex-col justify-between space-y-4">
+                                <div class="space-y-3">
+                                    <h4 class="wf-text-dark text-lg font-extrabold text-white drop-shadow-sm">
+                                        Cultura
+                                    </h4>
+                                    <p class="wf-text-dark text-xs sm:text-sm font-medium text-slate-950 leading-relaxed">
+                                        Queremos ser una empresa que genere cultura y que los usuarios la creen gracias a nuestros cursos, documentación y apuntes para ayudar a los estudiantes, profesionales e interesados en dichas temáticas.
+                                    </p>
+                                </div>
+                                <span class="wf-text-dark inline-flex items-center justify-center gap-1 text-xs font-extrabold text-slate-950 pt-2">
+                                    Explorar Apuntes y Manga <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition"></i>
+                                </span>
+                            </div>
+
+                            <!-- Tarjeta 3: Proyectos -->
+                            <div onclick="navigateTo('modulo-java')" class="wf-box cursor-pointer group bg-[#162436] hover:bg-[#1c2e45] border border-slate-700/70 hover:border-amber-500/60 rounded-2xl p-6 text-center shadow-lg transition flex flex-col justify-between space-y-4">
+                                <div class="space-y-3">
+                                    <h4 class="wf-text-dark text-lg font-extrabold text-white group-hover:text-amber-400 transition">
+                                        Proyectos
+                                    </h4>
+                                    <p class="wf-muted text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                        Nuestros proyectos son la razón de esta idea: crear herramientas digitales que luego son usadas por las personas para aportar material a su formación y desarrollar productos que proporcionen nuevos desafíos.
+                                    </p>
+                                </div>
+                                <span class="inline-flex items-center justify-center gap-1 text-xs font-bold text-amber-400 pt-2">
+                                    Probar Módulo Java <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition"></i>
+                                </span>
+                            </div>
+
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+
+        function moveCarousel(dir) {
+            state.carouselIndex = (state.carouselIndex + dir + heroSlides.length) % heroSlides.length;
+            renderApp();
+        }
+
+        // -------------------------------------------------------------------------
+        // 2. FORMACIÓN / MÓDULO (Sketch 3: Bloques estructurados de formación)
+        // -------------------------------------------------------------------------
+        function renderFormacion() {
+            const isMobile = state.device === 'movil';
+
+            return `
+                <div class="max-w-4xl mx-auto w-full px-4 sm:px-8 py-8 space-y-6 my-auto">
+                    <div class="text-center space-y-2">
+                        <span class="wf-pill inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 text-xs font-bold uppercase tracking-wider">
+                            Formación Profesional • Studio Iberia
+                        </span>
+                        <h2 class="wf-text-dark text-2xl sm:text-3xl font-extrabold text-white">
+                            Catálogo de Módulos Formativos
+                        </h2>
+                        <p class="wf-muted text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
+                            Selecciona una especialidad para acceder a su mapa interactivo de aprendizaje y documentación en español.
+                        </p>
+                    </div>
+
+                    <!-- Bloques apilados fieles al Sketch 3 -->
+                    <div class="space-y-4">
+                        ${formationModules.map(mod => `
+                            <div onclick="navigateTo('${mod.target}')" class="wf-box cursor-pointer group bg-[#162436] hover:bg-[#1b2d44] border ${mod.featured ? 'border-amber-500 ring-1 ring-amber-500/30' : 'border-slate-700/80 hover:border-amber-500/50'} rounded-2xl p-5 shadow-lg transition flex ${isMobile ? 'flex-col' : 'flex-col sm:flex-row sm:items-center'} justify-between gap-4">
+                                <div class="space-y-1.5 flex-1">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold tracking-wider ${mod.featured ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-amber-400 border border-slate-700'}">
+                                            ${mod.tag}
+                                        </span>
+                                        <span class="wf-muted text-xs text-slate-400">• ${mod.nodes}</span>
+                                    </div>
+                                    <h3 class="wf-text-dark text-lg font-extrabold text-white group-hover:text-amber-400 transition">
+                                        ${mod.title}
+                                    </h3>
+                                    <p class="wf-muted text-xs sm:text-sm text-slate-300">
+                                        ${mod.desc}
+                                    </p>
+                                </div>
+
+                                <div class="flex ${isMobile ? 'items-center justify-between border-t border-slate-700/60 pt-3' : 'sm:flex-col items-center sm:items-end justify-between'} gap-2 shrink-0">
+                                    <div class="w-32">
+                                        <div class="flex justify-between text-[11px] font-bold mb-1">
+                                            <span class="wf-muted text-slate-400">Completado</span>
+                                            <span class="text-amber-400">${mod.progress}%</span>
+                                        </div>
+                                        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                            <div class="h-full bg-amber-500 rounded-full" style="width: ${mod.progress}%"></div>
+                                        </div>
+                                    </div>
+                                    <span class="inline-flex items-center gap-1 text-xs font-bold text-amber-400 group-hover:translate-x-1 transition">
+                                        Abrir Mapa <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // -------------------------------------------------------------------------
+        // 3. MÓDULO ESPECÍFICO - LENGUAJE JAVA (Sketch 4 + Captura 9)
+        //    Izquierda: Mapa RPG vertical con 5 nodos dorados conectados
+        //    Derecha: Logo taza Java + Título con marco blanco en L + Texto real
+        // -------------------------------------------------------------------------
+        function renderModuloJava() {
+            const isMobile = state.device === 'movil';
+
+            // Coordenadas de los 5 nodos siguiendo el sendero de la captura 9
+            const nodePositions = [
+                { top: '10%', left: '46%' },
+                { top: '28%', left: '42%' },
+                { top: '49%', left: '50%' },
+                { top: '71%', left: '38%' },
+                { top: '89%', left: '53%' }
+            ];
+
+            return `
+                <div class="max-w-6xl mx-auto w-full px-4 sm:px-8 py-6 sm:py-10 my-auto">
+                    <div class="grid grid-cols-1 ${isMobile ? '' : 'md:grid-cols-12'} gap-8 items-center">
+                        
+                        <!-- COLUMNA IZQUIERDA (5 cols): MAPA DE AVENTURA / PROGRESIÓN (Nodos 1 a 5) -->
+                        <div class="${isMobile ? 'order-2' : 'md:col-span-5'} flex flex-col items-center">
+                            <div class="wf-box relative w-full max-w-[310px] h-[460px] rounded-2xl overflow-hidden border-2 border-slate-700 shadow-2xl bg-[#18272c] select-none">
+                                
+                                <!-- Fondo ilustrado estilo mapa topográfico de fantasía (SVG detallado) -->
+                                <svg class="absolute inset-0 w-full h-full" viewBox="0 0 320 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Mar oscuro lateral -->
+                                    <rect width="320" height="480" fill="#132229"/>
+                                    <!-- Isla / Continente central -->
+                                    <path d="M85 20 C140 10, 220 25, 245 75 C270 125, 250 185, 275 235 C295 275, 265 340, 240 390 C220 435, 195 465, 130 470 C85 470, 65 420, 75 365 C85 310, 45 270, 55 215 C65 160, 40 105, 65 55 Z" fill="#5b5742" stroke="#2c3327" stroke-width="4"/>
+                                    <!-- Zonas de bosque y relieve -->
+                                    <path d="M95 65 C135 55, 185 75, 195 120 C205 165, 165 210, 120 200 C80 190, 70 115, 95 65 Z" fill="#465236" opacity="0.85"/>
+                                    <path d="M165 230 C215 220, 255 265, 235 320 C215 375, 160 365, 145 315 C130 265, 135 240, 165 230 Z" fill="#3f4d34" opacity="0.8"/>
+                                    <!-- Cordilleras estilizadas -->
+                                    <path d="M175 45 L190 25 L205 48 M192 52 L208 30 L224 55 M165 145 L180 122 L195 148 M185 175 L200 152 L215 178" stroke="#8c8369" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <!-- Río serpenteante -->
+                                    <path d="M190 50 Q165 110 185 165 T150 280 T180 420" stroke="#284b57" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.75"/>
+                                    
+                                    <!-- SENDERO LUMINOSO QUE CONECTA LOS NODOS 1 -> 2 -> 3 -> 4 -> 5 -->
+                                    <polyline points="147,48 134,134 160,235 121,340 169,427"
+                                              stroke="#ffaa00"
+                                              stroke-width="3"
+                                              stroke-dasharray="4 2"
+                                              fill="none"
+                                              opacity="0.95"/>
+                                </svg>
+
+                                <!-- Etiqueta superior del mapa -->
+                                <div class="absolute top-2.5 left-2.5 right-2.5 flex justify-between items-center pointer-events-none">
+                                    <span class="px-2 py-0.5 rounded bg-slate-950/75 text-amber-300 text-[10px] font-bold backdrop-blur-sm">
+                                        Ruta de Aprendizaje
+                                    </span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-950/75 text-slate-300 text-[10px]">
+                                        Haz clic en un nodo
+                                    </span>
+                                </div>
+
+                                <!-- NODOS INTERACTIVOS 1 AL 5 -->
+                                ${javaNodes.map((node, idx) => {
+                                    const pos = nodePositions[idx];
+                                    const isActiveOrDone = idx <= 2; // Nodos 1, 2, 3 iluminados como en captura 9
+                                    return `
+                                        <button onclick="openJavaNode(${idx})"
+                                                style="top: ${pos.top}; left: ${pos.left}; transform: translate(-50%, -50%);"
+                                                title="Nodo ${node.num}: ${node.title}"
+                                                class="wf-btn group absolute w-11 h-11 rounded-full bg-[#0f1b29] border-2 ${isActiveOrDone ? 'border-[#ffaa00] java-node-glow text-[#ffaa00]' : 'border-amber-400/60 java-node-dim text-amber-200/90'} font-extrabold text-base flex items-center justify-center hover:scale-115 transition-transform cursor-pointer z-10">
+                                            ${node.num}
+                                            <span class="hidden group-hover:block absolute left-12 bg-slate-950/95 text-white border border-amber-500/50 text-[11px] font-semibold px-2.5 py-1 rounded-lg whitespace-nowrap shadow-xl z-20">
+                                                ${node.num}. ${node.title}
+                                            </span>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <!-- COLUMNA DERECHA (7 cols): TAZA JAVA + TÍTULO ENMARCADO EN L + DESCRIPCIÓN (Captura 9) -->
+                        <div class="${isMobile ? 'order-1 text-center' : 'md:col-span-7 text-center'} flex flex-col items-center justify-center space-y-6">
+                            
+                            <!-- Icono estilizado de la taza de Java (Azul acero + Llamas naranjas) -->
+                            <div class="flex flex-col items-center">
+                                ${getJavaCupSvg('w-28 h-28 sm:w-32 sm:h-32')}
+
+                                <!-- Título "Lenguaje Java" enmarcado por línea blanca en L (abajo y derecha, fiel a captura 9) -->
+                                <div class="wf-box relative inline-block px-8 sm:px-12 pb-3 pt-1 border-b-4 border-r-4 border-white mt-1">
+                                    <h2 class="wf-text-dark text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                                        Lenguaje<br/>Java
+                                    </h2>
+                                </div>
+                            </div>
+
+                            <!-- Texto descriptivo exacto de la captura 9 -->
+                            <p class="wf-muted text-xs sm:text-sm text-slate-200 max-w-lg leading-relaxed px-2">
+                                Java es un lenguaje de programación orientado a objetos que pudiera implementar una máquina virtual y que fuera más simple y universal que C/C++, pero al mismo tiempo tendría una sintaxis similar a C/C++ para que sea fácil de aprender y usar por parte de los programadores actuales que están bien familiarizados con la notación C.
+                            </p>
+
+                            <!-- Acciones rápidas hacia la Página de Contenido (Sketch 5) -->
+                            <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                                <button onclick="openJavaNode(0)" class="wf-btn px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-lg flex items-center gap-2">
+                                    <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                                    Empezar Nodo 1
+                                </button>
+                                <button onclick="navigateTo('chipi')" class="wf-btn px-4 py-2.5 rounded-xl bg-[#162436] hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition flex items-center gap-2">
+                                    <i data-lucide="bot" class="w-4 h-4 text-amber-400"></i>
+                                    Consultar duda a Chipi
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            `;
+        }
+
+        function openJavaNode(index) {
+            state.selectedNodeIndex = index;
+            navigateTo('contenido');
+        }
+
+        // -------------------------------------------------------------------------
+        // 4. PÁGINA DE CONTENIDO (Sketch 5: Etiqueta superior izq + Caja grande central)
+        // -------------------------------------------------------------------------
+        function renderContenido() {
+            const lesson = javaNodes[state.selectedNodeIndex] || javaNodes[0];
+
+            return `
+                <div class="max-w-4xl mx-auto w-full px-4 sm:px-8 py-6 sm:py-8 space-y-4 my-auto">
+                    
+                    <!-- ELEMENTO SUPERIOR IZQUIERDO DEL SKETCH 5: Recuadro pequeño superior izquierdo -->
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="wf-box inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#162436] border border-amber-500/40 text-amber-400 text-xs font-bold">
+                            <span>Lenguaje Java</span>
+                            <span class="text-slate-500">/</span>
+                            <span class="wf-text-dark text-white">Nodo ${lesson.num}: ${lesson.title}</span>
+                        </div>
+
+                        <button onclick="navigateTo('modulo-java')" class="text-xs font-semibold text-slate-300 hover:text-amber-400 transition flex items-center gap-1">
+                            <i data-lucide="map" class="w-3.5 h-3.5"></i> Volver al Mapa de Nodos
+                        </button>
+                    </div>
+
+                    <!-- CONTENEDOR CENTRAL AMPLIO (Sketch 5) -->
+                    <article class="wf-box bg-[#162436] border border-slate-700/80 rounded-2xl p-5 sm:p-8 shadow-2xl space-y-6">
+                        
+                        <!-- Cabecera de la lección -->
+                        <div class="border-b border-slate-700/80 pb-4 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">
+                                    Unidad Temática • Nodo ${lesson.num} de 5
+                                </span>
+                                <h2 class="wf-text-dark text-xl sm:text-2xl font-extrabold text-white mt-1">
+                                    ${lesson.title}
+                                </h2>
+                            </div>
+                            <span class="wf-subtle px-3 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-300 text-xs font-medium flex items-center gap-1.5">
+                                <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-400"></i> ${lesson.duration}
+                            </span>
+                        </div>
+
+                        <!-- Desarrollo teórico -->
+                        <div class="space-y-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                            <p class="wf-muted">${lesson.summary}</p>
+                            
+                            <div class="wf-subtle bg-[#0f1b29] border border-slate-700/70 rounded-xl p-4 space-y-2">
+                                <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Puntos clave de la unidad:</h3>
+                                <ul class="space-y-1.5 list-disc list-inside text-slate-300">
+                                    ${lesson.keyPoints.map(pt => `<li class="wf-muted">${pt}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Bloque de Código Java -->
+                        <div class="wf-subtle rounded-xl overflow-hidden border border-slate-700 bg-[#09111a]">
+                            <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800 text-xs">
+                                <span class="font-mono text-amber-400 font-semibold">Nodo${lesson.num}Ejemplo.java</span>
+                                <button onclick="copyJavaSnippet()" class="flex items-center gap-1.5 text-slate-300 hover:text-amber-400 transition">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar código
+                                </button>
+                            </div>
+                            <pre class="p-4 text-xs sm:text-sm font-mono overflow-x-auto leading-relaxed text-emerald-300">${escapeHtml(lesson.code)}</pre>
+                        </div>
+
+                        <!-- Barra inferior de navegación entre nodos -->
+                        <div class="pt-4 border-t border-slate-700/80 flex flex-wrap items-center justify-between gap-3">
+                            <button onclick="changeJavaNode(-1)" ${state.selectedNodeIndex === 0 ? 'disabled' : ''} class="wf-btn px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-semibold disabled:opacity-40 transition flex items-center gap-1.5">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i> Nodo Anterior
+                            </button>
+
+                            <button onclick="askChipiAboutCurrentNode()" class="wf-btn px-4 py-2 rounded-xl bg-amber-500/15 border border-amber-500/50 text-amber-300 hover:bg-amber-500/25 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                                <i data-lucide="bot" class="w-4 h-4"></i> Preguntar a Chipi sobre este tema
+                            </button>
+
+                            <button onclick="changeJavaNode(1)" ${state.selectedNodeIndex === javaNodes.length - 1 ? 'disabled' : ''} class="wf-btn px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm disabled:opacity-40 transition flex items-center gap-1.5">
+                                Siguiente Nodo <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            `;
+        }
+
+        function changeJavaNode(delta) {
+            const next = state.selectedNodeIndex + delta;
+            if (next >= 0 && next < javaNodes.length) {
+                state.selectedNodeIndex = next;
+                renderApp();
+            }
+        }
+
+        function copyJavaSnippet() {
+            const lesson = javaNodes[state.selectedNodeIndex];
+            const textarea = document.createElement('textarea');
+            textarea.value = lesson.code;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Código Java copiado al portapapeles');
+        }
+
+        function askChipiAboutCurrentNode() {
+            const lesson = javaNodes[state.selectedNodeIndex];
+            navigateTo('chipi');
+            askChipiQuick(`Explícame con un ejemplo sencillo el Nodo ${lesson.num}: ${lesson.title}`);
+        }
+
+        // -------------------------------------------------------------------------
+        // 5. PERFIL (BACKEND) (Sketch 6: PC/Tablet nav2 lateral izq + contenido der;
+        //    Móvil: nav2 barra horizontal arriba + contenido debajo)
+        // -------------------------------------------------------------------------
+        function renderPerfil() {
+            const isMobile = state.device === 'movil';
+            const nav2Items = [
+                { id: 'progreso', label: 'Progreso en Java', icon: 'map-pin' },
+                { id: 'cursos', label: 'Mis Cursos', icon: 'book-open' },
+                { id: 'apuntes', label: 'Apuntes Guardados', icon: 'file-text' },
+                { id: 'backend', label: 'Backend & Ajustes', icon: 'server' }
+            ];
+
+            let panelHtml = '';
+            if (state.profileTab === 'progreso') {
+                panelHtml = `
+                    <div class="space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/80 pb-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-14 h-14 rounded-2xl bg-amber-500 text-slate-950 font-brand text-2xl flex items-center justify-center shadow-md">
+                                    SI
+                                </div>
+                                <div>
+                                    <h3 class="wf-text-dark text-lg font-extrabold text-white">Estudiante Studio Iberia</h3>
+                                    <p class="wf-muted text-xs text-slate-400">Proyecto TFC • Perfil Backend Sincronizado</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-bold">
+                                Nivel 3 • Mapa Java
+                            </span>
+                        </div>
+
+                        <!-- Medallas de los 5 nodos del mapa Java -->
+                        <div>
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-3">Medallas de Nodos Completados (Lenguaje Java)</h4>
+                            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                                ${javaNodes.map((n, idx) => {
+                                    const unlocked = idx <= 2;
+                                    return `
+                                        <div onclick="openJavaNode(${idx})" class="wf-subtle cursor-pointer p-3 rounded-xl border ${unlocked ? 'bg-[#0f1b29] border-amber-500/60' : 'bg-slate-900/50 border-slate-800 opacity-60'} text-center space-y-1 hover:border-amber-400 transition">
+                                            <div class="w-8 h-8 mx-auto rounded-full ${unlocked ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400'} font-extrabold text-xs flex items-center justify-center">
+                                                ${n.num}
+                                            </div>
+                                            <p class="text-[11px] font-bold truncate">${n.title}</p>
+                                            <span class="block text-[10px] ${unlocked ? 'text-amber-400' : 'text-slate-500'}">
+                                                ${unlocked ? 'Desbloqueado' : 'Pendiente'}
+                                            </span>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Estadísticas generales -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="wf-subtle p-3.5 rounded-xl bg-[#0f1b29] border border-slate-700/70">
+                                <span class="text-xs text-slate-400">Nodos Java Superados</span>
+                                <p class="text-xl font-extrabold text-amber-400 mt-1">3 / 5 (60%)</p>
+                            </div>
+                            <div class="wf-subtle p-3.5 rounded-xl bg-[#0f1b29] border border-slate-700/70">
+                                <span class="text-xs text-slate-400">Consultas IA Chipi</span>
+                                <p class="text-xl font-extrabold text-white mt-1">19 Sesiones</p>
+                            </div>
+                            <div class="wf-subtle p-3.5 rounded-xl bg-[#0f1b29] border border-slate-700/70">
+                                <span class="text-xs text-slate-400">Apuntes Descargados</span>
+                                <p class="text-xl font-extrabold text-emerald-400 mt-1">8 PDFs</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (state.profileTab === 'cursos') {
+                panelHtml = `
+                    <div class="space-y-4">
+                        <h3 class="wf-text-dark text-lg font-extrabold text-white">Mis Cursos Matriculados</h3>
+                        ${formationModules.map(m => `
+                            <div class="wf-subtle p-3.5 rounded-xl bg-[#0f1b29] border border-slate-700/70 flex items-center justify-between gap-3">
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">${m.title}</h4>
+                                    <p class="text-xs text-slate-400">${m.nodes}</p>
+                                </div>
+                                <button onclick="navigateTo('${m.target}')" class="wf-btn px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold text-xs">
+                                    Continuar (${m.progress}%)
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (state.profileTab === 'apuntes') {
+                panelHtml = `
+                    <div class="space-y-4">
+                        <h3 class="wf-text-dark text-lg font-extrabold text-white">Apuntes Guardados en Español</h3>
+                        <div class="space-y-2.5">
+                            <div class="wf-subtle p-3.5 rounded-xl bg-[#0f1b29] border border-slate-700/70 flex items-center justify-between">
+                                <span class="text-xs sm:text-sm font-semibold">Guía Completa POO en Java 21.pdf</span>
+                                <button onclick="showToast('Descargando apuntes de Java...')" class="text-xs font-bold text-amber-400 hover:underline">Descargar</button>
+                            </div>
+                            <div class="wf-subtle p-3.5 rounded-xl bg-[#0f1b29] border border-slate-700/70 flex items-center justify-between">
+                                <span class="text-xs sm:text-sm font-semibold">Arquitectura Linx Engine - Generaciones.pdf</span>
+                                <button onclick="showToast('Descargando apuntes de Linx Engine...')" class="text-xs font-bold text-amber-400 hover:underline">Descargar</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                panelHtml = `
+                    <div class="space-y-4">
+                        <h3 class="wf-text-dark text-lg font-extrabold text-white">Backend & Configuración de Cuenta</h3>
+                        <p class="wf-muted text-xs sm:text-sm text-slate-300">Conexión con los servicios Backend del TFC de Studio Iberia:</p>
+                        <div class="space-y-2 text-xs font-mono">
+                            <div class="wf-subtle p-3 rounded-xl bg-[#0f1b29] border border-slate-700 flex justify-between">
+                                <span>API REST Usuarios & Progreso</span>
+                                <span class="text-emerald-400 font-bold">CONECTADO</span>
+                            </div>
+                            <div class="wf-subtle p-3 rounded-xl bg-[#0f1b29] border border-slate-700 flex justify-between">
+                                <span>Servicio IA Chipi Endpoint</span>
+                                <span class="text-emerald-400 font-bold">ACTIVO</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="max-w-5xl mx-auto w-full px-4 sm:px-8 py-6 sm:py-8 my-auto space-y-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Área Backend • Gestión de Usuario</span>
+                        <h2 class="wf-text-dark text-xl sm:text-2xl font-extrabold text-white">Perfil de Studio Iberia</h2>
+                    </div>
+
+                    <!-- ESTRUCTURA FIEL AL SKETCH 6:
+                         - En PC y Tablet: nav2 vertical a la izquierda + contenido a la derecha
+                         - En Móvil: nav2 barra horizontal arriba + contenido debajo -->
+                    <div class="flex ${isMobile ? 'flex-col' : 'flex-col md:flex-row'} gap-4 items-stretch">
+                        
+                        <!-- NAV 2 (Subnavegación de Perfil) -->
+                        <aside class="wf-box bg-[#162436] border border-slate-700/80 rounded-2xl p-2.5 shadow-lg ${isMobile ? 'w-full overflow-x-auto' : 'md:w-64 shrink-0'}">
+                            <div class="flex ${isMobile ? 'flex-row gap-1.5 min-w-max' : 'flex-row md:flex-col gap-1.5 overflow-x-auto'}">
+                                ${nav2Items.map(item => `
+                                    <button onclick="state.profileTab='${item.id}'; renderApp()" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap ${
+                                        state.profileTab === item.id
+                                        ? 'bg-amber-500 text-slate-950 font-bold shadow-sm'
+                                        : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                                    }">
+                                        <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+                                        <span>${item.label}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </aside>
+
+                        <!-- CONTENIDO DE PERFIL -->
+                        <section class="wf-box flex-1 bg-[#162436] border border-slate-700/80 rounded-2xl p-5 sm:p-7 shadow-lg">
+                            ${panelHtml}
+                        </section>
+                    </div>
+                </div>
+            `;
+        }
+
+        // -------------------------------------------------------------------------
+        // 6. CHIPI (ASISTENTE IA) (Sketch 7: Izquierda "Texto" + Derecha "Chipi")
+        // -------------------------------------------------------------------------
+        function renderChipi() {
+            const isMobile = state.device === 'movil';
+
+            return `
+                <div class="max-w-5xl mx-auto w-full px-4 sm:px-8 py-6 sm:py-8 my-auto space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Inteligencia Artificial • Studio Iberia</span>
+                            <h2 class="wf-text-dark text-xl sm:text-2xl font-extrabold text-white">Asistente Virtual Chipi</h2>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-bold flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Chipi activo
+                        </span>
+                    </div>
+
+                    <!-- DISTRIBUCIÓN EXACTA DEL SKETCH 7:
+                         PC/Tablet: Bloque izquierdo ancho "Texto" + Bloque derecho "Chipi"
+                         Móvil: Apilados verticalmente ("Texto" arriba, "Chipi" abajo) -->
+                    <div class="grid grid-cols-1 ${isMobile ? '' : 'md:grid-cols-12'} gap-4 items-stretch">
+                        
+                        <!-- BLOQUE "TEXTO" (8 cols en PC/Tablet) -->
+                        <div class="${isMobile ? '' : 'md:col-span-8'} wf-box bg-[#162436] border border-slate-700/80 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col justify-between min-h-[390px]">
+                            <div class="pb-3 border-b border-slate-700/80 flex items-center justify-between">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Texto • Conversación y Explicaciones</span>
+                                <button onclick="resetChipiChat()" class="text-xs text-slate-400 hover:text-amber-400 transition">Limpiar</button>
+                            </div>
+
+                            <!-- Historial del chat -->
+                            <div id="chipi-chat-scroll" class="flex-1 py-4 space-y-3 overflow-y-auto max-h-[265px] pr-1">
+                                ${state.chipiMessages.map(m => `
+                                    <div class="flex ${m.sender === 'user' ? 'justify-end' : 'justify-start'}">
+                                        <div class="max-w-[85%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm leading-relaxed ${
+                                            m.sender === 'user'
+                                            ? 'bg-amber-500 text-slate-950 font-semibold rounded-br-none'
+                                            : 'wf-subtle bg-[#0f1b29] text-slate-200 border border-slate-700 rounded-bl-none'
+                                        }">
+                                            ${m.text}
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+
+                            <!-- Caja para escribir consultas -->
+                            <form onsubmit="handleChipiForm(event)" class="pt-3 border-t border-slate-700/80 flex gap-2">
+                                <input id="chipi-prompt-input" type="text" placeholder="Escribe tu pregunta sobre Java, Linx Engine o tu TFC..." class="wf-subtle flex-1 px-3.5 py-2.5 rounded-xl bg-[#0f1b29] border border-slate-700 text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:border-amber-500" />
+                                <button type="submit" class="wf-btn px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5 shrink-0">
+                                    <span>Enviar</span>
+                                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- BLOQUE "CHIPI" (4 cols en PC/Tablet) -->
+                        <div class="${isMobile ? '' : 'md:col-span-4'} wf-box bg-[#162436] border border-slate-700/80 rounded-2xl p-5 shadow-xl flex flex-col justify-between items-center text-center">
+                            <div class="space-y-3 w-full">
+                                <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 text-[11px] font-bold">
+                                    Tutor IA • Studio Iberia
+                                </span>
+
+                                <!-- Avatar de Chipi (Monitor sonriente fiel a la captura 8) -->
+                                <div class="w-24 h-24 mx-auto rounded-3xl bg-white p-2 shadow-lg border-4 border-amber-500 flex items-center justify-center">
+                                    ${getChipiAvatarSvg('w-16 h-16')}
+                                </div>
+
+                                <div>
+                                    <h3 class="wf-text-dark text-xl font-extrabold text-white">Chipi</h3>
+                                    <p class="wf-muted text-xs text-slate-300 mt-1">
+                                        Asistente educativo integrado en Studio Iberia para guiarte en cada nodo y proyecto.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Consultas rápidas -->
+                            <div class="w-full space-y-2 pt-4 mt-4 border-t border-slate-700/80 text-left">
+                                <p class="text-[11px] font-bold text-amber-400 uppercase tracking-wider">Sugerencias rápidas:</p>
+                                <button onclick="askChipiQuick('¿Por qué Java usa una Máquina Virtual (JVM)?')" class="wf-subtle w-full text-left px-3 py-2 rounded-xl bg-[#0f1b29] hover:border-amber-500/60 border border-slate-700 text-xs text-slate-200 transition">
+                                    "¿Por qué Java usa una Máquina Virtual?"
+                                </button>
+                                <button onclick="askChipiQuick('¿Qué es Linx Engine en Studio Iberia?')" class="wf-subtle w-full text-left px-3 py-2 rounded-xl bg-[#0f1b29] hover:border-amber-500/60 border border-slate-700 text-xs text-slate-200 transition">
+                                    "¿Qué es Linx Engine en Studio Iberia?"
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleChipiForm(e) {
+            e.preventDefault();
+            const input = document.getElementById('chipi-prompt-input');
+            const val = input.value.trim();
+            if (!val) return;
+            askChipiQuick(val);
+        }
+
+        function askChipiQuick(question) {
+            state.chipiMessages.push({ sender: 'user', text: question });
+
+            let answer = '¡Excelente consulta! En Studio Iberia estructuramos el aprendizaje por retos prácticos. Te sugiero revisar el Nodo 3 de Lenguaje Java para practicar clases y objetos.';
+            const q = question.toLowerCase();
+            if (q.includes('jvm') || q.includes('máquina virtual')) {
+                answer = 'La JVM (Java Virtual Machine) ejecuta el Bytecode compilado de Java en cualquier sistema operativo, logrando que sea más universal y seguro que C/C++ sin perder su sintaxis familiar.';
+            } else if (q.includes('linx')) {
+                answer = 'Linx Engine es nuestro proyecto de motor gráfico donde exploramos desde sus orígenes por generaciones cómo se construye y renderiza un mundo digital.';
+            }
+
+            state.chipiMessages.push({ sender: 'chipi', text: answer });
+            renderApp();
+            const box = document.getElementById('chipi-chat-scroll');
+            if (box) box.scrollTop = box.scrollHeight;
+        }
+
+        function resetChipiChat() {
+            state.chipiMessages = [
+                { sender: 'chipi', text: '¡Conversación reiniciada! Pregúntame lo que necesites sobre Lenguaje Java, Linx Engine o tu progreso.' }
+            ];
+            renderApp();
+        }
+
+        // =========================================================================
+        // ILUSTRACIONES SVG PERSONALIZADAS (Taza Java + Mascota Chipi)
+        // =========================================================================
+        function getJavaCupSvg(sizeClass) {
+            return `
+                <svg class="${sizeClass}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Llamas / Vapor naranja estilo Java (Captura 9) -->
+                    <path d="M58 46C51 38 66 29 59 16C71 25 65 37 58 46Z" fill="#f59e0b"/>
+                    <path d="M70 43C65 36 77 28 72 18C81 26 76 36 70 43Z" fill="#ffaa00"/>
+                    <!-- Taza azul acero estilizada -->
+                    <path d="M36 56C48 59 74 59 84 55C76 62 46 62 36 56Z" fill="#4b749f"/>
+                    <path d="M33 65C48 69 76 68 86 64C77 72 45 72 33 65Z" fill="#4b749f"/>
+                    <path d="M38 74C50 77 71 77 80 73C72 80 48 80 38 74Z" fill="#4b749f"/>
+                    <!-- Asa derecha -->
+                    <path d="M84 56C95 55 98 67 84 71" stroke="#4b749f" stroke-width="4.5" stroke-linecap="round"/>
+                    <!-- Platillo inferior -->
+                    <path d="M24 85C45 92 78 92 95 84C82 95 40 96 24 85Z" fill="#4b749f"/>
+                    <path d="M29 93C48 99 75 98 90 92C78 101 44 102 29 93Z" fill="#3a5d82"/>
+                </svg>
+            `;
+        }
+
+        function getChipiAvatarSvg(sizeClass) {
+            return `
+                <svg class="${sizeClass}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="10" width="44" height="34" rx="6" fill="#ffffff" stroke="#0f1b29" stroke-width="4"/>
+                    <rect x="16" y="16" width="32" height="20" rx="3" fill="#f1f5f9" stroke="#0f1b29" stroke-width="2.5"/>
+                    <path d="M22 25L26 22L26 28" stroke="#0f1b29" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M42 25L38 22L38 28" stroke="#0f1b29" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M27 30C29 33 35 33 37 30" stroke="#0f1b29" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M24 44V51H40V44" stroke="#0f1b29" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M18 51H46" stroke="#0f1b29" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+            `;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        // Arranque inicial
+        window.addEventListener('DOMContentLoaded', () => {
+            updateStudioUI();
+            renderApp();
+        });
+    </script>
+</body>
+</html>
