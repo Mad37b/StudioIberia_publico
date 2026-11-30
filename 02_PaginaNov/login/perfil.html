@@ -79,7 +79,7 @@
         <div class="principal">
             <p>ÁREA BACKEND | GESTIÓN DE USUARIO</p>
             <div class="principal-hijo">
-
+                <!-- Nav de navegador perfil ( 2ºnav)-->
                 <nav class="panel-nav nav-segundario-perfil">
                     <button type="button" class="btn-comenzar tab-btn activo"
                         data-panel="panel-progreso">Progreso</button>
@@ -103,10 +103,8 @@
                             <p>Progreso de estudios de formación</p>
 
                         </div>
-
-                      
                     </div>
-                     
+
                     <div class="body-perfil">
                         <h1>Medallas de desbloqueo</h1>
                         <div class="nodos">nodo 1</div>
@@ -130,15 +128,96 @@
 
 
                 </div>
-                <div id="panel-cursos" class="panel panel-cursos panel-seccion oculto"><!-- este ocultar--></div>
-                <div id="panel-perfil" class="panel panel-perfil panel-seccion oculto"><!-- este ocultar--></div>
-                <div id="panel-suscripciones" class="panel panel-suscripcion panel-seccion oculto"><!-- este ocultar-->
+                <!-- Panel Cursos-->
+                <div id="panel-cursos" class="panel panel-cursos panel-seccion oculto"><!-- este ocultar-->
+
+                    <div class="btn-izquierdo-perfil"></div>
+                    <div class="header-perfil">
+
+                        <img class="foto-perfil" src="/img/icon-user.png" alt="foto-perfil-default">
+
+                        <div class="header-titulo">
+
+                            <h1>Mis Cursos Matriculados</h1>
+
+                        </div>
+
+
+                    </div>
+
+                    <div class="body-perfil">
+                        <h1>Medallas de desbloqueo</h1>
+                        <div class="cursos">
+                            <h2>Programación</h1>
+                                <p>13 temas</p>
+                                <button class="btn-cursos">continuar <span>60%</span></button>
+                        </div>
+                        <div class="cursos">
+                            <h2>Base de datos</h1>
+                                <p>13 temas</p>
+                                <button class="btn-cursos">continuar <span>60%</span></button>
+
+
+                        </div>
+                    </div>
+                    <div class="footer-perfil"></div>
+                    <div class="btn-derecho-perfil"></div>
+
+
+
+                </div>
+                <!-- Panel perfil-->
+                <div id="panel-perfil" class="panel panel-perfil panel-seccion oculto"><!-- este ocultar-->
+
+                    <div class="btn-izquierdo-perfil"></div>
+                    <div class="header-perfil">
+
+                        <img class="foto-perfil" src="/img/icon-user.png" alt="foto-perfil-default">
+
+                        <div class="header-titulo">
+
+                            <h1>PERFIL</h1>
+                            <p>Perfil del usuario</p>
+
+                        </div>
+                    </div>
+
+                    <div class="body-perfil">
+                        <label for="">Nombre</label><span id="nombre" name="nombrePerfil">Alis</span>
+                        <label for="">Apellido</label><span id="nombre" name="apellidoPerfil">Laras</span>
+                        <label for="">Fecha de inscripción</label><span id="nombre"
+                            name="apellidoPerfil">30/11/26</span>
+                        <button class="btn-perfil-borrar">Borrar cuenta</button>
+                    </div>
+                    <div class="footer-perfil"></div>
+                </div>
+                <div class="btn-derecho-perfil"></div>
+            </div>
+            <!-- Panel suscripciones-->
+            <div id="panel-suscripciones" class="panel panel-suscripcion panel-seccion oculto"><!-- este ocultar-->
+
+                <div class="btn-izquierdo-perfil"></div>
+                <div class="header-perfil">
+
+                    <div class="header-titulo">
+
+                        <h1>Suscripciones</h1>
+                        <p>Progreso de estudios de formación</p>
+
+                    </div>
+                </div>
+
+                <div class="body-perfil">
+                    <h1></h1>
+                    <div class="nodos servicios">Servicio IA Chipi</div>
+                </div>
+                <div class="footer-perfil">
+
                 </div>
             </div>
-
+            <div class="btn-derecho-perfil"></div>
         </div>
 
-        </div>
     </main>
     <footer>
         <div class="piePagina">

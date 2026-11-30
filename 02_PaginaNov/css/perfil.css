@@ -8,6 +8,10 @@ body {
     
 }
 
+
+
+*, *::before, *::after
+
 /** General**/
 
 body {
@@ -22,7 +26,7 @@ body {
 }
 
 .seleccioado{ background-color:orange; border-radius: 20px;}
-.noSeleccionado:hover{border: orange 1px solic; border-radius: 20px;}
+.noSeleccionado:hover{border: orange 1px solid; border-radius: 20px;}
 
 .caja-deshabilitada {
     pointer-events: none;
@@ -71,26 +75,43 @@ body {
 
 /** **/
 
+h2{color:white; padding: 10px;}
+
 /** Boton chipi**/
 .btn-comenzar, .btn-aprender-chipi { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 8px 20px; margin: 10px; background-color: #0a131c; color: white; font-size: 1rem; font-weight: 600;    flex: 1;
    text-decoration: none; border: 1px solid white; border-radius: 20px; cursor: pointer; transition: border-color 0.3s ease-in, background 0.3s ease-in, transform 0.3s ease-in; }
-.btn-comenzar:hover { border-color: orange; background: linear-gradient(135deg, #10202d, #19354d);  }
+.btn-comenzar:hover { border-color: rgb(21, 73, 150); background: linear-gradient(135deg, #10202d, #19354d);  }
 .btn-aprender-chipi:hover { border-color: #31d9f5; background: linear-gradient(135deg, #10202d, #19354d);  }
 .btn-aprender-chipi img, .btn-aprender-chipi svg, .icono-chipi-btn { width: 26px; height: 26px; object-fit: contain; flex-shrink: 0; }
 .btn-comenzar span, .btn-aprender-chipi span { margin: 0; line-height: 1; }
 
+/** Boton comenzar **/
+
+.btn-cursos { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 8px 20px; margin: 10px; background-color: #e67e07; color: white; font-size: 1rem; font-weight: 600;    flex: 1;
+   text-decoration: none; border: 1px solid white; border-radius: 20px; cursor: pointer; transition: border-color 0.3s ease-in, background 0.3s ease-in, transform 0.3s ease-in; }
+.btn-comenzar:hover { border-color: orange; background: linear-gradient(135deg, #10202d, #19354d);  }
+.btn-cursos, .btn-cursos > span {color: black;}
+
 /** **/
+
+.btn-perfil-borrar{background-color: red; color: white; min-height: 46px; border-radius:20px; margin:10px;font-size: 1rem; font-weight: 600; flex: 1;}
+
+/**============================================== **/
+/**================== Paneles =================== **/
+/**============================================== **/
 .panel-progreso{display: flex; background-color: #192f46; width: 40%;padding: 5px;margin: 5px;flex-direction: column;}
-.panel-cursos{}
-.panel-suscripcion{}
+.panel-cursos{display: flex; background-color: #192f46; flex-direction: column; margin: 10px;padding:15px}
+.panel-cursos h1{margin:0;}
+.panel-suscripcion{display: flex; background-color: #192f46;}
 .panel-perfil{display: flex; background-color: #192f46; width: 40%;padding: 5px;margin: 5px;}
 /** Características de Perfil**/
 .header-perfil{display: flex;margin: auto;padding: 0px;align-items: center;justify-content: center;}
 .header-perfil > h1 {margin:2px; padding: 10px;}
 .header-titulo{display: flex; flex-direction: column; align-content: center; padding: 10px;}
-
+/****/
+.cursos{display:flex;justify-content: flex-start; flex:1 1 auto;}
 .foto-perfil{width: 10%; padding: 10px;}
-
+/**footer **/
 footer { background-color: #173a58; margin-top: auto; }
 .piePagina { display: flex; flex-direction: row; padding: 10px 20px; align-items: center; justify-content: space-between; gap: 20px; overflow-x: auto; }
 .piePaginaHijo { display: flex; flex-direction: row; justify-content: space-around; flex-wrap: nowrap; gap: 24px; align-items: center; margin: 10px; }
@@ -103,7 +124,48 @@ footer { background-color: #173a58; margin-top: auto; }
 .piePaginaIndice p { padding: 0 15px; white-space: nowrap; }
 .piePagina a { color: white; text-decoration: none; transition: color 0.3s ease-in-out; }
 .piePagina a:hover { color: orange; text-decoration: underline; }
-@media (min-width:300px){}
+@media (min-width:300px){
+
+/**General**/
+
+h1{font-size: 16px;}
+h2{font-size:14px}
+p{font-size:12px}
+
+.btn-comenzar{flex:none}
+/** nav **/
+/** Logo **/
+.navegador-principal > a > img[alt="studioIberio"] {display:none}
+
+nav.navegador-principal > ul > li {font-size: 10px;}
+
+/**nav segundario **/
+
+.nav-segundario-perfil
+ {
+    display: flex;
+    flex-direction: column;
+width: auto;}
+
+/** main **/
+
+.principal-hijo{margin: auto;}
+
+.panel-nav{width: 100%; max-width: 100%;}
+
+.panel-progreso{    width: 100%;
+    padding: 15px;
+    margin: 15px;}
+
+/****/
+
+/** Footer**/
+footer{width: 100%;}
+.piePagina{flex-direction: column;}
+.piePaginaHijo{flex-direction: column;}
+.piePaginaIndice{flex-direction: column;}
+
+}
 
 @media (min-width:300px){}
 
