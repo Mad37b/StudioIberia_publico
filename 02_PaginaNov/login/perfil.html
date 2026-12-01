@@ -77,7 +77,7 @@
     </header>
     <main>
         <div class="principal">
-            <p>ÁREA BACKEND | GESTIÓN DE USUARIO</p>
+            <p id="tituloPerfil">ÁREA BACKEND | GESTIÓN DE USUARIO</p>
             <div class="principal-hijo">
                 <!-- Nav de navegador perfil ( 2ºnav)-->
                 <nav class="panel-nav nav-segundario-perfil">
@@ -180,6 +180,7 @@
                             <p>Perfil del usuario</p>
 
                         </div>
+                        <button class="btn-perfil-borrar">Borrar cuenta</button>
                     </div>
 
                     <div class="body-perfil">
@@ -187,43 +188,43 @@
                         <label for="">Apellido</label><span id="nombre" name="apellidoPerfil">Laras</span>
                         <label for="">Fecha de inscripción</label><span id="nombre"
                             name="apellidoPerfil">30/11/26</span>
-                        <button class="btn-perfil-borrar">Borrar cuenta</button>
+                        
                     </div>
                     <div class="footer-perfil"></div>
                 </div>
-                <div class="btn-derecho-perfil"></div>
-            </div>
-            <!-- Panel suscripciones-->
-            <div id="panel-suscripciones" class="panel panel-suscripcion panel-seccion oculto"><!-- este ocultar-->
+                <!-- Panel suscripciones-->
+                <div id="panel-suscripciones" class="panel panel-suscripcion panel-seccion oculto"><!-- este ocultar-->
 
-                <div class="btn-izquierdo-perfil"></div>
-                <div class="header-perfil">
+                    <div class="btn-izquierdo-perfil"></div>
+                    <div class="header-perfil">
 
-                    <div class="header-titulo">
+                        <div class="header-titulo">
 
-                        <h1>Suscripciones</h1>
-                        <p>Progreso de estudios de formación</p>
+                            <h1>Suscripciones</h1>
+                            <p>Progreso de estudios de formación</p>
+
+                        </div>
+                    </div>
+
+                    <div class="body-perfil">
+                        <h1></h1>
+                        <div class="nodos servicios">Servicio IA Chipi</div>
+                    </div>
+                    <div class="footer-perfil">
 
                     </div>
-                </div>
-
-                <div class="body-perfil">
-                    <h1></h1>
-                    <div class="nodos servicios">Servicio IA Chipi</div>
-                </div>
-                <div class="footer-perfil">
-
+                    <div class="btn-derecho-perfil"></div>
                 </div>
             </div>
-            <div class="btn-derecho-perfil"></div>
         </div>
-
     </main>
     <footer>
         <div class="piePagina">
             <div class="piePaginaHijo">
                 <h1>STUDIO IBERIA</h1>
-                <span class="separador">|</span>
+                <span class="separador">|
+                    <hr>
+                </span>
                 <p>Educación, Ocio y Divulgación Cultural • Proyecto TFC</p>
 
 
@@ -248,6 +249,7 @@
 
     </footer>
     <script src="/js/perfil.js"></script>
+    <script src="/js/modal-nav.js"></script>
 </body>
 
 </html>

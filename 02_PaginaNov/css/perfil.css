@@ -10,7 +10,7 @@ body {
 
 
 
-*, *::before, *::after
+*, *::before, *::after {box-sizing: border-box; }
 
 /** General**/
 
@@ -135,38 +135,90 @@ p{font-size:12px}
 .btn-comenzar{flex:none}
 /** nav **/
 /** Logo **/
-.navegador-principal > a > img[alt="studioIberio"] {display:none}
+.navegador-principal > a > img[alt="studioIberia"] {display:none}
 
 nav.navegador-principal > ul > li {font-size: 10px;}
 
+.navegador-principal > ul { display: none;}
+
 /**nav segundario **/
 
-.nav-segundario-perfil
- {
-    display: flex;
-    flex-direction: column;
-width: auto;}
-
+.nav-segundario-perfil{display: flex;flex-direction: column;width: auto;}
+.panel-suscripciones .header-perfil{margin: none;}
 /** main **/
-
+.panel-seccion{min-width: 320px;min-height: 420px;}
+#tituloPerfil{text-align: center;}
 .principal-hijo{margin: auto;}
-
+.panel-suscripcion{flex-direction: column;}
 .panel-nav{width: 100%; max-width: 100%;}
 
-.panel-progreso{    width: 100%;
-    padding: 15px;
-    margin: 15px;}
+.panel-progreso{width: 100%;padding: 15px;margin: 15px;}
 
 /****/
+#panel-suscripciones .header-perfil{margin:0}
 
 /** Footer**/
 footer{width: 100%;}
 .piePagina{flex-direction: column;}
 .piePaginaHijo{flex-direction: column;}
 .piePaginaIndice{flex-direction: column;}
-
+.separador{display:none}
+hr{display: inline-block;}
+.separador > hr{display:block}
 }
 
 @media (min-width:300px){}
 
-@media (min-width:300px){}
+@media (min-width:1720px){
+
+/**General**/
+
+h1{font-size: 16px;}
+h2{font-size:14px}
+p{font-size:12px}
+
+.btn-comenzar{flex:none}
+/** nav **/
+/** Logo **/
+.navegador-principal > a > img[alt="studioIberia"] {display:none}
+
+nav.navegador-principal > ul > li {font-size: 10px;}
+
+.navegador-principal > ul { display: none;}
+
+/**nav segundario **/
+
+.nav-segundario-perfil{display: flex;flex-direction: row;width: auto; justify-content: center; align-items: center;}
+.panel-suscripciones .header-perfil{margin: none;}
+/** main **/
+.panel-seccion{min-width: 320px;min-height: 420px; flex-direction: column;}
+#tituloPerfil{text-align: center; font-size: 30px;}
+.principal-hijo{margin: auto;}
+.panel-suscripcion{flex-direction: column;}
+.panel-nav{width: 100%; max-width: 100%;}
+.panel-progreso{display:flex;width: 100%;padding: 15px;margin: 15px; justify-content: center; align-items: center;}
+.panel-progreso >h1{font-size: 28px;}
+.header-perfil{flex-direction: row;justify-content: space-between;margin: 0;}}
+.header-perfil .foto-perfil{width: 15%;}
+.header-perfil .btn-perfil-borrar{max-width: 200px;}
+.header-titulo h1{font-size: 28px;}
+/****/
+.body-perfil h1{font-size:24px}
+.foto-perfil{width: 40%;}
+/****/
+.footer-perfil{display: flex; flex-direction: row; margin: 10px; padding:10px}
+.nodosSuperados,.consultasChipi,.apuntesDescargados h3{font-size: 18px; color: white; padding: 10px;}
+
+#panel-suscripciones .header-perfil{margin:0}
+
+/** Footer**/
+footer{width: 100%;}
+.piePagina{flex-direction: row;font-size: 16px;}
+.piePaginaHijo{flex-direction: row;font-size: 16px;}
+.piePaginaIndice{flex-direction: row; font-size: 16px;}
+.separador{display:block}
+
+.separador > hr{display:none}
+
+
+}
