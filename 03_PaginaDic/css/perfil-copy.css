@@ -1,0 +1,575 @@
+html,
+body {
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    font-family: 'Inter', 'Roboto', Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/** General **/
+body {
+    background: linear-gradient(135deg, #0C1724 0%, #132235 55%, #0C1724 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1 0 auto;
+    width: 100%;
+    padding: 20px 16px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.seleccioado {
+    background-color: #F59E0B;
+    color: #0F172A;
+    border-radius: 20px;
+}
+
+.noSeleccionado:hover {
+    border: 1px solid #F59E0B;
+    border-radius: 20px;
+}
+
+.caja-deshabilitada {
+    pointer-events: none;
+    opacity: 0.6;
+    filter: brightness(0.7);
+    user-select: none;
+    cursor: not-allowed;
+}
+
+/** Contenedor principal de perfil **/
+.tu-contenedor-principal {
+    background-color: #132235;
+    background-image:
+        radial-gradient(circle at 30% 40%, rgba(245, 158, 11, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 170, 0, 0.07) 0%, transparent 40%);
+}
+
+.principal {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 100px;
+}
+
+#tituloPerfil {
+    margin: 0 auto 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background-color: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #FFAA00;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.principal-hijo {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    width: 100%;
+    margin: 0;
+    gap: 18px;
+}
+
+/** Nav secundario para perfil **/
+.panel-nav {
+    background-color: #0C1724;
+    border: 1px solid #1E334D;
+    border-radius: 16px;
+    width: 100%;
+    padding: 10px 14px;
+    margin: 0 auto;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.nav-segundario-perfil {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.nav-segundario-perfil > p {
+    color: #CBD5E1;
+    font-family: 'Inter', 'Roboto', Arial, Helvetica, sans-serif;
+}
+
+/** Paneles **/
+.btn-izquierdo-perfil,
+.btn-derecho-perfil {
+    display: none;
+}
+
+.panel-seccion.oculto {
+    display: none;
+}
+
+.tab-btn.activo {
+    background-color: #F59E0B;
+    border-color: #FFAA00;
+    color: #0F172A;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+h2 {
+    color: #FFFFFF;
+    padding: 10px;
+}
+
+/** Botones del panel **/
+.btn-comenzar,
+.btn-aprender-chipi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 18px;
+    margin: 4px;
+    background-color: #132235;
+    color: #FFFFFF;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    flex: 1 1 auto;
+    text-decoration: none;
+    border: 1px solid #1E334D;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-comenzar:hover {
+    border-color: #F59E0B;
+    background: #1E334D;
+    color: #FFAA00;
+}
+
+.btn-aprender-chipi:hover {
+    border-color: #FFAA00;
+    background: #1E334D;
+    color: #FFFFFF;
+}
+
+.btn-aprender-chipi img,
+.btn-aprender-chipi svg,
+.icono-chipi-btn {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.btn-comenzar span,
+.btn-aprender-chipi span {
+    margin: 0;
+    line-height: 1;
+}
+
+.btn-cursos {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 18px;
+    margin: 10px 0 0;
+    background-color: #F59E0B;
+    color: #0F172A;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    flex: 1 1 auto;
+    text-decoration: none;
+    border: 1px solid #FFAA00;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.btn-cursos:hover {
+    background-color: #FFAA00;
+    transform: translateY(-2px);
+}
+
+.btn-cursos,
+.btn-cursos > span {
+    color: #0F172A;
+}
+
+.btn-perfil-borrar {
+    background-color: #1E334D;
+    color: #FFFFFF;
+    border: 1px solid #F59E0B;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    margin: 8px 0 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-perfil-borrar:hover {
+    background-color: #F59E0B;
+    color: #0F172A;
+    transform: translateY(-1px);
+}
+
+/**============================================== **/
+/**================== Paneles =================== **/
+/**============================================== **/
+.panel-progreso,
+.panel-cursos,
+.panel-perfil,
+.panel-suscripcion {
+    display: flex;
+    flex-direction: column;
+    background-color: #0C1724;
+    border: 1px solid #1E334D;
+    border-top: 4px solid #F59E0B;
+    border-radius: 20px;
+    width: 100%;
+    padding: 24px;
+    margin: 0;
+    gap: 20px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+}
+
+.panel-cursos h1 {
+    margin: 0;
+}
+
+/** Características de Perfil **/
+.header-perfil {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+    padding: 12px 16px;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    background-color: #132235;
+    border: 1px solid #1E334D;
+    border-radius: 14px;
+}
+
+.header-perfil > h1 {
+    margin: 0;
+    padding: 4px;
+    color: #FFFFFF;
+}
+
+.header-titulo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px;
+    flex: 1;
+}
+
+.header-titulo h1 {
+    margin: 0;
+    
+    font-size: 1.75rem;
+    line-height: 1.1;
+    color: #FFFFFF;
+    text-align: left;
+}
+
+.header-titulo p {
+    margin: 0;
+    color: #CBD5E1;
+    font-size: 0.9rem;
+}
+
+.foto-perfil {
+    width: 68px;
+    height: 68px;
+    object-fit: cover;
+    padding: 8px;
+    background-color: #1E334D;
+    border: 2px solid #F59E0B;
+    border-radius: 14px;
+    flex-shrink: 0;
+}
+
+.body-perfil {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    padding: 16px;
+    background-color: #132235;
+    border: 1px solid #1E334D;
+    border-radius: 14px;
+}
+
+.body-perfil h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #FFAA00;
+    text-align: left;
+}
+
+.body-perfil label {
+    color: #CBD5E1;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.body-perfil span {
+    color: #FFFFFF;
+    font-size: 0.9375rem;
+}
+
+.nodos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background-color: #F59E0B;
+    color: #0F172A;
+    font-weight: 700;
+    border-radius: 12px;
+    border: 1px solid #FFAA00;
+}
+
+.cursos {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1 1 auto;
+    padding: 18px;
+    background-color: #0C1724;
+    border: 1px solid #1E334D;
+    border-radius: 12px;
+    gap: 8px;
+}
+
+.cursos h2 {
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    color: #FFFFFF;
+    font-size: 1.125rem;
+}
+
+.cursos p {
+    margin: 0;
+    color: #CBD5E1;
+    font-size: 0.875rem;
+}
+
+.footer-perfil {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.nodosSuperados,
+.consultasChipi,
+.apuntesDescargados {
+    flex: 1 1 180px;
+    padding: 14px 16px;
+    background-color: #132235;
+    border: 1px solid #1E334D;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nodosSuperados h3,
+.consultasChipi h3,
+.apuntesDescargados h3 {
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+    color: #FFAA00;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.nodosSuperados p,
+.consultasChipi p,
+.apuntesDescargados p {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+/** Responsive Móvil 320px en Flexbox vertical **/
+@media (max-width: 600px) {
+
+    nav ul{display:none!important}
+
+    main {
+        padding: 14px 10px 32px;
+    }
+
+    #tituloPerfil {
+        font-size: 0.6875rem;
+        letter-spacing: 1px;
+    }
+
+    .nav-segundario-perfil {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 6px;
+    }
+
+    .btn-comenzar,
+    .btn-aprender-chipi,
+    .btn-cursos,
+    .btn-perfil-borrar {
+        width: 100%;
+        margin: 0;
+    }
+
+    .panel-progreso,
+    .panel-cursos,
+    .panel-perfil,
+    .panel-suscripcion {
+        padding: 16px 14px;
+        border-radius: 14px;
+        gap: 14px;
+    }
+
+    .header-perfil {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .header-titulo h1 {
+        font-size: 1.4rem;
+    }
+
+    .body-perfil {
+        padding: 12px;
+    }
+
+    .footer-perfil {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .nodosSuperados,
+    .consultasChipi,
+    .apuntesDescargados {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+
+/** footer **/
+
+nav ul{display:none!important}
+
+    footer{flex-direction: column!important;}
+    .piePagina{flex-direction: column-reverse!important;}
+    .piePaginaHijo{flex-direction: column;}
+
+
+}
+/**tablet**/
+@media (min-width:720px){
+
+    nav ul{display:none!important}
+
+    footer{flex-direction: column!important;}
+    .piePagina{flex-direction: column-reverse!important;}
+    .piePaginaHijo{flex-direction: column;}
+
+}
+
+/** Escritorio grande (1024px+) **/
+@media (min-width: 1024px) {
+
+    /** */
+
+    .sesionPadre span a {display: block;font-size: 16px!important;}
+
+    .principal-hijo {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .panel-nav {
+        flex: 0 0 220px;
+        width: 220px;
+        padding: 14px;
+        margin: 0;
+    }
+
+    .nav-segundario-perfil {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .panel-progreso,
+    .panel-cursos,
+    .panel-perfil,
+    .panel-suscripcion {
+        flex: 1;
+        width: auto;
+        padding: 28px;
+    }
+}
+
+/** Footer (intacto) **/
+footer { background-color: #173a58; margin-top: auto; margin: 0 !important; }
+.piePagina { display: flex; flex-direction: row; padding: 10px 20px; align-items: center; justify-content: space-between; gap: 20px; overflow-x: auto; }
+.piePaginaHijo { display: flex; flex-direction: row; justify-content: space-around; flex-wrap: nowrap; gap: 24px; align-items: center; margin: 10px; }
+.piePagina h1 { font-size: 20px; }
+.piePaginaHijo p:first-child { color: white; padding: 5px 0 0 15px; }
+.piePaginaHijo p { color: white; font-size: 15px; padding: 5px 0 0 15px; white-space: nowrap; }
+.piePaginaDatos { display: flex; flex-direction: row; align-items: center; gap: 16px; color: white; }
+.piePaginaDatos p { margin: 3px 0; }
+.piePaginaIndice { display: flex; flex-direction: row; justify-content: flex-end; align-items: center; color: white; padding: 12px 0 0 15px; gap: 30px; }
+.piePaginaIndice p { padding: 0 15px; white-space: nowrap; }
+.piePagina a { color: white; text-decoration: none; transition: color 0.3s ease-in-out; }
+.piePagina a:hover { color: orange; text-decoration: underline; }

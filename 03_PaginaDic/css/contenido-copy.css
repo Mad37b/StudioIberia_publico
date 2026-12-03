@@ -1,0 +1,377 @@
+/* General */
+html,
+body {
+  padding: 0px;
+  margin: 0px auto;
+  box-sizing: border-box;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Inter', 'Roboto', Arial, Helvetica, sans-serif;
+  color: #FFFFFF;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/** General **/
+body {
+  background: linear-gradient(135deg, #0C1724 0%, #132235 55%, #0C1724 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+p,
+section {
+  color: #CBD5E1;
+}
+
+button a {
+  color: #0F172A;
+  text-decoration: none;
+}
+
+main {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 16px 20px 40px;
+}
+
+.contenido-hijo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 16px;
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.botones button {
+  border: 1px solid #1E334D;
+  background-color: #0C1724;
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.botones button:hover {
+  background-color: #1E334D;
+  border-color: #F59E0B;
+  color: #FFAA00;
+  transform: translateY(-1px);
+}
+
+.botones button.activo,
+.botones button[aria-current="page"] {
+  background-color: #F59E0B;
+  border-color: #FFAA00;
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.contenido-temario {
+  width: 100%;
+  background-color: #0C1724;
+  border: 1px solid #1E334D;
+  border-radius: 24px;
+  padding: 24px 28px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+}
+
+.contenedor-botones {
+  background-color: #1E334D;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+/* En móvil y tablet se adapta al ancho disponible; en ordenador (min-width: 1024px) tiene ancho mínimo */
+#contenido-tema {
+  width: 100%;
+  min-width: 0;
+  min-height: auto;
+  box-sizing: border-box;
+}
+
+.caja-deshabilitada {
+  pointer-events: none;
+  opacity: 0.6;
+  filter: brightness(0.7);
+  user-select: none;
+  cursor: not-allowed;
+}
+
+/** Boton chipi **/
+.btn-comenzar,
+.btn-aprender-chipi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px 20px;
+  margin: 10px;
+  background-color: #0C1724;
+  color: #FFFFFF;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #1E334D;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: border-color 0.3s ease-in, background 0.3s ease-in, transform 0.3s ease-in;
+}
+
+.btn-comenzar:hover {
+  border-color: #F59E0B;
+  background: #F59E0B;
+  color: #0F172A;
+}
+
+.btn-aprender-chipi:hover {
+  border-color: #FFAA00;
+  background: #1E334D;
+  color: #FFFFFF;
+}
+
+.btn-aprender-chipi img,
+.btn-aprender-chipi svg,
+.icono-chipi-btn {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.btn-comenzar span,
+.btn-aprender-chipi span {
+  margin: 0;
+  line-height: 1;
+}
+
+/** Contenedor y elementos principales **/
+.tu-contenedor-principal {
+  background-color: #132235;
+  background-image:
+    radial-gradient(circle at 30% 40%, rgba(245, 158, 11, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 170, 0, 0.07) 0%, transparent 40%);
+}
+
+.logo-java { width: 160px; height: auto; }
+.bloque-portada { width: 100%; height: auto; }
+.bloque-presentacion {}
+
+/** Header y Navegador principal (visible en móvil y escritorio) **/
+.cabecera-principal {
+  background-color: #1A2530;
+  width: 100%;
+}
+
+nav.navegador-principal {
+  display: flex;
+  flex-direction: row;
+  background-color: #1A2530;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 20px;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  color: white;
+  position: relative;
+  width: 100%;
+}
+
+nav div { font-size: 14px; }
+header nav a { display: inline-block; margin: 0; padding: 0; line-height: 1; text-decoration: none; color: white; }
+header nav a img { display: block; max-height: 48px; width: auto; }
+header nav ul { display: flex; flex-direction: row; align-items: center; list-style: none; margin: 0; padding: 0; gap: 16px; }
+header nav ul li { position: relative; list-style: none; font-size: 16px; color: white; white-space: nowrap; }
+header nav ul > li > a { font-size: 16px; color: white; text-decoration: none; display: block; }
+.activar-nav { position: absolute; background-color: rgb(63, 103, 136); top: 100%; left: 0; margin: 0; padding: 5px 0; list-style: none; min-width: 160px; display: none; flex-direction: column; z-index: 100; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3); }
+.activar-nav li { width: 100%; margin: 0; }
+.activar-nav li a { font-size: 14px; color: white; text-decoration: none; padding: 8px 12px; display: block; text-align: left; }
+.activar-nav li a:hover { display: block; background-color: #1A2530; color: #df720c; }
+header nav ul li:hover .activar-nav { display: flex; }
+.activar-nav:hover { cursor: pointer; background-color: #1A2530; }
+
+.sesionPadre {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sesionPadre .icono-blanco {
+  color: white;
+  font-size: 24px;
+}
+
+.sesionPadre span a {
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  margin-left: 5px;
+}
+
+.sesionPadre span a:hover {
+  text-decoration: underline;
+}
+
+/** Modal **/
+.menu-modal { background: none; border: none; color: white; font-size: 28px; cursor: pointer; padding: 10px; position: absolute; top: 15px; right: 20px; z-index: 1000; }
+.modal-nav { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(10, 19, 28, 0.9); display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; z-index: 2000; }
+.modal-nav.activo { opacity: 1; visibility: visible; }
+.modal-contenido { background-color: #1A2530; width: 85%; max-width: 380px; max-height: 85vh; overflow-y: auto; border-radius: 12px; padding: 30px 20px; box-sizing: border-box; position: relative; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); border: 1px solid rgba(255, 215, 0, 0.2); }
+.cerrar-modal { position: absolute; top: 15px; right: 15px; background: none; border: none; color: white; font-size: 22px; cursor: pointer; }
+.logo-modal { height: 35px; width: auto; display: block; margin: 0 auto; }
+.menu-lista-modal { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+.menu-lista-modal li a, .menu-lista-modal .titulo-submenu { color: white; text-decoration: none; font-family: Arial, Helvetica, sans-serif; font-size: 15px; display: block; padding: 6px 0; }
+.titulo-submenu { color: gold; font-weight: bold; }
+.submenu-modal { list-style: none; padding: 0; margin: 5px 0 0 0; background-color: rgba(63, 103, 136, 0.3); border-radius: 6px; }
+.submenu-modal li a { font-size: 13px; color: #e2e8f0; padding: 6px 0; }
+.sesion-modal { display: flex; flex-direction: column; align-items: center; gap: 8px; border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 15px; }
+.sesion-modal a { color: white; text-decoration: none; font-size: 13px; font-family: Arial, Helvetica, sans-serif; }
+.sesion-modal a:hover { text-decoration: underline; }
+
+/** Móvil 320px y pantallas pequeñas: nav en vertical flex y contenido apilado **/
+@media (max-width: 767px) {
+  nav.navegador-principal {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  header nav ul {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  header nav ul li {
+    white-space: normal;
+    font-size: 14px;
+  }
+
+  header nav ul > li > a {
+    font-size: 14px;
+  }
+
+  .sesionPadre {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  main {
+    padding: 12px 12px 32px;
+  }
+
+  .contenido-temario {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+
+  .botones,
+  .contenedor-botones {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .botones button,
+  .contenedor-botones button {
+    width: 100%;
+  }
+
+  .btn-comenzar,
+  .btn-aprender-chipi {
+    width: 100%;
+    margin: 6px 0;
+  }
+}
+
+/** Ordenador (min-width: 1024px): ancho mínimo para mostrar el contenido **/
+@media (min-width: 1024px) {
+  .menu-modal { display: none; }
+
+  nav.navegador-principal {
+    display: flex;
+    flex-direction: row;
+    padding: 20px;
+  }
+
+  .navegador-principal > ul {
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+    gap: 30px;
+  }
+
+  .navegador-principal > ul > li:hover > ul.activar-nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contenido-hijo {
+    min-width: 860px;
+    max-width: 1040px;
+  }
+
+  .contenido-temario {
+    min-width: 840px;
+  }
+
+  #contenido-tema {
+    min-width: 800px;
+    min-height: 630px;
+  }
+
+  .piePagina { height: auto; margin: 10px; }
+  .piePagina h1 { font-size: 24px; }
+}
+
+/** Footer (intacto) **/
+/**
+footer { background-color: #173a58; }
+.piePagina { display: flex; flex-direction: row; padding: 10px 20px; align-items: center; justify-content: space-between; gap: 20px; overflow-x: auto; }
+.piePaginaHijo { display: flex; flex-direction: row; justify-content: space-around; flex-wrap: nowrap; gap: 24px; align-items: center; margin: 10px; }
+.piePagina h1 { font-size: 20px; }
+.piePaginaHijo p:first-child { color: white; padding: 5px 0 0 15px; }
+.piePaginaHijo p { color: white; font-size: 15px; padding: 5px 0 0 15px; white-space: nowrap; }
+.piePaginaDatos { display: flex; flex-direction: row; align-items: center; gap: 16px; color: white; }
+.piePaginaDatos p { margin: 3px 0; }
+.piePaginaIndice { display: flex; flex-direction: row; justify-content: flex-end; align-items: center; color: white; padding: 12px 0 0 15px; gap: 30px; }
+.piePaginaIndice p { padding: 0 15px; white-space: nowrap; }
+.piePagina a { color: white; text-decoration: none; transition: color 0.3s ease-in-out; }
+.piePagina a:hover { color: orange; text-decoration: underline; }
