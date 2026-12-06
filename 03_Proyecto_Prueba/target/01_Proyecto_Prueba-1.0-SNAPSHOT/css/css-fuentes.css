@@ -1,0 +1,231 @@
+/**
+header{}
+
+main h1,h2,h3,p,span,b{font-family: 'Inter', 'Roboto', sans-serif;}
+
+button{font-family: 'Inter', 'Roboto', sans-serif;}
+
+h1{color:whitesmoke;font-family: 'Inter', 'Roboto', sans-serif;}
+p,span,a,li,button{font-family: 'Inter', 'Roboto', sans-serif!important; color: white;}
+
+
+  .titulo {font-family: Arial, Helvetica, sans-serif;top: 50%;color: white;box-shadow: 1px 2px 20px;font-size: 50px;}
+    .principal-daw-hijo p {font-family: Arial, Helvetica, sans-serif;color: aliceblue;top: 50%;left: 50%;font-size: 12px; margin: 5px;}**/
+
+    /* =========================================================
+   FUENTES - STUDIO IBERIA
+   Jerarquía tipográfica oficial
+   ========================================================= */
+
+:root {
+    --fuente-principal: 'Inter', 'Roboto', sans-serif;
+
+    /* Tamaños PC */
+    --fs-logo: 2rem;          /* 32px */
+    --fs-h1: 3rem;             /* 48px */
+    --fs-h2: 1.75rem;          /* 28px */
+    --fs-h3: 1.25rem;          /* 20px */
+    --fs-nav: 1rem;            /* 16px */
+    --fs-body: 0.9375rem;      /* 15px */
+    --fs-micro: 0.75rem;       /* 12px */
+
+    /* Pesos */
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-bold: 700;
+
+    /* Interlineado */
+    --lh-logo: 1;
+    --lh-h1: 1.1;
+    --lh-h2: 1.2;
+    --lh-h3: 1.3;
+    --lh-nav: 1.4;
+    --lh-body: 1.6;
+    --lh-micro: 1.4;
+}
+
+
+/* =========================================================
+   CONFIGURACIÓN GENERAL
+   ========================================================= */
+
+header,
+main,
+footer {
+    font-family: var(--fuente-principal);
+}
+
+
+/* =========================================================
+   TÍTULOS
+   ========================================================= */
+
+h1 {
+    font-family: var(--fuente-principal);
+    font-size: var(--fs-h1);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-h1);
+}
+
+h2 {
+    font-family: var(--fuente-principal);
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-h2);
+}
+
+h3 {
+    font-family: var(--fuente-principal);
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-h3);
+}
+
+
+/* =========================================================
+   TEXTO DE CUERPO
+   ========================================================= */
+
+p,
+span,
+li {
+    font-family: var(--fuente-principal);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-body);
+}
+
+
+/* =========================================================
+   ENLACES
+   ========================================================= */
+
+a {
+    font-family: var(--fuente-principal);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-body);
+}
+
+
+/* =========================================================
+   NAVEGACIÓN
+   ========================================================= */
+
+nav,
+nav a,
+nav li {
+    font-family: var(--fuente-principal);
+    font-size: var(--fs-nav);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-nav);
+}
+
+
+/* =========================================================
+   BOTONES
+   ========================================================= */
+
+button {
+    font-family: var(--fuente-principal);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-body);
+}
+
+
+/* =========================================================
+   MICROCOPY
+   Login, badges, etiquetas, etc.
+   ========================================================= */
+
+label,
+.badge,
+.microcopy {
+    font-family: var(--fuente-principal);
+    font-size: var(--fs-micro);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-micro);
+}
+
+
+/* =========================================================
+   CLASES EXISTENTES DEL PROYECTO
+   ========================================================= */
+
+/* Antes: 50px */
+.titulo {
+    font-family: var(--fuente-principal);
+    font-size: var(--fs-h1);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-h1);
+
+    color: white;
+    top: 50%;
+    box-shadow: 1px 2px 20px;
+}
+
+
+/* Antes: 12px */
+.principal-daw-hijo p {
+    font-family: var(--fuente-principal);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-body);
+
+    color: aliceblue;
+    top: 50%;
+    left: 50%;
+    margin: 5px;
+}
+
+
+/* =========================================================
+   MÓVIL
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: 2rem;       /* 32px */
+        line-height: 1.1;
+    }
+
+    h2 {
+        font-size: 1.375rem;   /* 22px */
+        line-height: 1.2;
+    }
+
+    h3 {
+        font-size: 1.125rem;   /* 18px */
+        line-height: 1.3;
+    }
+
+    nav,
+    nav a,
+    nav li {
+        font-size: 0.9375rem;  /* 15px */
+    }
+
+    p,
+    span,
+    li,
+    a {
+        font-size: 0.875rem;   /* 14px */
+        line-height: 1.6;
+    }
+
+    button {
+        font-size: 0.875rem;   /* 14px */
+    }
+
+    .titulo {
+        font-size: 2rem;       /* 32px */
+        line-height: 1.1;
+    }
+
+    .principal-daw-hijo p {
+        font-size: 0.875rem;   /* 14px */
+        line-height: 1.6;
+    }
+}

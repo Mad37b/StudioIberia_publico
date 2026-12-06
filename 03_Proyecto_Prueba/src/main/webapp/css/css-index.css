@@ -1,0 +1,7 @@
+/** Estilo de la pagina introductoria de Backend**/
+
+
+.indexPadre{display: flex;justify-content: center;flex-direction: column;align-items: center;}
+.indexHijo{display:flex; flex-direction: column}
+
+p{color:white;}

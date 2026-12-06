@@ -1,0 +1,257 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Inter', 'Roboto', Arial, Helvetica, sans-serif;
+    color: #FFFFFF;
+}
+
+body {
+    background-color: #132235;
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.16), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(255, 170, 0, 0.10), transparent 40%),
+        linear-gradient(135deg, #0C1724 0%, #132235 55%, #0C1724 100%),
+        url(/img/fondo-login.jpg);
+    background-size: cover, cover, cover, cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+}
+
+.RegistroPadre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    width: 100%;
+    min-height: 100vh;
+    padding: 24px 16px;
+}
+
+.RegistroHijo {
+    width: 100%;
+    max-width: 520px;
+    min-height: auto;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.formulario {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 36px 32px;
+    background-color: #0C1724;
+    border: 1px solid #1E334D;
+    border-top: 4px solid #F59E0B;
+    border-radius: 20px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+}
+
+.etiqueta-registro {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 4px 10px;
+    margin-bottom: 10px;
+    border-radius: 999px;
+    background-color: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #FFAA00;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+h1 {
+    margin: 0 0 8px 0;
+    font-family: 'Anton', 'Bebas Neue', Arial, Helvetica, sans-serif;
+    font-size: 2.25rem;
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+    color: #FFFFFF;
+    text-align: left;
+}
+
+.subtitulo-registro {
+    margin: 0 0 24px 0;
+    color: #CBD5E1;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.formulario form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+}
+
+.campo-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 6px;
+}
+
+.campo-form label {
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"] {
+    width: 100%;
+    margin: 0;
+    padding: 12px 14px;
+    background-color: #132235;
+    color: #FFFFFF;
+    border: 1px solid #1E334D;
+    border-radius: 10px;
+    font-size: 0.9375rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+form input[type="text"]::placeholder,
+form input[type="email"]::placeholder,
+form input[type="password"]::placeholder {
+    color: #CBD5E1;
+    opacity: 0.65;
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form input[type="password"]:focus {
+    background-color: #1E334D;
+    border-color: #F59E0B;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+}
+
+.ver-password {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    color: #CBD5E1;
+    font-size: 0.875rem;
+}
+
+.ver-password input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #F59E0B;
+    cursor: pointer;
+}
+
+.ver-password label {
+    cursor: pointer;
+    user-select: none;
+}
+
+.acciones-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+    width: 100%;
+}
+
+form input[id="enviar"] {
+    background-color: #F59E0B;
+    color: #0F172A;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid #FFAA00;
+    border-radius: 10px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+form input[id="enviar"]:hover {
+    background-color: #FFAA00;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+}
+
+.enlace-secundario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #132235;
+    color: #FFFFFF;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid #1E334D;
+    border-radius: 10px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.enlace-secundario:hover {
+    background-color: #1E334D;
+    border-color: #F59E0B;
+    color: #FFAA00;
+}
+
+/* Responsive móvil 320px en Flexbox vertical */
+@media (max-width: 360px) {
+    .RegistroPadre {
+        padding: 16px 10px;
+    }
+
+    .formulario {
+        padding: 24px 16px;
+        border-radius: 14px;
+    }
+
+    h1 {
+        font-size: 1.85rem;
+    }
+
+    .subtitulo-registro,
+    .campo-form label,
+    .ver-password {
+        font-size: 0.875rem;
+    }
+
+    form input[type="text"],
+    form input[type="email"],
+    form input[type="password"] {
+        padding: 10px 12px;
+        font-size: 0.875rem;
+    }
+
+    form input[id="enviar"],
+    .enlace-secundario {
+        font-size: 0.875rem;
+        min-height: 42px;
+    }
+}

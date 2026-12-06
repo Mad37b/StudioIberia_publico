@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chipi, el asistente educativo de Studio Iberia.">
+
+    <!-- Estilos globales de Studio Iberia y estilos propios de Chipi -->
+    <link rel="stylesheet" href="../css/css-fuentes.css">
+    <link rel="stylesheet" href="../css/css-general.css">
+    <link rel="stylesheet" href="css/chipi-style.css">
+
+    <title>Chipi | Studio Iberia</title>
+</head>
+<body>
+    <header>
+        <nav name="navegador-principal" class="navegador-principal">
+            <a href="../principal.html">
+                <img src="../img/StudioIberia2.png" alt="Studio Iberia">
+            </a>
+
+            <ul>
+                <li><a href="">Proyectos</a></li>
+                <li><a href="../Formacion/formacion.html">Educación</a></li>
+                <li><a href="">Cultura</a></li>
+                <li><a href="../chipi/chipi.html" aria-current="page">Chipi IA</a></li>
+            </ul>
+
+            <div class="sesionPadre">
+                <span><a href="../login/login.html">Iniciar sesión</a></span>
+                <i class="fa-regular fa-circle-user fa-3x icono-blanco" aria-hidden="true"></i>
+                <span><a href="../login/registrar.html">Registrarse</a></span>
+            </div>
+
+            <button class="menu-modal" id="abrirMenu" aria-label="Abrir menú" aria-expanded="false">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+
+            <div class="modal-nav" id="modalNav" aria-hidden="true">
+                <div class="modal-contenido">
+                    <button class="cerrar-modal" id="cerrarMenu" aria-label="Cerrar menú">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+
+                    <a href="../principal.html">
+                        <img src="../img/StudioIberia2.png" alt="Studio Iberia" class="logo-modal">
+                    </a>
+
+                    <ul class="menu-lista-modal">
+                        <li><a href="">Linx Engine</a></li>
+                        <li class="grupo-submenu">
+                            <span class="titulo-submenu">Formación Profesional</span>
+                            <ul class="submenu-modal">
+                                <li><a href="../Formacion/DAW/DAW.html">DAW</a></li>
+                                <li><a href="">DAM</a></li>
+                                <li><a href="">Electricidad</a></li>
+                                <li><a href="">Inteligencia Artificial</a></li>
+                            </ul>
+                        </li>
+                        <li class="grupo-submenu">
+                            <span class="titulo-submenu">Manga</span>
+                            <ul class="submenu-modal">
+                                <li><a href="">Aprende a ser Mangaka</a></li>
+                                <li><a href="">Mar de Fuego</a></li>
+                                <li><a href="">Materiales</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/chipi/chipi.html" aria-current="page">Chipi IA</a></li>
+                    </ul>
+
+                    <div class="sesion-modal">
+                        <i class="fa-regular fa-circle-user fa-2x icono-blanco" aria-hidden="true"></i>
+                        <a href="../login/login.html">Iniciar sesión</a>
+                        <a href="../login/registrar.html">Registrarse</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="chipi-pagina">
+        <section class="chipi-intro" aria-labelledby="titulo-chipi">
+            <p class="chipi-etiqueta">ASISTENTE EDUCATIVO</p>
+            <h1 id="titulo-chipi">Aprende con Chipi</h1>
+            <p class="chipi-descripcion">
+                Tu compañero para estudiar Formación Profesional, resolver dudas y avanzar paso a paso.
+            </p>
+        </section>
+
+        <section class="chipi-escenario" aria-label="Conversación con Chipi">
+            <div class="chipi-panel">
+                <div class="chipi-panel-cabecera">
+                    <div>
+                        <span class="chipi-estado" aria-hidden="true"></span>
+                        <span class="chipi-nombre">Chipi</span>
+                        <span class="chipi-subtitulo">Asistente de Studio Iberia</span>
+                    </div>
+                    <button class="chipi-boton-secundario" id="reiniciar" type="button">Reiniciar</button>
+                </div>
+
+                <div class="chipi-conversacion" aria-live="polite" aria-atomic="true">
+                    <p id="texto" class="chipi-mensaje"></p>
+                </div>
+
+                <div class="chipi-panel-pie">
+                    <button class="chipi-boton-secundario" id="anterior" type="button" disabled>Anterior</button>
+                    <div class="chipi-progreso" id="progreso">1 / 1</div>
+                    <button class="chipi-boton-principal" id="siguiente" type="button">Siguiente</button>
+                </div>
+                <div class="chipi-opciones">
+                    <button class="chipi-enlace-boton" id="voz" type="button" aria-pressed="false">Activar lectura en voz alta</button>
+                    <span id="estado-voz" class="chipi-ayuda" aria-live="polite">La lectura por voz está desactivada.</span>
+                </div>
+            </div>
+
+            <div class="chipi-avatar-contenedor">
+                <img class="avatar-chipi" id="chipi" src="../img/Chipi_contento.png" alt="Avatar de Chipi">
+                <p class="chipi-pie-avatar">¡Vamos paso a paso!</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="piePagina">
+        <div class="piePaginaHijo">
+            <h2>STUDIO IBERIA</h2>
+            <span class="separador">|</span>
+            <p>Educación, Ocio y Divulgación Cultural · Proyecto TFC</p>
+        </div>
+        <div class="piePaginaDatos">
+            <p>© Todos los derechos reservados</p>
+            <a href="">Contacta</a>
+            <p>2026</p>
+        </div>
+        <div class="piePaginaIndice">
+            <a href="../principal.html">Inicio</a>
+            <a href="../Formacion/formacion.html">Formación</a>
+            <a href="">Cultura</a>
+            <a href="">Proyectos</a>
+            <a href="chipi.html">Chipi IA</a>
+        </div>
+    </footer>
+
+    <script src="https://kit.fontawesome.com/5515023d9c.js" crossorigin="anonymous"></script>
+    <script src="../js/modal-nav.js"></script>
+    <script src="js/chipi-script.js"></script>
+</body>
+</html>

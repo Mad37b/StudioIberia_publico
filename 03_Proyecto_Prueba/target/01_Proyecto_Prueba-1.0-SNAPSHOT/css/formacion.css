@@ -1,0 +1,537 @@
+/** **/
+html,body{padding: 0; margin: 0; box-sizing: border-box;}
+
+.bloqueado {pointer-events: none;cursor: not-allowed;opacity: 0.5;filter: grayscale(0.3);
+}
+
+
+
+
+/** **/
+.cabecera-principal { background-color: #1A2530; }
+.navegador-principal { display: flex; flex-direction: row; background-color: #1A2530; justify-content: space-between; align-items: center; gap: 16px; padding: 15px 20px; box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; color: white; margin-bottom: 15px; position: relative; margin:0 auto }
+nav div { font-size: 14px; }
+header nav a { display: inline-block; margin: 0; padding: 0; line-height: 1; text-decoration: none; color: white; }
+header nav a img { display: block; max-height: 48px; width: auto; }
+header nav ul { display: flex; flex-direction: row; align-items: center; list-style: none; margin: 0; padding: 0; gap: 16px; }
+header nav ul li { position: relative; list-style: none; font-size: 16px; color: white; white-space: nowrap; }
+header nav ul > li > a { font-size: 16px; color: white; text-decoration: none; display: block; }
+.activar-nav { position: absolute; background-color: rgb(63, 103, 136); top: 100%; left: 0; margin: 0; padding: 5px 0; list-style: none; min-width: 160px; display: none; flex-direction: column; z-index: 100; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3); }
+.activar-nav li { width: 100%; margin: 0; }
+.activar-nav li a { font-size: 14px; color: white; text-decoration: none; padding: 8px 12px; display: block; text-align: left; }
+.activar-nav li a:hover { display: block; background-color: #1A2530; color: #df720c; }
+header nav ul li:hover .activar-nav { display: flex; }
+.activar-nav:hover { cursor: pointer; background-color: #1A2530; }
+
+/* ================================================================
+   FORMACIÓN
+   ================================================================ */
+
+.formacion {min-height: 100vh;padding:60px 7% 80px;color: #dffaff;
+
+    background:
+        radial-gradient(circle at 75% 20%,rgba(0, 220, 255, 0.14),transparent 30%),
+
+        linear-gradient(135deg,#061522 0%,#0b2235 50%,#071722 100%);
+
+}
+
+
+/* ================================================================
+   CABECERA
+   ================================================================ */
+
+.formacion-header {max-width: 1200px;margin:0 auto 45px;}
+
+
+.formacion-etiqueta {display: block;margin-bottom: 10px;color: #27d9f3;font-size: .75rem;font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+
+.formacion-header h1 {
+
+    margin: 0;
+
+    font-size:
+        clamp(2rem, 4vw, 3.2rem);
+
+    color: #e5fbff;
+
+}
+
+
+.formacion-header p {
+
+    max-width: 700px;
+
+    margin-top: 15px;
+
+    color: #8eb5c5;
+
+    line-height: 1.6;
+
+}
+
+
+/* ================================================================
+   TRES RAMAS
+   ================================================================ */
+
+.ramas-formacion {
+
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+
+}
+
+
+/* ================================================================
+   TARJETA DE RAMA
+   ================================================================ */
+
+.rama-card {
+
+    min-height: 360px;
+
+    padding: 30px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: flex-start;
+
+    border:
+        1px solid rgba(53, 221, 240, .25);
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(236, 250, 253, .98),
+            rgba(204, 231, 237, .96)
+        );
+
+    color: #10242e;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, .22);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+
+}
+
+
+/* brillo */
+
+.rama-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    top: -100px;
+    right: -80px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0, 220, 255, .35),
+            transparent 70%
+        );
+
+}
+
+
+.rama-card:hover {
+
+    transform:
+        translateY(-8px);
+
+    border-color:
+        rgba(0, 210, 235, .8);
+
+    box-shadow:
+        0 20px 45px rgba(0, 180, 210, .25);
+
+}
+
+
+/* ================================================================
+   ICONO
+   ================================================================ */
+
+.rama-icono {
+
+    width: 85px;
+    height: 85px;
+
+    margin-bottom: 25px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background:
+        rgba(0, 190, 215, .12);
+
+    font-size: 3rem;
+
+    box-shadow:
+        0 0 25px rgba(0, 200, 230, .12);
+
+}
+
+
+/* ================================================================
+   NIVEL
+   ================================================================ */
+
+.rama-nivel {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #009eb8;
+
+    font-size: .7rem;
+
+    font-weight: 900;
+
+    letter-spacing: 1.5px;
+
+}
+
+
+/* ================================================================
+   TITULO
+   ================================================================ */
+
+.rama-card h2 {
+
+    margin: 0;
+
+    font-size: 1.35rem;
+
+    line-height: 1.25;
+
+}
+
+
+/* ================================================================
+   DESCRIPCIÓN
+   ================================================================ */
+
+.rama-card p {
+
+    margin-top: 15px;
+
+    color: #48616b;
+
+    line-height: 1.5;
+
+    font-size: .9rem;
+
+}
+
+
+/* ================================================================
+   FLECHA
+   ================================================================ */
+
+.rama-flecha {
+
+    margin-top: auto;
+
+    align-self: flex-end;
+
+    font-size: 1.8rem;
+
+    color: #009fb9;
+
+    transition:
+        transform .2s ease;
+
+}
+
+
+.rama-card:hover .rama-flecha {
+
+    transform:
+        translateX(7px);
+
+}
+
+
+/* ================================================================
+   CONTENIDO
+   ================================================================ */
+
+.contenido-rama {
+
+    max-width: 1200px;
+
+    margin:
+        30px auto 0;
+
+    padding: 30px;
+
+    display: none;
+
+    border-radius: 18px;
+
+    background:
+        rgba(236, 249, 252, .97);
+
+    color: #132a35;
+
+}
+
+
+/* se muestra mediante JS */
+
+.contenido-rama.visible {
+
+    display: block;
+
+}
+
+
+/* ================================================================
+   CABECERA DEL CONTENIDO
+   ================================================================ */
+
+.contenido-rama-header {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+
+}
+
+
+.contenido-rama-header span {
+
+    color: #009eb8;
+
+    font-size: .7rem;
+
+    font-weight: 900;
+
+    letter-spacing: 1.5px;
+
+}
+
+
+.contenido-rama-header h2 {
+
+    margin:
+        7px 0 0;
+
+}
+
+
+#cerrar-rama {
+
+    width: 38px;
+    height: 38px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #d9ebef;
+
+    color: #17313c;
+
+    font-size: 1.5rem;
+
+    cursor: pointer;
+
+}
+
+
+/* ================================================================
+   CICLOS
+   ================================================================ */
+
+.ciclos-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+
+}
+
+
+.ciclo-card {
+
+    min-height: 150px;
+
+    padding: 22px;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #f4fdff,
+            #dceff3
+        );
+
+    border:
+        1px solid rgba(0, 160, 185, .2);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+
+}
+
+
+.ciclo-card:hover {
+
+    transform:
+        translateY(-4px);
+
+    box-shadow:
+        0 10px 25px rgba(0, 140, 170, .18);
+
+}
+
+
+.ciclo-card .nivel {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #009fb9;
+
+    font-size: .68rem;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+}
+
+
+.ciclo-card h3 {
+
+    margin: 0;
+
+    font-size: 1rem;
+
+}
+
+
+.ciclo-card p {
+
+    margin-bottom: 0;
+
+    color: #526a73;
+
+    font-size: .82rem;
+
+    line-height: 1.45;
+
+}
+
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+
+@media (max-width: 900px) {
+
+    .ramas-formacion {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+    .ciclos-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .ramas-formacion {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .ciclos-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .formacion {
+
+        padding:
+            40px 18px 60px;
+
+    }
+
+}
+
+/* Footer */
+footer { background-color: #173a58; }
+.piePagina { display: flex; flex-direction: row; padding: 10px 20px; align-items: center; justify-content: space-between; gap: 20px; overflow-x: auto; }
+.piePaginaHijo { display: flex; flex-direction: row; justify-content: space-around; flex-wrap: nowrap; gap: 24px; align-items: center; margin: 10px; }
+.piePagina h1 { font-size: 20px; }
+.piePaginaHijo p:first-child { color: white; padding: 5px 0 0 15px; }
+.piePaginaHijo p { color: white; font-size: 15px; padding: 5px 0 0 15px; white-space: nowrap; }
+.piePaginaDatos { display: flex; flex-direction: row; align-items: center; gap: 16px; color: white; }
+.piePaginaDatos p { margin: 3px 0; }
+.piePaginaIndice { display: flex; flex-direction: row; justify-content: flex-end; align-items: center; color: white; padding: 12px 0 0 15px; gap: 30px; }
+.piePaginaIndice p { padding: 0 15px; white-space: nowrap; }
+.piePagina a { color: white; text-decoration: none; transition: color 0.3s ease-in-out; }
+.piePagina a:hover { color: orange; text-decoration: underline; }

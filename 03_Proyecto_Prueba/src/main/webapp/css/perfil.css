@@ -1,0 +1,224 @@
+html,
+body {
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    
+}
+
+
+
+*, *::before, *::after {box-sizing: border-box; }
+
+/** General**/
+
+body {
+    
+    background: linear-gradient(135deg, #0a131c, #192f46);
+    /**background-attachment: fixed;**/
+    /* Mantiene el degradado fijo al hacer scroll */
+    min-height: 100vh;
+    /* Asegura que cubra toda la altura de la pantalla */
+    
+
+}
+
+.seleccioado{ background-color:orange; border-radius: 20px;}
+.noSeleccionado:hover{border: orange 1px solid; border-radius: 20px;}
+
+.caja-deshabilitada {
+    pointer-events: none;
+    /* Desactiva clics y cualquier interacción del ratón */
+    opacity: 0.6;
+    /* Oscurece / atenúa la caja */
+    filter: brightness(0.7);
+    /* Opcional: oscurece aún más el contenido interno */
+    user-select: none;
+    /* Impide que se pueda seleccionar el texto */
+    cursor: not-allowed;
+    /* Cambia el cursor si por alguna razón llegara a mostrarse */
+}
+
+/** prueba **/
+
+.tu-contenedor-principal {
+    background-color: #0d131f;
+    /* Un azul muy oscuro de base */
+    background-image:
+        radial-gradient(circle at 30% 40%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+        /* Luz difusa */
+        radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.05) 0%, transparent 40%);
+    /* Brillo cálido */
+    /* Si tienes una imagen de textura de partículas o estrellas de fondo, la puedes añadir aquí */
+}
+.principal{}
+.principal-hijo{display: flex; flex-direction:column-reverse; justify-content: center; align-items: center; margin: 220px 0px 0px 0px;}
+/** nav segundario para perfil**/
+.panel-nav{background-color: #192f46; width: calc(970px + 6vw);padding: 5px;margin: 5px;}
+.nav-segundario-perfil{display: flex;flex-direction: row; margin-left: auto;margin-right: auto;}
+
+.nav-segundario-perfil > p{color:whitesmoke ; font-family: Arial, Helvetica, sans-serif;}
+/** paneles **/
+
+.btn-izquierdo-perfil,.btn-derecho-perfil{display: none;}/** temporal*/
+.panel-seccion.oculto {
+    display: none;
+}
+
+.tab-btn.activo {
+    /* Estilo opcional para marcar la pestaña seleccionada */
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/** **/
+
+h2{color:white; padding: 10px;}
+
+/** Boton chipi**/
+.btn-comenzar, .btn-aprender-chipi { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 8px 20px; margin: 10px; background-color: #0a131c; color: white; font-size: 1rem; font-weight: 600;    flex: 1;
+   text-decoration: none; border: 1px solid white; border-radius: 20px; cursor: pointer; transition: border-color 0.3s ease-in, background 0.3s ease-in, transform 0.3s ease-in; }
+.btn-comenzar:hover { border-color: rgb(21, 73, 150); background: linear-gradient(135deg, #10202d, #19354d);  }
+.btn-aprender-chipi:hover { border-color: #31d9f5; background: linear-gradient(135deg, #10202d, #19354d);  }
+.btn-aprender-chipi img, .btn-aprender-chipi svg, .icono-chipi-btn { width: 26px; height: 26px; object-fit: contain; flex-shrink: 0; }
+.btn-comenzar span, .btn-aprender-chipi span { margin: 0; line-height: 1; }
+
+/** Boton comenzar **/
+
+.btn-cursos { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 8px 20px; margin: 10px; background-color: #e67e07; color: white; font-size: 1rem; font-weight: 600;    flex: 1;
+   text-decoration: none; border: 1px solid white; border-radius: 20px; cursor: pointer; transition: border-color 0.3s ease-in, background 0.3s ease-in, transform 0.3s ease-in; }
+.btn-comenzar:hover { border-color: orange; background: linear-gradient(135deg, #10202d, #19354d);  }
+.btn-cursos, .btn-cursos > span {color: black;}
+
+/** **/
+
+.btn-perfil-borrar{background-color: red; color: white; min-height: 46px; border-radius:20px; margin:10px;font-size: 1rem; font-weight: 600; flex: 1;}
+
+/**============================================== **/
+/**================== Paneles =================== **/
+/**============================================== **/
+.panel-progreso{display: flex; background-color: #192f46; width: 40%;padding: 5px;margin: 5px;flex-direction: column;}
+.panel-cursos{display: flex; background-color: #192f46; flex-direction: column; margin: 10px;padding:15px}
+.panel-cursos h1{margin:0;}
+.panel-suscripcion{display: flex; background-color: #192f46;}
+.panel-perfil{display: flex; background-color: #192f46; width: 40%;padding: 5px;margin: 5px;}
+/** Características de Perfil**/
+.header-perfil{display: flex;margin: auto;padding: 0px;align-items: center;justify-content: center;}
+.header-perfil > h1 {margin:2px; padding: 10px;}
+.header-titulo{display: flex; flex-direction: column; align-content: center; padding: 10px;}
+/****/
+.cursos{display:flex;justify-content: flex-start; flex:1 1 auto;}
+.foto-perfil{width: 10%; padding: 10px;}
+/**footer **/
+footer { background-color: #173a58; margin-top: auto; }
+.piePagina { display: flex; flex-direction: row; padding: 10px 20px; align-items: center; justify-content: space-between; gap: 20px; overflow-x: auto; }
+.piePaginaHijo { display: flex; flex-direction: row; justify-content: space-around; flex-wrap: nowrap; gap: 24px; align-items: center; margin: 10px; }
+.piePagina h1 { font-size: 20px; }
+.piePaginaHijo p:first-child { color: white; padding: 5px 0 0 15px; }
+.piePaginaHijo p { color: white; font-size: 15px; padding: 5px 0 0 15px; white-space: nowrap; }
+.piePaginaDatos { display: flex; flex-direction: row; align-items: center; gap: 16px; color: white; }
+.piePaginaDatos p { margin: 3px 0; }
+.piePaginaIndice { display: flex; flex-direction: row; justify-content: flex-end; align-items: center; color: white; padding: 12px 0 0 15px; gap: 30px; }
+.piePaginaIndice p { padding: 0 15px; white-space: nowrap; }
+.piePagina a { color: white; text-decoration: none; transition: color 0.3s ease-in-out; }
+.piePagina a:hover { color: orange; text-decoration: underline; }
+@media (min-width:300px){
+
+/**General**/
+
+h1{font-size: 16px;}
+h2{font-size:14px}
+p{font-size:12px}
+
+.btn-comenzar{flex:none}
+/** nav **/
+/** Logo **/
+.navegador-principal > a > img[alt="studioIberia"] {display:none}
+
+nav.navegador-principal > ul > li {font-size: 10px;}
+
+.navegador-principal > ul { display: none;}
+
+/**nav segundario **/
+
+.nav-segundario-perfil{display: flex;flex-direction: column;width: auto;}
+.panel-suscripciones .header-perfil{margin: none;}
+/** main **/
+.panel-seccion{min-width: 320px;min-height: 420px;}
+#tituloPerfil{text-align: center;}
+.principal-hijo{margin: auto;}
+.panel-suscripcion{flex-direction: column;}
+.panel-nav{width: 100%; max-width: 100%;}
+
+.panel-progreso{width: 100%;padding: 15px;margin: 15px;}
+
+/****/
+#panel-suscripciones .header-perfil{margin:0}
+
+/** Footer**/
+footer{width: 100%;}
+.piePagina{flex-direction: column;}
+.piePaginaHijo{flex-direction: column;}
+.piePaginaIndice{flex-direction: column;}
+.separador{display:none}
+hr{display: inline-block;}
+.separador > hr{display:block}
+}
+
+@media (min-width:300px){}
+
+@media (min-width:1720px){
+
+/**General**/
+
+h1{font-size: 16px;}
+h2{font-size:14px}
+p{font-size:12px}
+
+.btn-comenzar{flex:none}
+/** nav **/
+/** Logo **/
+.navegador-principal > a > img[alt="studioIberia"] {display:none}
+
+nav.navegador-principal > ul > li {font-size: 10px;}
+
+.navegador-principal > ul { display: none;}
+
+/**nav segundario **/
+
+.nav-segundario-perfil{display: flex;flex-direction: row;width: auto; justify-content: center; align-items: center;}
+.panel-suscripciones .header-perfil{margin: none;}
+/** main **/
+.panel-seccion{min-width: 320px;min-height: 420px; flex-direction: column;}
+#tituloPerfil{text-align: center; font-size: 30px;}
+.principal-hijo{margin: auto;}
+.panel-suscripcion{flex-direction: column;}
+.panel-nav{width: 100%; max-width: 100%;}
+.panel-progreso{display:flex;width: 100%;padding: 15px;margin: 15px; justify-content: center; align-items: center;}
+.panel-progreso >h1{font-size: 28px;}
+.header-perfil{flex-direction: row;justify-content: space-between;margin: 0;}
+.header-perfil .foto-perfil{width: 15%;}
+.header-perfil .btn-perfil-borrar{max-width: 200px;}
+.header-titulo h1{font-size: 28px;}
+/****/
+.body-perfil h1{font-size:24px}
+.foto-perfil{width: 40%;}
+/****/
+.footer-perfil{display: flex; flex-direction: row; margin: 10px; padding:10px}
+.nodosSuperados,.consultasChipi,.apuntesDescargados h3{font-size: 18px; color: white; padding: 10px;}
+
+#panel-suscripciones .header-perfil{margin:0}
+
+/** Footer**/
+footer{width: 100%;}
+.piePagina{flex-direction: row;font-size: 16px;}
+.piePaginaHijo{flex-direction: row;font-size: 16px;}
+.piePaginaIndice{flex-direction: row; font-size: 16px;}
+.separador{display:block}
+
+.separador > hr{display:none}
+
+
+}
