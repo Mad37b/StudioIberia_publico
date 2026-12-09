@@ -1,0 +1,328 @@
+/* ==========================================================
+   chipi-style.css
+   Estilos propios de la página de Chipi.
+   La navegación y los estilos generales proceden de Studio Iberia.
+   ========================================================== */
+
+.chipi-pagina {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 38px 0 64px;
+}
+
+.chipi-intro {
+    max-width: 760px;
+    margin: 0 auto 34px;
+    text-align: center;
+}
+
+.chipi-etiqueta {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 7px 13px;
+    border: 1px solid rgba(242, 132, 32, .5);
+    border-radius: 999px;
+    color: #f28c28;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.chipi-intro h1 {
+    margin: 0 0 14px;
+    color: #fff;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.chipi-descripcion {
+    max-width: 620px;
+    margin: 0 auto;
+    color: #d7e1eb;
+    line-height: 1.7;
+}
+
+.chipi-escenario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(24px, 5vw, 76px);
+}
+
+.chipi-panel {
+    flex: 1 1 620px;
+    max-width: 700px;
+    min-height: 350px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #1a2b3c, #111e2b);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .28);
+}
+
+.chipi-panel-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.chipi-estado {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: #35c979;
+    box-shadow: 0 0 0 4px rgba(53, 201, 121, .12);
+}
+
+.chipi-nombre {
+    color: #fff;
+    font-weight: 700;
+}
+
+.chipi-subtitulo {
+    display: block;
+    margin: 5px 0 0 18px;
+    color: #aebdcb;
+    font-size: .82rem;
+}
+
+.chipi-conversacion {
+    display: flex;
+    align-items: flex-start;
+    min-height: 190px;
+    padding: 30px 28px;
+}
+
+.chipi-mensaje {
+    width: 100%;
+    margin: 0;
+    padding: 20px 22px;
+    border-left: 4px solid #f28c28;
+    border-radius: 4px 12px 12px 4px;
+    background: rgba(255, 255, 255, .07);
+    color: #f3f6f9;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.chipi-panel-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 28px 20px;
+}
+
+.chipi-boton-principal,
+.chipi-boton-secundario {
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .18s ease, background-color .18s ease, border-color .18s ease;
+}
+
+.chipi-boton-principal {
+    border: 1px solid #f28c28;
+    background: #f28c28;
+    color: #172331;
+}
+
+.chipi-boton-principal:hover {
+    background: #ff9e43;
+    transform: translateY(-1px);
+}
+
+.chipi-boton-secundario {
+    border: 1px solid rgba(255, 255, 255, .22);
+    background: rgba(255, 255, 255, .06);
+    color: #eef4fa;
+}
+
+.chipi-boton-secundario:hover:not(:disabled) {
+    border-color: #f28c28;
+    background: rgba(242, 140, 40, .12);
+}
+
+.chipi-boton-secundario:disabled {
+    cursor: not-allowed;
+    opacity: .4;
+}
+
+.chipi-progreso {
+    color: #aebdcb;
+    font-size: .9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.chipi-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 14px 28px 20px;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+.chipi-enlace-boton {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #f6a04b;
+    font: inherit;
+    font-size: .88rem;
+    cursor: pointer;
+}
+
+.chipi-enlace-boton:hover {
+    color: #ffc078;
+    text-decoration: underline;
+}
+
+.chipi-ayuda {
+    color: #aebdcb;
+    font-size: .78rem;
+}
+
+.chipi-avatar-contenedor {
+    display: flex;
+    flex: 0 1 300px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-chipi {
+    display: block;
+    width: min(100%, 280px);
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 24px rgba(0, 0, 0, .25));
+}
+
+.chipi-pie-avatar {
+    margin: 12px 0 0;
+    color: #f5a04b;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Pie de página: estructura compatible con el pie común de Studio Iberia. */
+.piePagina {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 30px;
+    padding: 28px max(24px, calc((100% - 1180px) / 2));
+    background: #1a2530;
+    color: #e8eef4;
+}
+
+.piePaginaHijo,
+.piePaginaDatos,
+.piePaginaIndice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.piePaginaHijo h2,
+.piePaginaHijo p,
+.piePaginaDatos p {
+    margin: 0;
+    color: #e8eef4;
+}
+
+.piePaginaHijo h2 {
+    font-size: 1rem;
+}
+
+.piePaginaHijo p,
+.piePaginaDatos,
+.piePaginaIndice {
+    font-size: .82rem;
+}
+
+.piePagina a {
+    color: #f5a04b;
+    text-decoration: none;
+}
+
+.piePagina a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+    .chipi-pagina {
+        padding-top: 28px;
+    }
+
+    .chipi-escenario {
+        flex-direction: column-reverse;
+        gap: 22px;
+    }
+
+    .chipi-panel {
+        width: 100%;
+        max-width: 620px;
+        flex-basis: auto;
+    }
+
+    .chipi-avatar-contenedor {
+        flex-basis: auto;
+    }
+
+    .avatar-chipi {
+        width: min(48vw, 190px);
+        max-height: 220px;
+    }
+
+    .chipi-pie-avatar {
+        margin-top: 4px;
+    }
+
+    .piePagina {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .piePaginaHijo,
+    .piePaginaDatos,
+    .piePaginaIndice {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .chipi-panel-cabecera {
+        padding: 16px;
+    }
+
+    .chipi-conversacion {
+        min-height: 170px;
+        padding: 20px 16px;
+    }
+
+    .chipi-panel-pie {
+        padding: 0 16px 16px;
+    }
+
+    .chipi-opciones {
+        padding: 12px 16px 16px;
+    }
+
+    .chipi-boton-principal,
+    .chipi-boton-secundario {
+        padding: 9px 12px;
+        font-size: .88rem;
+    }
+}

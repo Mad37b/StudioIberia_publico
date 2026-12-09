@@ -1,0 +1,1 @@
+Las imágenes de este directorio son marcadores provisionales generados porque los recursos originales referenciados por contenido.json no estaban incluidos en el archivo comprimido recibido. Sustituye cada marcador por la imagen original conservando exactamente el nombre de archivo.

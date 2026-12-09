@@ -1,0 +1,25 @@
+# Maven
+target/
+*.war
+*.ear
+
+# NetBeans / IDE
+/nbproject/private/
+/build/
+/dist/
+/.nb-gradle/
+*.iml
+.idea/
+.vscode/
+
+# Logs and local runtime data
+*.log
+logs/
+*.pid
+
+# Local secrets / machine-specific config
+.env
+.env.*
+!*.env.example
+**/ajustes.txt
+**/application-local.properties

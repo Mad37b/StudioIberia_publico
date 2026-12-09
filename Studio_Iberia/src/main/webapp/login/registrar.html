@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="../css/registrar.css" rel="stylesheet">
+    <title>Registrarse — Studio Iberia</title>
+</head>
+<body>
+
+    <div class="RegistroPadre">
+
+        <div class="RegistroHijo">
+
+            <div class="formulario">
+
+                <span class="etiqueta-registro">STUDIO IBERIA • NUEVA CUENTA</span>
+                <h1>Registrarse</h1>
+                <p class="subtitulo-registro">Crea tu cuenta para guardar tu progreso, acceder a apuntes y usar las herramientas de Studio Iberia.</p>
+                <p id="mensaje-registro" role="status" aria-live="polite"></p>
+
+                <form action="../registrarUsuario" method="post">
+
+                    <div class="campo-form">
+                        <label for="nombre">Nombre de usuario</label>
+                        <input id="nombre" name="nombre" type="text" minlength="3" maxlength="100" placeholder="nombre" required>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="correo">Correo electrónico</label>
+                        <input id="correo" name="correo" type="email" maxlength="150" placeholder="correo@ejemplo.com" required>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="password">Contraseña</label>
+                        <input id="password" name="password" type="password" minlength="8" placeholder="Mínimo 8 caracteres" required>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="password2">Repite la contraseña</label>
+                        <input id="password2" name="password2" type="password" minlength="8" placeholder="Repite la contraseña" required>
+                    </div>
+
+                    <div class="ver-password">
+                        <input id="ver-pass" type="checkbox">
+                        <label for="ver-pass">ver contraseña</label>
+                    </div>
+
+                    <div class="acciones-form">
+                        <input id="enviar" type="submit" value="Crear Cuenta">
+                        <a class="enlace-secundario" href="login.html">Ya tengo cuenta — Iniciar Sesión</a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+BASE DE DATOS - STUDIO IBERIA
+
+Para una instalación nueva:
+1. Ejecuta 01_esquema_funcional.sql en MySQL/MariaDB.
+2. Ejecuta 02_importar_temario_java.sql para importar las 37 páginas del JSON del temario.
+3. Ejecuta database/migrations/03_ampliar_ramas_fp.sql para habilitar ramas FP, datos de digitalización/IA y enlaces configurables de módulos.
+4. Crea el usuario administrador desde HeidiSQL, asignándole el tipo Administrador o SuperAdministrador.
+5. Crea el usuario estudiante desde el formulario público /login/registrar.html.
+6. Matricula al estudiante en el curso académico DAW desde la tabla matriculas.
+
+Para una base de datos que ya existe, realiza una copia de seguridad y ejecuta únicamente la migración 03_ampliar_ramas_fp.sql una sola vez (si las columnas aún no existen). NO ejecutes el esquema limpio a ciegas: haz una copia de seguridad y compara primero las tablas. El importador del temario es idempotente para cada título/página y no duplica filas ya insertadas.
+
+La aplicación permite configurar la conexión con variables de entorno:
+STUDIO_DB_URL, STUDIO_DB_USER y STUDIO_DB_PASSWORD.
+Por defecto conserva localhost:3306/proyectotfc y root sin contraseña para el entorno local de desarrollo que se venía utilizando.
+
+IMPORTANTE: las contraseñas nuevas se guardan con PBKDF2-HMAC-SHA256. Las cuentas antiguas en texto plano se migran automáticamente al primer inicio de sesión correcto.
