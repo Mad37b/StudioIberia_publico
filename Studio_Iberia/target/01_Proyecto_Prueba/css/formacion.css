@@ -1,0 +1,816 @@
+
+/* ================================================================
+   STUDIO IBERIA · FORMACIÓN
+   Hoja de estilos unificada
+   Diseño actual + artículos de ciclos recuperados
+   ================================================================ */
+
+
+/* ================================================================
+   1. CONFIGURACIÓN GENERAL
+   ================================================================ */
+
+html,
+body {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    background-color: #132235;
+    color: #FFFFFF;
+    font-family: 'Inter', 'Roboto', Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+.bloqueado {
+    pointer-events: none;
+    cursor: not-allowed;
+    opacity: 0.5;
+    filter: grayscale(0.3);
+}
+
+.icono-blanco {
+    display: none;
+}
+
+
+/* ================================================================
+   2. CABECERA Y NAVEGACIÓN PRINCIPAL
+   ================================================================ */
+
+.cabecera-principal {
+    background-color: #1A2530;
+}
+
+.navegador-principal {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 15px 20px;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    margin: 0 auto;
+    position: relative;
+    background-color: #1A2530;
+}
+
+nav div {
+    font-size: 14px;
+}
+
+header nav a {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    text-decoration: none;
+    color: white;
+}
+
+header nav a img {
+    display: block;
+    max-height: 48px;
+    width: auto;
+}
+
+header nav ul {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 16px;
+}
+
+header nav ul li {
+    position: relative;
+    list-style: none;
+    font-size: 16px;
+    color: white;
+    white-space: nowrap;
+}
+
+header nav ul > li > a {
+    font-size: 16px;
+    color: white;
+    text-decoration: none;
+    display: block;
+}
+
+.activar-nav {
+    position: absolute;
+    background-color: rgb(63, 103, 136);
+    top: 100%;
+    left: 0;
+    margin: 0;
+    padding: 5px 0;
+    list-style: none;
+    min-width: 160px;
+    display: none;
+    flex-direction: column;
+    z-index: 100;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.activar-nav li {
+    width: 100%;
+    margin: 0;
+}
+
+.activar-nav li a {
+    font-size: 14px;
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    display: block;
+    text-align: left;
+}
+
+.activar-nav li a:hover {
+    display: block;
+    background-color: #1A2530;
+    color: #df720c;
+}
+
+header nav ul li:hover .activar-nav {
+    display: flex;
+}
+
+.activar-nav:hover {
+    cursor: pointer;
+    background-color: #1A2530;
+}
+
+
+/* ================================================================
+   3. FORMACIÓN · CONTENEDOR PRINCIPAL
+   ================================================================ */
+
+.formacion {
+    min-height: 100vh;
+    padding: 48px 5% 70px;
+    color: #FFFFFF;
+
+    display: flex;
+    flex-direction: column;
+
+    background:
+        radial-gradient(
+            circle at 78% 18%,
+            rgba(245, 158, 11, 0.14),
+            transparent 34%
+        ),
+        linear-gradient(
+            135deg,
+            #0C1724 0%,
+            #132235 55%,
+            #0C1724 100%
+        );
+}
+
+
+/* ================================================================
+   4. CABECERA DE FORMACIÓN
+   ================================================================ */
+
+.formacion-header {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 40px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.formacion-etiqueta {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 5px 10px;
+
+    border-radius: 999px;
+    background-color: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+
+    color: #FFAA00;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.formacion-header h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.formacion-header p {
+    max-width: 720px;
+    margin: 14px 0 0;
+
+    color: #CBD5E1;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+
+/* ================================================================
+   5. TRES RAMAS DE FORMACIÓN
+   ================================================================ */
+
+.ramas-formacion {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+
+/* ================================================================
+   6. TARJETAS DE RAMA
+   ================================================================ */
+
+.rama-card {
+    min-height: 340px;
+    padding: 28px;
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    border: 1px solid #1E334D;
+    border-radius: 16px;
+
+    background: linear-gradient(
+        155deg,
+        #0C1724 0%,
+        #132235 100%
+    );
+
+    color: #FFFFFF;
+    cursor: pointer;
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* Efecto decorativo */
+.rama-card::before {
+    content: "";
+    position: absolute;
+
+    width: 210px;
+    height: 210px;
+
+    top: -95px;
+    right: -75px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(245, 158, 11, 0.22),
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+/* Hover */
+.rama-card:hover {
+    transform: translateY(-6px);
+    border-color: #F59E0B;
+
+    box-shadow: 0 18px 40px rgba(245, 158, 11, 0.18);
+}
+
+
+/* ================================================================
+   7. RAMA DESTACADA
+   ================================================================ */
+
+.rama-card--destacada {
+    background: linear-gradient(
+        155deg,
+        #F59E0B 0%,
+        #E08A00 100%
+    );
+
+    border-color: #FFAA00;
+    color: #0F172A;
+}
+
+.rama-card--destacada::before {
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.25),
+        transparent 70%
+    );
+}
+
+.rama-card--destacada:hover {
+    border-color: #FFFFFF;
+    box-shadow: 0 18px 40px rgba(255, 170, 0, 0.3);
+}
+
+
+/* ================================================================
+   8. ICONOS DE RAMA
+   ================================================================ */
+
+.rama-icono {
+    width: 76px;
+    height: 76px;
+    margin-bottom: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background-color: #1E334D;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+
+    color: #FFAA00;
+    font-size: 2.5rem;
+
+    flex-shrink: 0;
+}
+
+.rama-card--destacada .rama-icono {
+    background-color: #0F172A;
+    border-color: rgba(15, 23, 42, 0.25);
+    color: #FFAA00;
+}
+
+
+/* ================================================================
+   9. NIVEL DE RAMA
+   ================================================================ */
+
+.rama-nivel {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #F59E0B;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.rama-card--destacada .rama-nivel {
+    color: #0F172A;
+}
+
+
+/* ================================================================
+   10. TÍTULOS DE RAMA
+   ================================================================ */
+
+.rama-card h2 {
+    margin: 0;
+
+    font-size: 1.25rem;
+    line-height: 1.25;
+    font-weight: 700;
+
+    color: #FFFFFF;
+}
+
+.rama-card--destacada h2 {
+    color: #0F172A;
+}
+
+
+/* ================================================================
+   11. DESCRIPCIÓN DE RAMA
+   ================================================================ */
+
+.rama-card p {
+    margin: 14px 0 0;
+
+    color: #CBD5E1;
+
+    line-height: 1.55;
+    font-size: 0.9375rem;
+}
+
+.rama-card--destacada p {
+    color: #0F172A;
+}
+
+
+/* ================================================================
+   12. FLECHA DE RAMA
+   ================================================================ */
+
+.rama-flecha {
+    margin-top: auto;
+    padding-top: 18px;
+
+    align-self: flex-end;
+
+    font-size: 1.6rem;
+    line-height: 1;
+
+    color: #F59E0B;
+
+    transition:
+        transform 0.2s ease,
+        color 0.2s ease;
+}
+
+.rama-card:hover .rama-flecha {
+    transform: translateX(6px);
+    color: #FFAA00;
+}
+
+.rama-card--destacada .rama-flecha {
+    color: #0F172A;
+}
+
+.rama-card--destacada:hover .rama-flecha {
+    color: #0F172A;
+}
+
+
+/* ================================================================
+   13. CONTENIDO DINÁMICO DE CADA RAMA
+   ================================================================ */
+
+.contenido-rama {
+    width: 100%;
+    max-width: 1200px;
+    margin: 28px auto 0;
+    padding: 28px;
+
+    display: none;
+    flex-direction: column;
+
+    border-radius: 16px;
+    border: 1px solid #1E334D;
+
+    background-color: #0C1724;
+    color: #FFFFFF;
+
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* Activación mediante JavaScript */
+.contenido-rama.visible {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ================================================================
+   14. CABECERA DEL CONTENIDO DE RAMA
+   ================================================================ */
+
+.contenido-rama-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid #1E334D;
+}
+
+.contenido-rama-header span {
+    display: block;
+
+    color: #F59E0B;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.contenido-rama-header h2 {
+    margin: 6px 0 0;
+
+    font-size: 1.5rem;
+    line-height: 1.2;
+
+    color: #FFFFFF;
+}
+
+
+/* ================================================================
+   15. BOTÓN CERRAR RAMA
+   ================================================================ */
+
+#cerrar-rama {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: #DCEFF3;
+    color: #17313C;
+
+    font-size: 1.5rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
+}
+
+#cerrar-rama:hover {
+    transform: rotate(90deg);
+    background-color: #F59E0B;
+}
+
+
+/* ================================================================
+   16. GRID DE CICLOS
+   RECUPERADO DEL CSS FUNCIONAL ORIGINAL
+   ================================================================ */
+
+.ciclos-grid {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+
+/* ================================================================
+   17. ARTÍCULOS DE CICLOS
+   ================================================================ */
+
+.ciclo-card {
+    min-width: 0;
+    min-height: 150px;
+    padding: 22px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    border-radius: 13px;
+    border: 1px solid rgba(30, 51, 77, 0.18);
+
+    background: linear-gradient(
+        145deg,
+        #F4FDFF,
+        #DCEFF3
+    );
+
+    color: #132235;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* Hover del artículo */
+.ciclo-card:hover {
+    transform: translateY(-4px);
+
+    border-color: #F59E0B;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+
+/* ================================================================
+   18. ETIQUETA DE NIVEL DEL CICLO
+   ================================================================ */
+
+.ciclo-card .nivel {
+    display: block;
+    margin-bottom: 7px;
+
+    color: #16869A;
+
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+/* ================================================================
+   19. TÍTULO DEL CICLO
+   ================================================================ */
+
+.ciclo-card h3 {
+    margin: 0;
+
+    color: #132235;
+
+    font-size: 1rem;
+    line-height: 1.35;
+    font-weight: 700;
+}
+
+
+/* ================================================================
+   20. DESCRIPCIÓN DEL CICLO
+   ================================================================ */
+
+.ciclo-card p {
+    margin: 12px 0 0;
+
+    color: #526A73;
+
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+
+
+/* ================================================================
+   21. FOOTER
+   ================================================================ */
+
+footer {
+    background-color: #173a58;
+}
+
+.piePagina {
+    display: flex;
+    flex-direction: row;
+
+    padding: 10px 20px;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    overflow-x: auto;
+}
+
+.piePaginaHijo {
+    display: flex;
+    flex-direction: row;
+
+    justify-content: space-around;
+    flex-wrap: nowrap;
+    gap: 24px;
+
+    align-items: center;
+    margin: 10px;
+}
+
+.piePagina h1 {
+    font-size: 20px;
+}
+
+.piePaginaHijo p:first-child {
+    color: white;
+    padding: 5px 0 0 15px;
+}
+
+.piePaginaHijo p {
+    color: white;
+    font-size: 15px;
+    padding: 5px 0 0 15px;
+    white-space: nowrap;
+}
+
+.piePaginaDatos {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    color: white;
+}
+
+.piePaginaDatos p {
+    margin: 3px 0;
+}
+
+.piePaginaIndice {
+    display: flex;
+    flex-direction: row;
+
+    justify-content: flex-end;
+    align-items: center;
+
+    color: white;
+
+    padding: 12px 0 0 15px;
+    gap: 30px;
+}
+
+.piePaginaIndice p {
+    padding: 0 15px;
+    white-space: nowrap;
+}
+
+.piePagina a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease-in-out;
+}
+
+.piePagina a:hover {
+    color: orange;
+    text-decoration: underline;
+}
+
+
+/* ================================================================
+   22. RESPONSIVE · TABLETS
+   ================================================================ */
+
+@media (max-width: 900px) {
+
+    .ciclos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ================================================================
+   23. RESPONSIVE · RAMAS
+   ================================================================ */
+
+@media (max-width: 730px) {
+
+    .ramas-formacion {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ================================================================
+   24. RESPONSIVE · MÓVILES
+   ================================================================ */
+
+@media (max-width: 600px) {
+
+    .formacion {
+        padding: 40px 18px 60px;
+    }
+
+    .ciclos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ciclo-card {
+        min-height: 130px;
+    }
+
+    .contenido-rama {
+        padding: 20px;
+    }
+
+    .contenido-rama-header {
+        gap: 10px;
+    }
+
+    .contenido-rama-header h2 {
+        font-size: 1.25rem;
+    }
+
+    .rama-card {
+        min-height: 300px;
+    }
+
+}

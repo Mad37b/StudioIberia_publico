@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../../css/contenido-copy.css">
+    <link rel="stylesheet" href="../../../css/css-fuentes.css">
+    <link rel="stylesheet" href="../../../css/css-general.css">
+    <title>Temario Java | Studio Iberia</title>
+    <script src="js/contenido.js" defer></script>
+</head>
+<body>
+    <nav class="navegador-principal">
+        <a href="../../../principal.html"><img src="../../../img/StudioIberia2.png" alt="Studio Iberia"></a>
+        <ul>
+            <li><a href="../../../principal.html">Inicio</a></li>
+            <li><a href="../../formacion.html">Formación</a></li>
+            <li><a href="../../../chipi/chipi.html">Chipi</a></li>
+        </ul>
+        <div class="sesionPadre"><a href="../../../cliente/perfil.jsp">Mi perfil</a></div>
+        <button class="menu-modal" id="abrirMenu" aria-label="Abrir menú">☰</button>
+    </nav>
+    <main>
+        <div class="navegador-padre"><div class="navegador-hijo">Studio Iberia / Formación / DAW / Java</div></div>
+        <div class="contenido-padre"><div class="contenido-hijo">
+            <h1 id="titulo">Cargando temario…</h1>
+            <div id="estado-temario" role="status" aria-live="polite"></div>
+            <section id="contenido-tema" class="contenido-temario"></section>
+            <div class="acciones-progreso">
+                <button type="button" id="marcarCompletado" class="btn-comenzar" disabled>Marcar página como completada</button>
+                <span id="estado-completado" aria-live="polite"></span>
+            </div>
+        </div></div>
+        <div class="botones navegacion">
+            <button class="btn-comenzar" id="Anterior" type="button" disabled>Temario anterior</button>
+            <button class="btn-comenzar" id="PaginaAnterior" type="button" disabled>Página anterior</button>
+            <span class="btn-comenzar" id="PaginaActual">1 de 1</span>
+            <button class="btn-comenzar" id="PaginaSiguiente" type="button" disabled>Página siguiente</button>
+            <button class="btn-comenzar" id="Siguiente" type="button" disabled>Temario siguiente</button>
+        </div>
+    </main>
+    <footer><div class="piePagina"><div class="piePaginaHijo"><h1>STUDIO IBERIA</h1><span class="separador">|</span><p>Educación, Ocio y Divulgación Cultural • Proyecto TFC</p></div><div class="piePaginaDatos"><p>© Studio Iberia 2026</p></div></div></footer>
+    <script src="../../../js/modal-nav.js"></script>
+</body>
+</html>
