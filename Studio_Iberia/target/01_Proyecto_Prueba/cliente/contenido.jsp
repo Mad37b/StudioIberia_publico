@@ -1,8 +1,10 @@
-
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 
 <%@ page import="java.util.List" %>
 <%@ page import="java.util.Collections" %>
+<%@ page import="java.util.Map" %>
+<%@ page import="java.util.LinkedHashMap" %>
+<%@ page import="java.util.ArrayList" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="java.sql.PreparedStatement" %>
 <%@ page import="java.sql.ResultSet" %>
@@ -32,18 +34,6 @@
                 .replace(">", "&gt;")
                 .replace("\"", "&quot;")
                 .replace("'", "&#39;");
-    }
-
-    private String js(String s) {
-        if (s == null) {
-            return "";
-        }
-
-        return s.replace("\\", "\\\\")
-                .replace("\"", "\\\"")
-                .replace("\r", " ")
-                .replace("\n", "\\n")
-                .replace("<", "\\u003c");
     }
 %>
 
@@ -115,11 +105,12 @@
         }
     }
 
-    // La autorización se realiza por módulo: el estudiante no necesita
-    // matricularse en todos los módulos del ciclo.
+    // La autorización se realiza por módulo.
     MatriculaModuloDAO matriculaModuloDAO = new MatriculaModuloDAO();
     boolean matriculado = idCurso > 0
-            && matriculaModuloDAO.estaMatriculado(usuario.getId(), idModulo, idCurso);
+            && matriculaModuloDAO.estaMatriculado(
+                    usuario.getId(), idModulo, idCurso
+            );
 
     // Recuperar contenidos y progreso únicamente de este módulo.
     List<Contenido> contenidos = Collections.emptyList();
@@ -129,12 +120,45 @@
         try {
             ContenidoDAO contenidoDAO = new ContenidoDAO();
             ProgresoDAO progresoDAO = new ProgresoDAO();
-            contenidos = contenidoDAO.listarPublicadosPorModuloYCurso(idModulo, idCurso);
+
+            contenidos = contenidoDAO.listarPublicadosPorModuloYCurso(
+                    idModulo, idCurso
+            );
+
             contenidosCompletados = progresoDAO.listarIdsCompletados(
-                    usuario.getId(), idModulo, idCurso);
+                    usuario.getId(), idModulo, idCurso
+            );
+
         } catch (SQLException | RuntimeException e) {
-            application.log("No se pudo cargar el contenido o progreso del módulo", e);
+            application.log(
+                    "No se pudo cargar el contenido o progreso del módulo",
+                    e
+            );
         }
+    }
+
+    /*
+     * Agrupar páginas por título de tema.
+     * LinkedHashMap conserva el orden de primera aparición de los temas.
+     * El DAO debe entregar los contenidos ordenados por ID ascendente.
+     */
+    Map<String, List<Contenido>> temas = new LinkedHashMap<>();
+
+    for (Contenido contenido : contenidos) {
+
+        String tituloTema = contenido.getTitulo();
+
+        if (tituloTema == null || tituloTema.trim().isEmpty()) {
+            tituloTema = "Tema sin título";
+        }
+
+        tituloTema = tituloTema.trim();
+
+        if (!temas.containsKey(tituloTema)) {
+            temas.put(tituloTema, new ArrayList<Contenido>());
+        }
+
+        temas.get(tituloTema).add(contenido);
     }
 %>
 
@@ -192,7 +216,7 @@
             </a>
         </p>
 
-        <header>
+        <header class="cabecera-modulo">
             <span>CONTENIDO FORMATIVO</span>
 
             <h1><%= esc(modulo.getNombre()) %></h1>
@@ -235,41 +259,160 @@
 
             <section id="lista-temario" class="lista-temario">
 
-                <% for (Contenido c : contenidos) { %>
+                <!-- Navegación secundaria: un botón por tema. -->
+                <nav class="navegacion-temario" aria-label="Temas del módulo">
 
-                    <article
-                        class="contenido-pagina"
-                        style="padding: 1.5rem; margin: 1rem 0; border-radius: 12px; background: var(--color-superficie, #fff); box-shadow: 0 2px 12px rgba(0,0,0,.08);"
+                    <span class="titulo-navegacion">Temario</span>
+
+                    <div class="temas-botones">
+                        <% int indiceTema = 0; %>
+
+                        <% for (String tituloTema : temas.keySet()) { %>
+
+                            <button
+                                type="button"
+                                class="tema-nav <%= indiceTema == 0 ? "activo" : "" %>"
+                                data-tema-index="<%= indiceTema %>"
+                                aria-current="<%= indiceTema == 0 ? "true" : "false" %>"
+                            >
+                                <%= esc(tituloTema) %>
+                            </button>
+
+                            <% indiceTema++; %>
+
+                        <% } %>
+                    </div>
+
+                </nav>
+
+                <!-- Cada panel contiene todas las páginas de un tema. -->
+                <% int indicePanel = 0; %>
+
+                <% for (Map.Entry<String, List<Contenido>> tema : temas.entrySet()) { %>
+
+                    <section
+                        class="tema-panel"
+                        data-tema="<%= indicePanel %>"
+                        <%= indicePanel != 0 ? "hidden" : "" %>
                     >
 
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
-                            <h2><%= esc(c.getTitulo()) %></h2>
-                            <% if (contenidosCompletados.contains(c.getIdContenido())) { %>
-                                <span class="estado-completado" style="color:#16803c;font-weight:600;">✓ Completado</span>
-                            <% } else { %>
-                                <form action="<%= cp %>/contenidoEstudiante" method="post">
-                                    <input type="hidden" name="idContenido" value="<%= c.getIdContenido() %>">
-                                    <input type="hidden" name="idModulo" value="<%= idModulo %>">
-                                    <input type="hidden" name="idCursoAcademico" value="<%= idCurso %>">
-                                    <button type="submit">Marcar como completado</button>
-                                </form>
-                            <% } %>
-                        </div>
+                        <header class="cabecera-tema">
+                            <h2><%= esc(tema.getKey()) %></h2>
 
-                        <p><%= esc(c.getDescripcion()) %></p>
+                            <span class="numero-paginas">
+                                <%= tema.getValue().size() %> páginas
+                            </span>
+                        </header>
 
-                        <div
-                            class="cuerpo-contenido"
-                            data-cuerpo="<%= esc(c.getCuerpo()) %>"
-                        ></div>
+                        <% int indicePagina = 0; %>
 
-                    </article>
+                        <% for (Contenido c : tema.getValue()) { %>
+
+                            <article
+                                class="contenido-pagina"
+                                data-pagina="<%= indicePagina %>"
+                                data-titulo-tema="<%= esc(tema.getKey()) %>"
+                                <%= indicePagina != 0 ? "hidden" : "" %>
+                            >
+
+                                <div class="estado-contenido">
+
+                                    <% if (contenidosCompletados.contains(c.getIdContenido())) { %>
+
+                                        <span class="estado-completado">
+                                            ✓ Completado
+                                        </span>
+
+                                    <% } else { %>
+
+                                        <form
+                                            action="<%= cp %>/contenidoEstudiante"
+                                            method="post"
+                                        >
+                                            <input
+                                                type="hidden"
+                                                name="idContenido"
+                                                value="<%= c.getIdContenido() %>"
+                                            >
+
+                                            <input
+                                                type="hidden"
+                                                name="idModulo"
+                                                value="<%= idModulo %>"
+                                            >
+
+                                            <input
+                                                type="hidden"
+                                                name="idCursoAcademico"
+                                                value="<%= idCurso %>"
+                                            >
+
+                                            <button type="submit">
+                                                Marcar como completado
+                                            </button>
+                                        </form>
+
+                                    <% } %>
+
+                                </div>
+
+                                <% if (c.getDescripcion() != null
+                                        && !c.getDescripcion().trim().isEmpty()) { %>
+
+                                    <p class="descripcion-pagina">
+                                        <%= esc(c.getDescripcion()) %>
+                                    </p>
+
+                                <% } %>
+
+                                <div
+                                    class="cuerpo-contenido"
+                                    data-cuerpo="<%= esc(c.getCuerpo()) %>"
+                                ></div>
+
+                            </article>
+
+                            <% indicePagina++; %>
+
+                        <% } %>
+
+                        <% if (tema.getValue().size() > 1) { %>
+
+                            <div class="paginacion-tema">
+
+                                <button
+                                    type="button"
+                                    class="pagina-anterior"
+                                    disabled
+                                >
+                                    ← Anterior
+                                </button>
+
+                                <span class="contador-paginas">
+                                    Página 1 de <%= tema.getValue().size() %>
+                                </span>
+
+                                <button
+                                    type="button"
+                                    class="pagina-siguiente"
+                                >
+                                    Siguiente →
+                                </button>
+
+                            </div>
+
+                        <% } %>
+
+                    </section>
+
+                    <% indicePanel++; %>
 
                 <% } %>
 
             </section>
 
             <script>
+                // Renderizar los bloques guardados en el campo Cuerpo.
                 document.querySelectorAll(".cuerpo-contenido")
                     .forEach(function(contenedor) {
 
@@ -279,65 +422,148 @@
                             datos = JSON.parse(
                                 contenedor.dataset.cuerpo || "{}"
                             );
-
                         } catch (e) {
-
                             const texto = document.createElement("p");
-
-                            texto.textContent =
-                                contenedor.dataset.cuerpo || "";
-
+                            texto.textContent = contenedor.dataset.cuerpo || "";
                             contenedor.appendChild(texto);
                             return;
                         }
 
+                        const articulo = contenedor.closest(".contenido-pagina");
+                        const tituloTema = (articulo.dataset.tituloTema || "").trim();
+
                         (datos.contenido || []).forEach(function(item) {
 
                             let nodo;
+                            const tipo = String(item.tipo || "").toLowerCase();
 
-                            if (item.tipo === "Titulo") {
+                            if (tipo === "titulo") {
+                                // Evitar repetir el título del tema dentro de la página.
+                                if (String(item.texto || "").trim() === tituloTema) {
+                                    return;
+                                }
 
                                 nodo = document.createElement("h2");
                                 nodo.textContent = item.texto || "";
 
-                            } else if (item.tipo === "subtitulo") {
+                            } else if (tipo === "subtitulo") {
 
                                 nodo = document.createElement("h3");
                                 nodo.textContent = item.texto || "";
 
-                            } else if (item.tipo === "Descripcion") {
+                            } else if (tipo === "descripcion") {
 
                                 nodo = document.createElement("p");
                                 nodo.textContent = item.texto || "";
 
-                            } else if (item.tipo === "imagen") {
+                            } else if (tipo === "imagen") {
 
                                 nodo = document.createElement("img");
-
                                 nodo.src = "<%= cp %>/" +
                                     String(item.src || "").replace(/^\/+/, "");
+                                nodo.alt = item.alt || "Recurso del temario";
+                                nodo.loading = "lazy";
 
-                                nodo.alt = "Recurso del temario";
-                                nodo.style.maxWidth = "100%";
-
-                            } else if (item.tipo === "video") {
+                            } else if (tipo === "video") {
 
                                 nodo = document.createElement("iframe");
-
                                 nodo.src = item.src || "";
                                 nodo.title = "Vídeo formativo";
                                 nodo.loading = "lazy";
                                 nodo.allowFullscreen = true;
-                                nodo.style.width = "100%";
-                                nodo.style.minHeight = "360px";
+                                nodo.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+                            } else if (tipo === "codigo") {
+
+                                nodo = document.createElement("pre");
+                                const codigo = document.createElement("code");
+                                codigo.textContent = item.codigo || item.texto || "";
+                                nodo.appendChild(codigo);
 
                             } else {
+                                // Tipo todavía no soportado: no se interpreta como HTML.
                                 return;
                             }
 
                             contenedor.appendChild(nodo);
                         });
                     });
+
+                // Navegación entre temas y paginación independiente por tema.
+                (function() {
+                    const botonesTema = document.querySelectorAll(".tema-nav");
+                    const panelesTema = document.querySelectorAll(".tema-panel");
+
+                    function actualizarPagina(panel, indice) {
+                        const paginas = panel.querySelectorAll(".contenido-pagina");
+                        if (!paginas.length) return;
+
+                        indice = Math.max(0, Math.min(indice, paginas.length - 1));
+
+                        paginas.forEach(function(pagina, i) {
+                            pagina.hidden = i !== indice;
+                        });
+
+                        const anterior = panel.querySelector(".pagina-anterior");
+                        const siguiente = panel.querySelector(".pagina-siguiente");
+                        const contador = panel.querySelector(".contador-paginas");
+
+                        if (anterior) anterior.disabled = indice === 0;
+                        if (siguiente) siguiente.disabled = indice === paginas.length - 1;
+
+                        if (contador) {
+                            contador.textContent =
+                                "Página " + (indice + 1) + " de " + paginas.length;
+                        }
+                    }
+
+                    function activarTema(indice) {
+                        panelesTema.forEach(function(panel, i) {
+                            panel.hidden = i !== indice;
+                            if (i === indice) actualizarPagina(panel, 0);
+                        });
+
+                        botonesTema.forEach(function(boton, i) {
+                            const activo = i === indice;
+                            boton.classList.toggle("activo", activo);
+                            boton.setAttribute("aria-current", activo ? "true" : "false");
+                        });
+                    }
+
+                    botonesTema.forEach(function(boton) {
+                        boton.addEventListener("click", function() {
+                            activarTema(Number(boton.dataset.temaIndex));
+                        });
+                    });
+
+                    panelesTema.forEach(function(panel) {
+                        const anterior = panel.querySelector(".pagina-anterior");
+                        const siguiente = panel.querySelector(".pagina-siguiente");
+
+                        function paginaActual() {
+                            const paginas = Array.from(
+                                panel.querySelectorAll(".contenido-pagina")
+                            );
+                            return paginas.findIndex(function(pagina) {
+                                return !pagina.hidden;
+                            });
+                        }
+
+                        if (anterior) {
+                            anterior.addEventListener("click", function() {
+                                actualizarPagina(panel, paginaActual() - 1);
+                            });
+                        }
+
+                        if (siguiente) {
+                            siguiente.addEventListener("click", function() {
+                                actualizarPagina(panel, paginaActual() + 1);
+                            });
+                        }
+                    });
+
+                    if (panelesTema.length) activarTema(0);
+                })();
             </script>
 
         <% } %>

@@ -869,3 +869,187 @@ section.cartas .cartas-principales{
 .piePaginaIndice p { padding: 0 15px; white-space: nowrap; }
 .piePagina a { color: white; text-decoration: none; transition: color 0.3s ease-in-out; }
 .piePagina a:hover { color: orange; text-decoration: underline; }
+
+/* ==========================================================
+   STUDIO IBERIA - NAVEGACION Y PAGINACION DEL TEMARIO
+   Reglas añadidas sin eliminar los estilos existentes.
+   ========================================================== */
+
+.navegacion-temario {
+    background: #102536;
+    border: 1px solid #29465D;
+    border-radius: 14px;
+    padding: 1.2rem;
+    margin: 2rem 0;
+}
+
+.titulo-navegacion {
+    display: block;
+    color: #94A3B8;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.temas-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+}
+
+.tema-nav {
+    background: #1B3448;
+    color: #F1F5F9;
+    border: 1px solid #29465D;
+    border-radius: 30px;
+    padding: .7rem 1.1rem;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.tema-nav:hover {
+    background: #29465D;
+}
+
+.tema-nav.activo {
+    background: #38BDF8;
+    color: #102536;
+    border-color: #38BDF8;
+    font-weight: 700;
+}
+
+.cabecera-tema {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 2rem 0 1rem;
+}
+
+.cabecera-tema h2 {
+    color: #F1F5F9;
+    margin: 0;
+}
+
+.numero-paginas {
+    color: #94A3B8;
+    font-size: .9rem;
+}
+
+.contenido-pagina {
+    background: #1B3448;
+    color: #F1F5F9;
+    border: 1px solid #29465D;
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 1rem 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,.2);
+    line-height: 1.7;
+}
+
+.contenido-pagina h2,
+.contenido-pagina h3 {
+    color: #F1F5F9;
+}
+
+.contenido-pagina p {
+    color: #E2E8F0;
+}
+
+.descripcion-pagina {
+    color: #CBD5E1 !important;
+    font-size: .95rem;
+}
+
+.estado-contenido {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+}
+
+.estado-completado {
+    color: #4ADE80;
+    font-weight: 700;
+}
+
+.paginacion-tema {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0 3rem;
+}
+
+.paginacion-tema button {
+    background: #29465D;
+    color: #F1F5F9;
+    border: 1px solid #38BDF8;
+    border-radius: 8px;
+    padding: .75rem 1.2rem;
+    cursor: pointer;
+}
+
+.paginacion-tema button:hover:not(:disabled) {
+    background: #38BDF8;
+    color: #102536;
+}
+
+.paginacion-tema button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.contador-paginas {
+    color: #CBD5E1;
+    font-weight: 600;
+}
+
+.contenido-pagina pre {
+    background: #0B1722;
+    color: #7DD3FC;
+    padding: 1.2rem;
+    border-radius: 10px;
+    overflow-x: auto;
+    border: 1px solid #29465D;
+}
+
+.contenido-pagina pre code {
+    white-space: pre;
+    font-family: Consolas, monospace;
+}
+
+.contenido-pagina img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem auto;
+}
+
+.contenido-pagina iframe {
+    display: block;
+    max-width: 100%;
+    border: 0;
+    border-radius: 8px;
+    margin: 1rem auto;
+}
+
+/* Respeta el atributo hidden aunque existan reglas display:flex previas. */
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 650px) {
+    .contenido-pagina {
+        padding: 1.2rem;
+    }
+
+    .paginacion-tema {
+        flex-wrap: wrap;
+    }
+
+    .temas-botones {
+        gap: .4rem;
+    }
+}
+
